@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Disco Ball</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            html {
+                width: 100%;
+                height: 100%;  
+            }
+
+            body {
+                background: #333;
+                margin: 0;
+            }
+
+            @keyframes rotateDiscoBall {
+                0% {transform: rotateX(90deg) rotateZ(0deg) rotate(0deg); }
+                100% {transform: rotateX(90deg) rotateZ(360deg) rotate(0deg); }
+            }
+
+            #discoBall {
+                position: absolute;
+                top: 220px;
+                left: 50%;
+                width: 100px;
+                height: 100px;
+                margin-left: -50px;
+                transform-style: preserve-3d;
+                transform: rotateX(90deg) rotateZ(0deg) rotate(0deg);
+                /*animation: rotateDiscoBall 20s linear infinite;*/
+            }
+
+            .square {
+                position: absolute;
+                transform-style: preserve-3d;
+                transform-origin: 0 0 0;
+
+                div {
+                    width: 40px;
+                    height: 40px;
+                    background: #fff;
+                    backface-visibility: hidden;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="discoBall"></div>
+
+        <script type="text/javascript">
+            const radius = 160;
+            const rows = 13.2;
+            const squareSize = 40;
+            const inc = (Math.PI)/rows;
+            const discoBall = document.getElementById("discoBall");
+
+            let count = 0;
+
+            for (let t = 0; t < Math.PI; t += inc) {
+                /*console.log('------------------------');*/
+                /*console.log(t);*/
+                count++;
+                const z = radius * Math.cos(t);
+                const currentRadius = Math.abs((radius * Math.cos(0) * Math.sin(t)) - (radius * Math.cos(Math.PI) * Math.sin(t))) / 2.5;
+                /*console.log(currentRadius);*/
+                const circumference = Math.abs(2 * Math.PI * currentRadius);
+                /*console.log(circumference);*/
+                const squaresThatFit = Math.floor(circumference / squareSize);
+                /*console.log(squaresThatFit);*/
+                const angleInc = (Math.PI*2) / squaresThatFit;
+                /*console.log(angleInc);*/
+
+                let count2 = 0;
+
+                /*console.log('x-----');*/
+                for (let i = angleInc/2; i < (Math.PI*2); i += angleInc) {
+                    /*console.log(i);*/
+                    count2++;
+
+                    const squareTile = document.createElement("div");
+                    squareTile.style.transform = "rotate(" + i + "rad) rotateY(" + t + "rad)";
+
+                    const square = document.createElement("div");
+                    square.appendChild(squareTile);
+                    square.className = "square";
+                    const x = radius * Math.cos(i) * Math.sin(t);
+                    const y = radius * Math.sin(i) * Math.sin(t);
+                    square.style.transform = "translateX(" + x + "px) translateY(" + y + "px) translateZ(" + z + "px)";
+
+                    discoBall.appendChild(square);
+                }
+
+                console.log(count2);
+            }
+            /*console.log(count);*/
+        </script>
+    </body>
+</html>

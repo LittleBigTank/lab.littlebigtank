@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+  <style type="text/css">
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      height: 100%;
+    }
+
+    #map {
+      width: 100%;
+      height: 500px;
+      margin: 0;
+      padding: 0;
+    }
+
+    #controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    #controls div {
+      background: #f9f9f9;
+      padding: 5px 15px;
+      cursor: pointer;
+    }
+  </style>
+  <body>
+    <div id="map"></div>
+    <div id="controls">
+      <div id="in">IN</div>
+      <div id="out">OUT</div>
+      <div id="up">UP</div>
+      <div id="down">DOWN</div>
+      <div id="left">LEFT</div>
+      <div id="right">RIGHT</div>
+      <div id="route">HOME</div>
+    </div>
+  </body>
+  <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js"></script>
+  <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD36LOXrVls5JqlQmHCEG60Ob20vlfH3dY"></script>
+  <script type="text/javascript">
+    var map;
+    var currentPos;
+    var directionsService;
+    var directionsDisplay;
+
+    $(document).ready(function() {
+      initMap();
+
+      $('#in').click( function() {
+        mapZoom(1);
+      });
+      $('#out').click( function() {
+        mapZoom(-1);
+      });
+
+      $('#up').click( function() {
+        mapMove(1, 0);
+      });
+      $('#down').click( function() {
+        mapMove(-1, 0);
+      });
+      $('#left').click( function() {
+        mapMove(0, -1);
+      });
+      $('#right').click( function() {
+        mapMove(0, 1);
+      });
+
+      $('#route').click( function() {
+        calculateAndDisplayRoute(currentPos.latitude +','+ currentPos.longitude, 'SW49HD');
+      });
+    });
+
+    function initMap() {
+      navigator.geolocation.getCurrentPosition(drawMap);
+    }
+
+    function drawMap(pos) {
+      currentPos = pos.coords;
+      directionsService = new google.maps.DirectionsService;
+      directionsDisplay = new google.maps.DirectionsRenderer;
+      map = new google.maps.Map(document.getElementById('map'), {
+        center: {lat: pos.coords.latitude, lng: pos.coords.longitude},
+        zoom: 15,
+        mapTypeId: google.maps.MapTypeId.ROADMAP
+      });
+      directionsDisplay.setMap(map);
+    }
+
+    function calculateAndDisplayRoute(from, to) {
+      directionsService.route({
+        origin: from,
+        destination: to,
+        travelMode: google.maps.TravelMode.DRIVING
+      }, function(response, status) {
+        if (status === google.maps.DirectionsStatus.OK) {
+          directionsDisplay.setDirections(response);
+        } else {
+          window.alert('Directions request failed due to ' + status);
+        }
+      });
+    }
+
+    function mapZoom(dif) {
+      map.setZoom(map.getZoom() + dif);
+    }
+
+    function mapMove(latMove, lngMove){
+      var move = getMoveAmount();
+
+      var lat = map.center.G + (latMove * move);
+      var lng = map.center.K + (lngMove * move);
+      var center = new google.maps.LatLng(lat, lng);
+      map.panTo(center);
+    }
+
+    // value needs work, inc screen size?
+    function getMoveAmount() {
+      return 1 / map.getZoom();
+    }
+
+    //http://shapeshed.com/html5-speech-recognition-api/
+  </script>
+</html>

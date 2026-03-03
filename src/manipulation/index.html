@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Image manipulation</title>
+    <meta content="Alex McCormick" name="author">
+    <meta name="keywords" content="Canvas, HTML5, JavaScript, Manipulation" />
+    <meta name="description" content="Image manipulator built back in 2013" />
+    <meta content="Copyright 2013" name="copyright">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script>
+    <script type="text/javascript" src="../html5Common.js"></script>
+    <script type="text/javascript" src="manipulation.js"></script>
+    <link type="text/css" rel="stylesheet" href="manipulation.css"></link>
+  </head>
+  <body>
+    <div id="panelWrapper">
+      <div id="panel">
+        <div class="field">
+          <label for="filename">File:</label>
+          <input id="filename" name="filename" type="file" />
+        </div>
+        <div class="field">
+          <label for="filename">Background:</label>
+          <input id="background" name="background" type="text" value="" />
+          <p>(leave blank to use original image)</p>
+        </div>
+        <div class="field">
+          <label for="filename">Block size:</label>
+          <input id="size" name="size" type="text" value="20" />
+        </div>
+        <div class="field">
+          <label for="filename">Effect:</label>
+          <select id="style" name="style">
+            <option value="blocks">blocks</option>
+            <option value="dots">dots</option>
+            <option value="offset">offset</option>
+            <option value="overlap dots">overlap dots</option>
+          </select>
+        </div>
+        <div id="buttons" class="field">
+          <a onclick="validateFile()">Manipulate</a>
+        </div>
+      </div>
+    </div>
+    <div id="canvasWrapper">
+      <noscript>JavaScript needs to be enabled</noscript>
+      <div id="message">Your browser does not support the HTML5 canvas please try in Firefox or Chrome.</div>
+      <canvas id="canvas"></canvas>
+      <canvas id="canvas2"></canvas>
+    </div>
+
+    <script type="text/javascript">
+      $(document).ready(function() {
+        if (isCanvasSupported()) {
+          $("#message").hide();
+          $("#buttons").show();
+        }
+        else {
+          $("#message").show();
+        }
+      });
+    </script>
+  </body>
+</html>

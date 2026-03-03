@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title>Tree</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Alex McCormick">
+    <meta name="keywords" content="Javascript, Prototype, Prototyping, Randomization, Tree" />
+    <meta name="description" content="A random tree generator using randomization and prototyping in JavaScript built in 2013" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <script type="text/javascript"
+            src="//ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script>
+    <script type="text/javascript"
+            src="../html5Common.js"></script>
+    <script type="text/javascript"
+            src="branch.obvs.js"></script>
+    <script type="text/javascript"
+            src="branchCollection.obvs.js"></script>
+    <script type="text/javascript"
+            src="tree.obvs.js"></script>
+
+    <link type="text/css"
+          rel="stylesheet"
+          href="tree.css"></link>
+  </head>
+  <body>
+    <div class="wrapper">
+      <noscript>JavaScript needs to be enabled</noscript>
+      <div id="message">Your browser does not support the HTML5 canvas please try in Firefox or Chrome.</div>
+
+      <canvas id="canvas"></canvas>
+      <div id="buttons">
+        <a href="javascript: clear()">clear</a>
+        <a href="javascript: drawTree()">draw</a>
+      </div>
+    </div>
+
+    <script type="text/javascript">
+      $(document).ready(function() {
+        if (isCanvasSupported()) {
+          $("#message").hide();
+          $("#buttons").show();
+
+          // set width and height
+          setupCanvas("canvas");
+          drawTree();
+        } else {
+          $("#message").show();
+        }
+      });
+
+      function clear() {
+        $("#canvas")[0].getContext("2d").clearRect(0, 0, $("#canvas").width(), $("#canvas").height());
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Disco Light</title>
+        <meta name="author" content="Alexander McCormick" />
+        <meta name="keywords" content="3D, CSS, CSS3, Disco, Disco Light, SASS" />
+        <meta name="description" content="3D disco light built without Javascript, just using CSS3 and SASS" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            html {
+                background: #222;
+            }
+
+            body {
+                height: 100vh;
+                text-align: center;
+                background: linear-gradient(#111, #222);
+                margin: 0;
+            }
+
+            .controls {
+                position: relative;
+                padding-top: 40px;
+                z-index: 2;
+
+                input[type="range"] {
+                    -webkit-appearance: none;
+                    -moz-appearance: none;
+                    appearance: none;
+                    width: 200px;
+                    background-color: transparent;
+                    cursor: pointer;
+
+                    &::-webkit-slider-runnable-track {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        height: 3px;
+                        background: #ffff00;
+                        background: -webkit-linear-gradient(left, #ffff00, #ff0000);
+                        background: linear-gradient(to right, #ffff00, #ff0000);
+                    }
+                    &::-moz-range-track {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        height: 3px;
+                        background: #ffff00;
+                        background: -webkit-linear-gradient(left, #ffff00, #ff0000);
+                        background: linear-gradient(to right, #ffff00, #ff0000);
+                    }
+                    &::-ms-track {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        height: 3px;
+                        background: #ffff00;
+                        background: -webkit-linear-gradient(left, #ffff00, #ff0000);
+                        background: linear-gradient(to right, #ffff00, #ff0000);
+                    }
+
+                    &::-webkit-slider-thumb {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        position: relative;
+                        bottom: 8px;
+                        height: 20px;
+                        width: 20px;
+                        background: linear-gradient(140deg, #ffff00, #ff0000);
+                        border-radius: 50%;
+                    }
+                    &::-moz-range-thumb {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        position: relative;
+                        bottom: 8px;
+                        height: 20px;
+                        width: 20px;
+                        background: linear-gradient(140deg, #ffff00, #ff0000);
+                        border-radius: 50%;
+                    }
+                    &::-ms-thumb {
+                        -webkit-appearance: none;
+                        appearance: none;
+                        position: relative;
+                        bottom: 8px;
+                        height: 20px;
+                        width: 20px;
+                        background: linear-gradient(140deg, #ffff00, #ff0000);
+                        border-radius: 50%;
+                    }
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="./disco-light.css" />
+    </head>
+    <body>
+        <div class="controls">
+            <input type="range" min="100" max="400" value="200" onchange="setDistance(this.value)" oninput="setDistance(this.value)" />
+        </div>
+
+        <div class="disco-light">
+            <div class="disco-ball">
+                <div class="row">
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                </div>
+                <div class="row">
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                </div>
+                <div class="row">
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                </div>
+                <div class="row">
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                </div>
+                <div class="row">
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                    <div class="light-pos"><div class="light"><span></span></div></div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            const ball = document.getElementsByClassName('disco-ball')[0];
+            function setDistance (distance) {
+                ball.style = '--distance: ' + distance;
+            }
+        </script>
+    </body>
+</html>

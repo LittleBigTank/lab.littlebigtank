@@ -1,0 +1,239 @@
+@use 'sass:math';
+
+$rotateSpeed: 5;
+
+.disco-ball {
+    position: absolute;
+    top: 160px;
+    left: 50%;
+    margin-left: -12px;
+
+    &:before,
+    &:after {
+        display: block;
+        position: absolute;
+        top: -108px;
+        left: -108px;
+        width: 240px;
+        height: 240px;
+        content: '';
+        border-radius: 50%;
+    }
+    &:before {
+        background: #ff89e4;
+        filter: blur(40px);
+    }
+    &:after {
+        background: #000; 
+    }
+}
+
+.disco-ball-spin {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    transform-style: preserve-3d;
+    transform-origin: center;
+    transform: rotateX(90deg) rotateZ(0deg) rotate(0deg);
+    animation: rotateDiscoBall #{$rotateSpeed * 1s} linear infinite;
+    z-index: 1;
+}
+
+@keyframes rotateDiscoBall {
+    0% {transform: rotateX(90deg) rotateZ(0deg) rotate(0deg); }
+    100% {transform: rotateX(90deg) rotateZ(360deg) rotate(0deg); }
+}
+
+
+$radius: 120;
+$pi: 3.141592653589793238462643383279;
+$rowCount: 13;
+$inc: math.div($pi, $rowCount);
+$yy: 13.846155372945;
+
+.row {
+    transform-style: preserve-3d;
+
+    .tile {
+        position: absolute;
+        transform-origin: 0 0 0;
+        transform-style: preserve-3d;
+
+        span {
+            display: block;
+            width: 24px;
+            height: 24px;
+            content: '';
+            background: #ff89e4;
+            backface-visibility: hidden;
+
+            &:after {
+                display: block;
+                position: absolute;
+                top: -1px;
+                left: -1px;
+                width: 26px;
+                height: 26px;
+                content: '';
+                background: #fff;
+                filter: blur(2px);
+                opacity: 0;
+                backface-visibility: hidden;
+                z-index: 1;
+            }
+        }
+    }
+
+    @for $row from 1 through $rowCount - 1 {
+        #{'&:nth-child(' $row ')'} {
+            $t: $inc * $row;
+            $currentRadius: math.div(math.abs(($radius * math.cos(0) * math.sin($t)) - ($radius * math.cos($pi) * math.sin($t))), 2.5);
+            $circumference: math.abs(2 * $pi * $currentRadius);
+            $tileCount: math.floor(math.div($circumference, 24));
+            $rz: math.div(360, $tileCount);
+            $z: $radius * math.cos($t);
+            $angleInc: math.div(($pi*2), $tileCount);
+
+            transform: translateZ($z * 1px);
+
+            @for $i from 1 through $tileCount {
+                $val: math.div($angleInc, 2) + ($angleInc * ($i - 1));
+                $x: $radius * math.cos($val) * math.sin($t);
+                $y: $radius * math.sin($val) * math.sin($t);
+
+                #{'.tile:nth-child(' $i ')'} {
+                    transform: translateX($x * 1px) translateY($y * 1px);
+                    span { transform: rotateZ((($rz * -0.5) + ($i * $rz)) * 1deg) rotateY($yy * $row * 1deg); }
+                }
+            }
+        }
+    }
+
+    &:nth-child(1) .tile span {
+        background: #bf338f;
+    }
+
+    &:nth-child(2) .tile span {
+        background: linear-gradient(90deg, #bf338f, #f760c0);
+    }
+
+    &:nth-child(3) .tile span {
+        background: #f760c0;
+        &:after { animation: row3 5s linear infinite; }
+    }
+    @for $i from 1 through 16 {
+        #{'&:nth-child(3) .tile:nth-child(' $i ') span:after'} {
+            animation-delay: ($i * math.div($rotateSpeed, 16)) * -1s;
+        }
+    }
+
+    &:nth-child(4) .tile span {
+        background: #f760c0;
+        &:after { animation: row4 5s linear infinite; }
+    }
+    @for $i from 1 through 20 {
+        #{'&:nth-child(4) .tile:nth-child(' $i ') span:after'} {
+            animation-delay: ($i * math.div($rotateSpeed, 20)) * -1s;
+        }
+    }
+
+    &:nth-child(5) .tile span {
+        background: linear-gradient(90deg, #f760c0, #ff89e4);
+        &:after { animation: row5 5s linear infinite; }
+    }
+    @for $i from 1 through 23 {
+        #{'&:nth-child(5) .tile:nth-child(' $i ') span:after'} {
+            animation-delay: ($i * math.div($rotateSpeed, 23)) * -1s;
+        }
+    }
+
+    &:nth-child(6) .tile span:after {
+        animation: row6 5s linear infinite;
+    }
+    @for $i from 1 through 24 {
+        #{'&:nth-child(6) .tile:nth-child(' $i ') span:after'} {
+            animation-delay: ($i * math.div($rotateSpeed, 24)) * -1s;
+        }
+    }
+
+    &:nth-child(7) .tile span:after {
+        animation: row7 5s linear infinite;
+    }
+    @for $i from 1 through 24 {
+        #{'&:nth-child(7) .tile:nth-child(' $i ') span:after'} {
+            animation-delay: ($i * math.div($rotateSpeed, 24)) * -1s;
+        }
+    }
+
+    &:nth-child(8) .tile span {
+        background: linear-gradient(90deg, #ff89e4, #f760c0);
+        &:after { animation: row8 5s linear infinite; }
+    }
+    @for $i from 1 through 23 {
+        #{'&:nth-child(8) .tile:nth-child(' $i ') span:after'} {
+            animation-delay: ($i * math.div($rotateSpeed, 23)) * -1s;
+        }
+    }
+
+    &:nth-child(9) .tile span {
+        background: #f760c0;
+        &:after { animation: row9 5s linear infinite; }
+    }
+    @for $i from 1 through 20 {
+        #{'&:nth-child(9) .tile:nth-child(' $i ') span:after'} {
+            animation-delay: ($i * math.div($rotateSpeed, 20)) * -1s;
+        }
+    }
+
+    &:nth-child(10) .tile span {
+        background: #f760c0;
+    }
+
+    &:nth-child(11) .tile span {
+        background: linear-gradient(90deg, #f760c0, #bf338f);
+    }
+    &:nth-child(12) .tile span {
+        background: #bf338f;
+    }
+}
+
+
+$row3-10rotation: math.div(100, 16);
+$row4-9rotation: math.div(100, 20);
+$row5-8rotation: math.div(100, 23);
+$row6-7rotation: math.div(100, 24);
+
+@keyframes row3 {
+    0%, #{$row3-10rotation * 2%}, #{$row3-10rotation * 4%} { opacity: 0; }
+    #{($row3-10rotation * 2%) + 0.000001%}, #{$row3-10rotation * 3%} { opacity: 1; }
+}
+
+@keyframes row4 {
+    0%, #{$row4-9rotation * 2%}, #{$row4-9rotation * 5%} { opacity: 0; }
+    #{($row4-9rotation * 2%) + 0.000001%}, #{$row4-9rotation * 3%} { opacity: 1; }
+}
+
+@keyframes row5 {
+    0%, #{$row5-8rotation * 8%}, #{$row5-8rotation * 11%} { opacity: 0; }
+    #{($row5-8rotation * 8%) + 0.000001%}, #{$row5-8rotation * 9%} { opacity: 1; }
+}
+
+@keyframes row6 {
+    0%, #{$row6-7rotation * 8%}, #{$row6-7rotation * 12%} { opacity: 0; }
+    #{($row6-7rotation * 8%) + 0.000001%}, #{$row6-7rotation * 10%} { opacity: 1; }
+}
+
+@keyframes row7 {
+    0%, #{$row6-7rotation * 2%}, #{$row6-7rotation * 4%}, #{$row5-8rotation * 8%}, #{$row5-8rotation * 11%} { opacity: 0; }
+    #{($row6-7rotation * 2%) + 0.000001%}, #{$row6-7rotation * 3%}, #{($row6-7rotation * 9%) + 0.000001%}, #{$row6-7rotation * 9%} { opacity: 1; }
+}
+
+@keyframes row8 {
+    0%, #{$row5-8rotation * 2%}, #{$row5-8rotation * 6%} { opacity: 0; }
+    #{($row5-8rotation * 2%) + 0.000001%}, #{$row5-8rotation * 4%} { opacity: 1; }
+}
+
+@keyframes row9 {
+    0%, #{$row4-9rotation * 2%}, #{$row4-9rotation * 5%} { opacity: 0; }
+    #{($row4-9rotation * 2%) + 0.000001%}, #{$row4-9rotation * 3%} { opacity: 1; }
+}

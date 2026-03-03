@@ -1,0 +1,63 @@
+<html>
+  <head>
+    <title>Test</title>
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <style>
+      body { margin: 0px; padding: 0px; overflow-y: scroll }
+      .blockWrapper { float: left; margin: 0px 1px 1px 0px; }
+      .block { display: none; height: 100%; width: 100%; font-size: 1px; border-radius: 5px; -moz-border-radius: 5px; }
+      .block2 { width: 61px; }
+      .alpha20 { opacity:0.2; }
+      .alpha40 { opacity:0.4; }
+      .alpha60 { opacity:0.6; }
+      .alpha80 { opacity:0.8; }
+      .alpha100 { opacity:0.8; }
+    </style>
+    <script>
+      blockCount = 40*30;
+      blocksFaded = new Array(blockCount);
+      /*colours = new Array("#ff0000", "#00ff00", "#0000ff", "#7E0B80", "#34AB77");*/
+      colours = new Array("#ff0000", "#00ff00", "#0000ff", "#ffff00", "#ff00ff", "#00ffff");
+      alphas = new Array("alpha20", "alpha40", "alpha60", "alpha80", "alpha100");
+      bHeight = Math.floor($(window).height() / 30);
+      bWidth = Math.floor($(window).width() / 40);
+
+      $(document).ready(function() {
+        for (var i=0; i<blockCount; i++) {
+          var col = colours[Math.floor(colours.length * Math.random())];
+          var cssclass = alphas[Math.floor(alphas.length * Math.random())];
+          $(".blocks").append("<div class=\"blockWrapper\" style=\"height:"+ bHeight +"px;width:"+ bWidth +"px;\"><div id=\"block"+ i +"\" class=\"block "+ cssclass +"\" style=\"background: "+ col +"\">&nbsp;</div></div>");
+        }
+        fadeBlock(0);
+      });
+
+      function fadeBlock(i) {
+        if (!blocksFaded[i]) {
+          blocksFaded[i] = true;
+          $("#block"+ i).fadeIn();
+          i = Math.round(Math.random()*blockCount);
+          setTimeout("fadeBlock("+ i +")",5);
+        } else {
+          if (i > blockCount) { i = 0; }
+          else { i++; }
+
+          if (arrayContains(blocksFaded, undefined)){ fadeBlock(i); }
+        }
+      }
+
+      function arrayContains(array, val) {
+        for (var i=0; i<array.length; i++) {
+          if (array[i] == val)
+          {
+            return true;
+          }
+        }
+        return false;
+      }
+    </script>
+
+    <div class="blocks"></div>
+  </body>
+</html>

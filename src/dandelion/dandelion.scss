@@ -1,0 +1,343 @@
+@use 'sass:math';
+
+.dandelion {
+  position: absolute;
+  bottom: 20%;
+  left: calc(50% - 100px);
+  perspective: 2000px;
+
+  @media (min-height: 500px) {
+    bottom: 35%;
+  }
+
+  .dandelion-clock {
+    display: block;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+
+    &:after {
+      display: block;
+      position: absolute;
+      top: 100px;
+      left: 100px;
+      width: 20px;
+      height: 20px;
+      content: '';
+      background: linear-gradient(140deg, #f0f0f0, #e0e0e0);
+      border-radius: 50%;
+      margin: -10px 0 0 -10px;
+    }
+  }
+
+  .dandelion-clock-part1,
+  .dandelion-clock-part2,
+  .dandelion-clock-part3 {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+  }
+  .dandelion-clock-part1 {
+    transform: rotateX(0deg) rotateY(10deg) rotateZ(0deg);
+  }
+  .dandelion-clock-part2 {
+    transform: rotateX(30deg) rotateY(40deg) rotateZ(30deg);
+  }
+  .dandelion-clock-part3 {
+    transform: rotateX(60deg) rotateY(70deg) rotateZ(60deg);
+  }
+
+  .dandelion-stem {
+    position: absolute;
+    top: 100px;
+    left: 98px;
+    height: 1000px;
+    width: 8px;
+    background: linear-gradient(to right, #C4D390, #95A31B);
+    border-radius: 50%/0px 140px 0 0;
+    z-index: -1;
+  }
+}
+
+.pappus {
+  position: absolute;
+  top: 100px;
+  left: 100px;
+  height: 1px;
+  width: 100px;
+  background: #fff;
+  transform-origin: 0%;
+  transform-style: preserve-3d;
+  will-change: scale, transform;
+
+  span {
+    display: block;
+    position: absolute;
+    top: -25px;
+    left: 75px;
+    width: 100px; 
+    height: 50px;
+    content: '';
+    border: solid 2px #fff;
+    border-color: #fff transparent transparent transparent;
+    border-radius: 50%/50px 50px 0 0;
+    transform: rotateZ(-90deg);
+    filter: blur(1px);
+
+    .animate & {
+      transform: rotateZ(-90deg) rotateY(180deg);
+    }
+
+    &:nth-child(2) {
+      transform: rotateZ(-90deg) rotateY(60deg);
+
+      .animate & {
+        transform: rotateZ(-90deg) rotateY(240deg);
+      }
+    }
+    &:nth-child(3) {
+      transform: rotateZ(-90deg) rotateY(120deg);
+
+      .animate & {
+        transform: rotateZ(-90deg) rotateY(300deg);
+      }
+    }
+  }
+}
+.animate .pappus  {
+  --speed: 10s;
+  transition: transform var(--speed) ease-out, opacity var(--speed) ease-in;
+
+  span {
+    transition: transform 10s linear;
+  }
+}
+
+
+@for $i from 1 through 6 {
+  #{'.pappus:nth-child(' $i ')'} {
+    /*background: #ff0000;*/
+    transform: rotateZ(#{calc($i * 30deg)});
+
+    /*span {
+      border-color: #ff0000 transparent transparent transparent;
+    }*/
+  }
+
+  .animate .dandelion-clock-part1 #{'.pappus:nth-child(' $i ')'}  {
+    --rotateZ: #{($i - 1) * 30deg};
+    --rotateX: #{math.random(30) * 1deg};
+    --rotateY: #{math.random(10) * 9deg};
+    --translateX: #{(math.random(200) + 200) * 1px};
+    --translateY: #{math.random(5) * 10px};
+    --translateZ: #{(math.random(100) + 100) * 1px};
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateZ(var(--rotateZ)) rotateX(var(--rotateX)) rotateY(var(--rotateY)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+
+ .animate .dandelion-clock-part2 #{'.pappus:nth-child(' $i ')'}  {
+    --rotateZ: #{($i - 1) * 30deg};
+    --rotateX: #{math.random(30) * 1deg};
+    --rotateY: #{math.random(10) * 9deg};
+    --translateX: #{(math.random(200) + 200) * 1px};
+    --translateY: #{math.random(5) * 10px};
+    --translateZ: #{(math.random(100) + 100) * 1px};
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateZ(var(--rotateZ)) rotateX(var(--rotateX)) rotateY(var(--rotateY)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+
+  .animate .dandelion-clock-part3 #{'.pappus:nth-child(' $i ')'}  {
+    --rotateZ: #{$i * 20deg};
+    --rotateX: #{math.random(30) * 1deg};
+    --rotateY: #{math.random(10) * 9deg};
+    --translateX: #{((math.random(6) * 50) + 500) * 1px};
+    --translateY: #{(math.random(200) + 200) * 1px};
+    --translateZ: 0px;
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateZ(var(--rotateZ)) rotateX(var(--rotateX)) rotateY(var(--rotateY)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@for $i from 1 through 6 {
+  #{'.pappus:nth-child(' (6 + $i) ')'} {
+    /*background: #ffff00;*/
+    transform: rotateZ(#{calc((6 + $i) * 30deg)});
+
+    /*span {
+      border-color: #ffff00 transparent transparent transparent;
+    }*/
+  }
+
+  @if 6 + $i != 10 {
+    .animate .dandelion-clock-part1 #{'.pappus:nth-child(' (6 + $i) ')'} {
+      --rotateX: #{math.random(30) * 1deg};
+      --rotateY: #{(math.random(20) + 20) * 1deg};
+      --rotateZ: #{($i * 20deg) + 200deg};
+      --translateX: #{((math.random(6) * 50) + 500) * 1px};
+      --translateY: #{(math.random(50) + 50) * 1px};
+      --translateZ: 0px;
+      --speed: #{(math.random(8) * 0.25s) + 8s};
+
+      transform: rotateZ(var(--rotateZ)) rotateX(var(--rotateX)) rotateY(var(--rotateY)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+      opacity: 0;
+    }
+  } @else {
+    .animate .dandelion-clock-part1 #{'.pappus:nth-child(' (6 + $i) ')'} span {
+      transform: rotateZ(-90deg);
+      &:nth-child(2) {
+        transform: rotateZ(-90deg) rotateY(60deg);
+      }
+      &:nth-child(3) {
+        transform: rotateZ(-90deg) rotateY(120deg);
+      }
+    }
+  }
+
+  .animate .dandelion-clock-part2 #{'.pappus:nth-child(' (6 + $i) ')'} {
+    --rotateX: #{math.random(30) * 1deg};
+    --rotateY: #{(math.random(20) + 20) * 1deg};
+    --rotateZ: #{($i * 20deg) + 200deg};
+    --translateX: #{((math.random(6) * 50) + 500) * 1px};
+    --translateY: #{calc((math.random(50) + 50) * 1px)};
+    --translateZ: 0px;
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateZ(var(--rotateZ)) rotateX(var(--rotateX)) rotateY(var(--rotateY)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+
+  .animate .dandelion-clock-part3 #{'.pappus:nth-child(' (6 + $i) ')'} {
+    --rotateX: #{math.random(30) * -1deg};
+    --rotateY: #{($i * 20deg) + 160deg};
+    --rotateZ: #{((math.random(3) * 10) + 30) * 1deg};
+    --translateX: #{((math.random(6) * 50) + 300) * 1px};
+    --translateY: #{calc((math.random(50) + 100) * -1px)};
+    --translateZ: 0px;
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateY(var(--rotateY)) rotateX(var(--rotateX)) rotateZ(var(--rotateZ)) translateX(var(--translateX)) translateY(var(--translateY)) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@for $i from 1 through 5 {
+  #{'.pappus:nth-child(' (12 + $i) ')'} {
+    /*background: #00ffff;*/
+    transform: rotateY(#{calc($i * 30deg)});
+
+    /*span {
+      border-color: #00ffff transparent transparent transparent;
+    }*/
+  }
+
+  .animate .dandelion-clock-part1 #{'.pappus:nth-child(' (12 + $i) ')'} {
+    --rotateX: #{math.random(30) * 1deg};
+    --rotateY: #{($i * 20deg) + 15deg};
+    --rotateZ: #{math.random(20) * -1deg};
+    --translateX: #{((math.random(6) * 50) + 500) * 1px};
+    --translateY: #{(math.random(50) + 100) * -1px};
+    --translateZ: 0px;
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateZ(var(--rotateZ)) rotateX(var(--rotateX)) rotateY(var(--rotateY)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+
+  .animate .dandelion-clock-part2 #{'.pappus:nth-child(' (12 + $i) ')'} {
+    --rotateX: #{math.random(30) * -1deg};
+    --rotateY: #{($i * 20deg) + 15deg};
+    --rotateZ: #{(math.random(50) + 50) * -1deg};
+    --translateX: #{((math.random(6) * 50) + 500) * 1px};
+    --translateY: #{(math.random(50) + 100) * -1px};
+    --translateZ: 0px;
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateZ(var(--rotateZ)) rotateX(var(--rotateX)) rotateY(var(--rotateY)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+
+  .animate .dandelion-clock-part3 #{'.pappus:nth-child(' (12 + $i) ')'} {
+    --rotateX: #{(math.random(50) + 50) * 1deg};
+    --rotateY: #{($i * 20deg) + 15deg};
+    --rotateZ: #{math.random(20) * -1deg};
+    --translateX: #{((math.random(6) * 50) + 500) * 1px};
+    --translateY: #{(math.random(50) + 100) * -1px};
+    --translateZ: 0px;
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateZ(var(--rotateZ)) rotateX(var(--rotateX)) rotateY(var(--rotateY)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@for $i from 1 through 5 {
+  #{'.pappus:nth-child(' (17 + $i) ')'} {
+    /*background: #00ff00;*/
+    transform: rotateY(#{calc(($i * 30deg) + 180deg)});
+
+    /*span {
+      border-color: #00ff00 transparent transparent transparent;
+    }*/
+  }
+
+  .animate .dandelion-clock-part1 #{'.pappus:nth-child(' (17 + $i) ')'} {
+    --rotateX: #{math.random(30) * 1deg};
+    --rotateY: #{($i * 20deg) + 195deg};
+    --rotateZ: #{math.random(20) * -1deg};
+    --translateX: #{((math.random(6) * 50) + 300) * 1px};
+    --translateY: #{(math.random(50) + 100) * -1px};
+    --translateZ: 0px;
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+
+    transform: rotateY(var(--rotateY)) rotateX(var(--rotateX)) rotateZ(var(--rotateZ)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+
+  .animate .dandelion-clock-part2 #{'.pappus:nth-child(' (17 + $i) ')'} {
+    --rotateX: #{math.random(30) * -1deg};
+    --rotateY: #{($i * 20deg) + 195deg};
+    --rotateZ: #{math.random(20) * -1deg};
+    --translateX: #{((math.random(6) * 50) + 300) * 1px};
+    --translateY: #{(math.random(50) + 100) * -1px};
+    --translateZ: 0px;
+    --speed: #{(math.random(8) * 0.25s) + 8s};
+    
+    transform: rotateY(var(--rotateY)) rotateX(var(--rotateX)) rotateZ(var(--rotateZ)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+    opacity: 0;
+  }
+
+  @if 17 + $i != 19 {
+    .animate .dandelion-clock-part3 #{'.pappus:nth-child(' (17 + $i) ')'} {
+      --rotateX: #{math.random(30) * -1deg};
+      --rotateY: #{($i * 20deg) + 195deg};
+      --rotateZ: #{((math.random(3) * 10) + 30) * 1deg};
+      --translateX: #{((math.random(6) * 50) + 300) * 1px};
+      --translateY: #{(math.random(50) + 100) * -1px};
+      --translateZ: 0px;
+      --speed: #{(math.random(8) * 0.25s) + 8s};
+      
+      transform: rotateY(var(--rotateY)) rotateX(var(--rotateX)) rotateZ(var(--rotateZ)) translateX(var(--translateX)) translateY(var(--translateY)) translateZ(var(--translateZ)) scale(0.1);
+      opacity: 0;
+    }
+  } @else {
+    .animate .dandelion-clock-part3 #{'.pappus:nth-child(' (17 + $i) ')'} span {
+      transform: rotateZ(-90deg);
+      &:nth-child(2) {
+        transform: rotateZ(-90deg) rotateY(60deg);
+      }
+      &:nth-child(3) {
+        transform: rotateZ(-90deg) rotateY(120deg);
+      }
+    }
+  }
+}

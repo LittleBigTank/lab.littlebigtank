@@ -1,0 +1,261 @@
+@import url(http://fonts.googleapis.com/css?family=Geo);
+@import url(http://fonts.googleapis.com/css?family=Abril+Fatface);
+
+body {
+  place-content: center;
+  height: 100vh;
+  font-size: 62.4%;
+  background: #f9f9f9;
+  margin: 0;
+}
+
+#message {
+  text-align: center;
+  color: #333;
+  font-size: 1.6em;
+  line-height: 1.4em;
+  padding: 20px;
+}
+
+
+#jukeboxWrapper {
+  width: 412px;
+  color: #a28757;
+  margin: 20px auto;
+  -webkit-box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+  -moz-box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+  box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+}
+
+/* -- AMP ---- */
+#amp {
+  display: block;
+  position: relative;
+  width: 412px;
+  height: 174px;
+  background: url('img/amp.jpg') no-repeat;
+  background-size: 412px 174px;
+}
+
+#status {
+  display: block;
+  position: absolute;
+  top: 52px;
+  left: 27px;
+  width: 10px;
+  height: 10px;
+  background: url('img/stopped.gif') no-repeat !important;
+
+  &.playing {
+    background: url('img/playing.gif') no-repeat !important;
+  }
+  &.paused {
+    background: url('img/paused.gif') no-repeat !important;
+  }
+}
+
+#time {
+  position: absolute;
+  top: 36px;
+  left: 46px;
+  font-family: 'Times New Roman';
+  font-size: 4.2em;
+  font-weight: bold;
+}
+
+#trackName {
+  position: absolute;
+  top: 46px;
+  left: 163px;
+  font-family: 'Geo', sans-serif;
+  font-size: 2em;
+}
+
+#progress {
+  display: block;
+  position: absolute;
+  top: 105px;
+  left: 10px;
+  height: 7px;
+  width: 374px;
+  background: transparent;
+
+  &.ui-slider .ui-slider-handle {
+    position: absolute;
+    margin: -5px 0px 0px !important;
+    z-index: 2;
+    width: 20px;
+    height: 11px;
+    background: url('img/progress.png') no-repeat !important;
+    background-size: 20px 11px !important;
+    border: none;
+  }
+}
+
+#prev,
+#play,
+#pause,
+#stop,
+#next {
+  display: block;
+  position: absolute;
+  top: 135px;
+  left: 36px;
+  height: 20px;
+  width: 20px;
+  text-indent: -9999em;
+}
+#prev,
+#next {
+  top: 138px;
+  width: 14px;
+  height: 14px;
+}
+#play {
+  left: 66px;
+}
+#pause {
+  left: 100px;
+}
+#stop {
+  left: 135px;
+}
+#next {
+  left: 171px;
+}
+
+#shuffle,
+#repeat {
+  display: block;
+  position: absolute;
+  top: 140px;
+  left: 259px;
+  height: 16px;
+  width: 30px;
+  text-indent: -9999em;
+  background: url('img/switchOff.gif') no-repeat;
+  background-size: 23px 12px !important;
+
+  &.on {
+    background: url('img/switchOn.gif') no-repeat;
+  }
+}
+#repeat {
+  left: 320px;
+}
+
+#prev,
+#play,
+#pause,
+#stop,
+#next {
+  background: transparent;
+  opacity: 0;
+}
+
+.track-info {
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+
+/* -- DISPLAY ---- */
+#display {
+  display: block;
+  position: relative;
+  width: 412px;
+  height: 174px;
+  background: url('img/display.jpg') no-repeat;
+  background-size: 412px 174px;
+}
+
+#volume,
+#balance {
+  display: block;
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  height: 127px;
+  width: 7px;
+}
+#balance {
+  left: 47px;
+}
+
+#canvas {
+  display: block;
+  position: absolute;
+  top: 30px;
+  right: 14px;
+  width: 324px;
+  height: 120px;
+  margin: 0px;
+  padding: 0px;
+}
+
+
+/* -- TRACKS ---- */
+#trackListWrapper{
+  display: block;
+  position: relative;
+  width: 412px;
+  background: url('img/trackListBottom.jpg') no-repeat bottom center;
+  background-size: 412px 50px;
+  padding-bottom: 46px;
+
+  img {
+    display: block;
+  }
+}
+#trackList {
+  width: 412px;
+  font-family: 'Geo', sans-serif;
+  background: url('img/trackListMiddle.jpg') repeat-y;
+  background-size: 412px 12px;
+  text-align: left;
+  padding: 0px;
+  margin: 0px;
+
+  a {
+    display: block;
+    color: #a28757;
+    font-size: 1.6em;
+    text-decoration: none;
+    padding: 3px 5px;
+    margin: 0px 30px 1px 16px;
+
+    &:hover,
+    &.selected {
+      background: #e5c792;
+      color: #4e4537;
+    }
+  }
+
+  .tracklength {
+    float: right;
+  }
+}
+
+
+/* -- JQUERY SLIDER ---- */
+.ui-slider .ui-slider-handle {
+  position: absolute;
+  left: -0.3em;
+  margin: 0px 0px -0.7em;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  background: url('img/sliderHandle.png') no-repeat;
+  background-size: 14px 14px;
+  border: none;
+
+  &.ui-state-hover,
+  &.ui-state-active,
+  &.ui-state-focus {
+    border: none;
+    outline: none;
+  }
+}

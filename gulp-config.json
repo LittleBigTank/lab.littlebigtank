@@ -1,0 +1,15 @@
+{
+	"paths": {
+		"input": {
+			"root": "src",
+			"static": ["src/**/*", "!src/**/*.scss", "!src/**/*.psd", "!src/**/no-deploy/**/*", "!src/_no-deploy/**/*"],
+			"labStyles": ["src/**/*.scss"]
+		},
+		"output": {
+			"buildRoot": "./build",
+			"buildLab": "./build",
+			"devRoot": "./dist",
+			"devLab": "dist"
+		}
+	}
+}

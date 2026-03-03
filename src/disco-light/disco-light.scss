@@ -1,0 +1,178 @@
+@use 'sass:list';
+@use 'sass:math';
+
+.disco-light {
+    position: absolute;
+    top: calc(50% - 160px);
+    left: calc(50% - 160px);
+    width: 320px;
+    height: 320px;
+    background: #000;
+    border-radius: 50%;
+}
+
+.disco-ball {
+    --distance: 200;
+    position: absolute;
+    top: 130px;
+    left: 130px;
+    width: 60px;
+    height: 60px;
+    transform-style: preserve-3d;
+    transform-origin: center;
+    transform: rotateX(90deg) rotateZ(20deg) rotate(0deg);
+    animation: rotateDiscoBall 10s linear infinite;
+}
+
+@keyframes rotateDiscoBall {
+    0% { transform: rotateX(90deg) rotateZ(0deg) rotate(0deg); }
+    100% { transform: rotateX(90deg) rotateZ(360deg) rotate(0deg); }
+}
+
+.row {
+    transform-style: preserve-3d;
+
+    .light-pos {
+        transform-origin: center;
+        transform-style: preserve-3d;
+    }
+
+    .light {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        transform-origin: center;
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+
+        &:before {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(#0000 50%, rgba(0, 0, 0, 0.8));
+            border-radius: 50%;
+            content: '';
+            backface-visibility: hidden;
+        }
+
+        span {
+            display: block;
+            transform: translateZ(calc(var(--distance) * 1px)) translateX(calc(var(--distance) * -0.25px)) translateY(calc(((var(--distance) * 0.3) + 60) * -1px));
+            margin: -50px 0 0 -50px;
+
+            &:after {
+                position: absolute;
+                top: 50px;
+                left: 50px;
+                display: block;
+                height: calc(((var(--distance) / 2) + 60) * 1px);
+                width: calc(((var(--distance) / 2) + 60) * 1px);
+                content: '';
+                opacity: 0.4;
+                border-radius: 50%;
+                filter: blur(20px);
+            }
+        }
+
+        /*
+        span {
+            display: block;
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: inherit;
+            backface-visibility: hidden;
+
+            &:after {
+                display: block;
+                position: absolute;
+                width: 12px;
+                height: 20px;
+                content: '';
+                background: inherit;
+                transform: translateX(2px) translateY(-10px) rotateZ(60deg);
+            }
+
+            &:nth-child(1) {
+                transform: translateX(37px) translateY(30px) rotateZ(30deg) rotateY(13deg);
+            }
+            &:nth-child(2) {
+                transform: translateX(20px) translateY(40px) rotateZ(90deg) rotateY(13deg);
+            }
+            &:nth-child(3) {
+                transform: translateX(3px) translateY(30px) rotateZ(150deg) rotateY(13deg);
+            }
+            &:nth-child(4) {
+                transform: translateX(3px) translateY(10px) rotateZ(210deg) rotateY(13deg);
+            }
+            &:nth-child(5) {
+                transform: translateX(20px) translateY(0px) rotateZ(270deg) rotateY(13deg);
+            }
+            &:nth-child(6) {
+                transform: translateX(37px) translateY(10px) rotateZ(330deg) rotateY(13deg);
+            }
+        }
+        */
+    }
+
+    $colors: #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff;
+    $radius: 160;
+    $pi: 3.141592653589793238462643383279;
+    $rowCount: 6;
+    $tileCount: 5;
+    $inc: math.div($pi, $rowCount);
+
+    @function getColour($row, $light) {
+        $num: (($row - 1) * 8) + $light + 1;
+        @if $num > 6 { $num: $num - (math.floor(math.div($num, 6)) * 6) + 1 }
+
+        @return list.nth($colors, $num);
+    }
+
+    @for $row from 1 through $rowCount {
+        #{'&:nth-child(' $row ')'} {
+            $t: $inc * $row;
+            $rz: math.div(360, $tileCount);
+            $z: $radius * math.cos($t);
+            $angleInc: math.div(($pi*2), $tileCount);
+
+            @for $i from 1 through $tileCount {
+                $val: $angleInc * ($i - 1);
+                $rz: 0;
+                @if $row == 2 or $row == 4 {
+                    $val: math.div($angleInc, 2) + ($angleInc * ($i - 1));
+                    $rz: 36;
+                }
+                $x: $radius * math.cos($val) * math.sin($t);
+                $y: $radius * math.sin($val) * math.sin($t);
+
+                #{'.light-pos:nth-child(' $i ')'} {
+                    transform: translateX($x * 1px) translateY($y * 1px) translateZ($z * 1px);
+                    .light {
+                        transform: rotateZ($rz + (($i - 1) * 72deg)) rotateY($row * 30deg);
+                        background: getColour($row, $i);
+
+                        span:after {
+                            background: getColour($row, $i);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &:nth-child(3) .light-pos {
+        .light span:after { animation: hideBehind 10s linear infinite; }
+            
+        &:nth-child(2) .light span:after { animation-delay: -2s; }
+        &:nth-child(3) .light span:after { animation-delay: -4s; }
+        &:nth-child(4) .light span:after { animation-delay: -6s; }
+        &:nth-child(5) .light span:after { animation-delay: -8s; }
+    }
+}
+
+@keyframes hideBehind {
+    0%, 66.9999%, 84% { opacity: 0.4; }
+    67%, 83.9999% { opacity: 0; }
+}

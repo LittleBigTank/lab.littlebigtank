@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+}
+
+body {
+  place-content: center;
+  height: 100vh;
+  color: #333;
+  font-size: 62.4%;
+  text-align: center;
+  margin: 0 10px;
+}
+
+h1 {
+    font-size: 2.4em;
+    margin: 10px 0 10px;
+}
+
+p {
+    font-size: 1.6em;
+    line-height: 1.5em;
+    margin: 0 0 10px;
+}
+
+.panels-wrapper {
+    width: 300px;
+    height: 480px;
+    margin: 20px auto 0;
+}
+
+.panel {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 138px;
+    margin-top: -2px;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.panel1 {
+    height: 214px;
+    margin-top: 0;
+    z-index: 3;
+
+    .option-border {
+        height: 214px;
+    }
+}
+.panel2 {
+    z-index: 2;
+}
+.panel3 {
+    height: 132px;
+
+    .option-border {
+        height: 132px;
+    }
+}
+
+/* -- options panels ------ */
+.panel-options {
+    display: inline-block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform .25s ease-out;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.panel-option1,
+.panel-option2,
+.panel-option3,
+.panel-option4 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.panel-option1 {
+    transform: rotateY(0deg) translateZ(150px);
+}
+.panel-option2 {
+    transform: rotateY(90deg) translateZ(150px);
+}
+.panel-option3 {
+    transform: rotateY(180deg) translateZ(150px);
+}
+.panel-option4 {
+    transform: rotateY(270deg) translateZ(150px);
+}
+
+.panel-options.rotation-0 .panel-option3,
+.panel-options.rotation-0.rotate-left .panel-option2,
+.panel-options.rotation-0.rotate-right .panel-option4,
+.panel-options.rotation-1 .panel-option2,
+.panel-options.rotation-1.rotate-left .panel-option1,
+.panel-options.rotation-1.rotate-right .panel-option3,
+.panel-options.rotation-2 .panel-option1,
+.panel-options.rotation-2.rotate-left .panel-option4,
+.panel-options.rotation-2.rotate-right .panel-option2,
+.panel-options.rotation-3 .panel-option4,
+.panel-options.rotation-3.rotate-left .panel-option3,
+.panel-options.rotation-3.rotate-right .panel-option1 {
+    display: none;
+}
+
+/* -- options ------ */
+.option-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 138px;
+    border: solid 2px #333;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-top: 2px;
+}
+
+/* -- images ------ */
+.option-head1 {
+    background-image: url('options/head1.png');
+}
+.option-head2 {
+    height: 229px;
+    background-image: url('options/head2.png');
+}
+.option-head3 {
+    background-image: url('options/head3.png');
+}
+.option-head4 {
+    background-image: url('options/head4.png');
+}
+
+.option-body1 {
+    height: 170px;
+    background-image: url('options/body1.png');
+    margin-top: -28px;
+}
+.option-body2 {
+    height: 165px;
+    background-image: url('options/body2.png');
+    margin-top: -29px;
+}
+.option-body3 {
+    height: 273px;
+    background-image: url('options/body3.png');
+    margin-top: -96px;
+}
+.option-body4 {
+    height: 270px;
+    background-image: url('options/body4.png');
+    margin-top: -55px;
+}
+
+.option-legs1 {
+    background-image: url('options/legs1.png');
+}
+.option-legs2 {
+    background-image: url('options/legs2.png');
+}
+.option-legs3 {
+    background-image: url('options/legs3.png');
+}
+.option-legs4 {
+    background-image: url('options/legs4.png');
+}

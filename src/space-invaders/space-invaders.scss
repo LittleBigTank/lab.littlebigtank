@@ -1,0 +1,218 @@
+@import url(https://fonts.googleapis.com/css?family=Press+Start+2P);
+
+/* -- HTML5  ---------------- */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+nav,
+section {
+    display: block;
+}
+
+audio,
+canvas,
+video {
+    display: inline-block;
+    *display: inline;
+    *zoom: 1;
+}
+audio:not([controls]) {
+    display: none;
+}
+[hidden] {
+    display: none;
+}
+
+
+/* -- main ------ */
+* {
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    height: 100%;
+    font-family: 'Press Start 2P', cursive;
+    color: #fff;
+    font-size: 62.4%;
+    text-align: center;
+    background: #f90000 url('img/snowflake.gif');
+    margin: 0px;
+}
+
+#canvas-wrapper {
+    position: relative;
+    height: 100%;
+    width: 300px;
+    place-content: center;
+    background: #000;
+    margin: 0 auto;
+    -webkit-box-shadow: 0px 0px 10px 2px #000;
+    -moz-box-shadow: 0px 0px 10px 2px #000;
+    box-shadow: 0px 0px 10px 2px #000;
+}
+#canvas {
+    background: #000;
+}
+
+h1,
+p.h1 {
+    font-size: 3em;
+    line-height: 1.2em;
+    text-align: center;
+    padding: 0;
+    margin: 30px 0 30px;
+}
+p,
+a {
+    display: block;
+    font-size: 1.4em;
+    line-height: 1.6em;
+    padding: 0 0 1em;
+    margin: 0;
+}
+ul,
+ul li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+ul {
+    margin: 0 0 2em 0;
+}
+ul li {
+    font-size: 1.4em;
+    padding-bottom: 0.5em;
+}
+ul li span {
+    display: inline-block;
+    vertical-align: top;
+    padding-top: 14px;
+}
+ul.scoring {
+    padding-bottom: 2.5em;
+}
+ul.controls li span{
+    width: 70px;
+    text-align: left;
+}
+
+a.btn {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 0;
+}
+
+.no-widow {
+    white-space: nowrap;
+}
+
+#intro,
+#score,
+#gameOver,
+#completed {
+    position: absolute;
+    top: 50%;
+    width: 300px;
+    padding: 10px 20px;
+    margin-top: -295px;
+}
+#score {
+    padding: 10px;
+}
+
+#score,
+#gameOver,
+#completed,
+#touchButtons,
+.in-game #intro,
+ul.controls,
+.scoring-btn,
+.show-controls .scoring,
+.show-controls .controls-btn,
+.touch .controls-btn,
+.canvas-message,
+.no-js .sub-header,
+.no-js .scoring,
+.no-js .controls,
+.no-js .intro-buttons,
+.no-canvas .sub-header,
+.no-canvas .scoring,
+.no-canvas .controls,
+.no-canvas .intro-buttons,
+.js .js-message  {
+    display: none;
+}
+.in-game #score,
+.touch .in-game #touchButtons,
+.game-over #gameOver,
+.completed #completed,
+.show-controls .controls,
+.show-controls .scoring-btn,
+.no-canvas .canvas-message {
+    display: block;
+}
+
+#score p {
+    font-size: 0.9em;
+    text-align: right;
+}
+
+#touchButtons {
+    padding: 60px 0 20px;
+    background: #000;
+}
+#touchButtons span {
+    display: inline-block;
+    height: 70px;
+    width: 70px;
+    font-size: 2em;
+    background: #f90000;
+    padding-top: 25px;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    margin: 0 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+   -webkit-tap-highlight-color: transparent; /* For some Androids */
+}
+#touchButtons span.left {
+    background: #f90000 url('img/btn-left.gif') no-repeat center center;
+}
+#touchButtons span.right {
+    background: #f90000 url('img/btn-right.gif') no-repeat center center;
+}
+#touchButtons span.fire {
+    background: #f90000 url('img/btn-up.gif') no-repeat center center;
+}
+
+@media (min-width: 600px) {
+    #canvas-wrapper {
+        width: 600px;
+    }
+    #intro,
+    #score,
+    #gameOver,
+    #completed {
+        width: 600px;
+    }
+
+    h1,
+    p.h1 {
+        margin: 50px 0;
+    }
+    #score p {
+        font-size: 1em;
+    }
+}

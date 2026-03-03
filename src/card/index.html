@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Card</title>
+        <meta name="author" content="Alexander McCormick" />
+        <meta name="keywords" content="3D, Card, Charizard, CSS, CSS3, Pokemon" />
+        <meta name="description" content="3D Charizard Pokemon card with glimmer effect built primarily in CSS3 with minimal Javascript" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            * { box-sizing: border-box; }
+
+            html {
+                background: #fff;
+            }
+            body {
+                text-align: center;
+                margin: 10px;
+                overflow: hidden;
+
+                @media (min-width: 480px) and (min-height: 900px) {
+                    display: grid;
+                    place-content: center;
+                    width: 100vw;
+                    height: 100vh;
+                    margin: 0;
+                }
+            }
+
+            .card-wrapper {
+                --r-clr-1: #942929;
+                --r-clr-2: #98752f;
+                --r-clr-3: #598f24;
+                --r-clr-4: #248f8f;
+                --r-clr-5: #248f8f;
+                --r-clr-6: #2b639c;
+                --r-clr-7: #5e247b;
+                --rY: 0deg;
+                --rX: 0deg;
+                --shadowSkew: 0deg;
+                --shadowH: 30px;
+
+                position: relative;
+                width: 300px;
+                perspective: 600px;
+                margin: 0 auto;
+
+                &:after {
+                    --sh-width: calc(100% - 300px + (var(--shadowH) * 10));
+                    position: absolute;
+                    bottom: -60px;
+                    left: calc(50% - (var(--sh-width) * 0.5));
+                    width: var(--sh-width);
+                    height: var(--shadowH);
+                    content: '';
+                    background: radial-gradient(farthest-side, #666 0%, #6660);
+                    transform: skewY(var(--shadowSkew));
+                    transition: all 0.5s linear;
+
+                    @media (min-width: 480px) {
+                        bottom: -80px;
+                    }
+                }
+
+                @media (min-width: 480px) {
+                    width: 400px;
+                }
+
+                &.mouse-over .card,
+                &.mouse-over:after {
+                    transition: none;
+                }
+            }
+
+            .card {
+                --width: 300px;
+                --height: 420px;
+                @media (min-width: 480px) {
+                    --width: 400px;
+                    --height: 559px;
+                }
+
+                width: var(--width);
+                height: var(--height);
+                transform: rotateY(var(--rY)) rotateX(var(--rX));
+                transition: all 0.5s linear;
+                border-radius: 20px;
+                overflow: hidden;
+
+                .card-layer {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+
+                    &.card-background {
+                        height: var(--height);
+                        border-radius: 20px;
+                        overflow: hidden;
+                    }
+
+                    &.card-border,
+                    &.card-name {
+                        border-radius: 20px;
+                    }
+
+                    &.card-border {
+                        height: 100%;
+                        width: 100%;
+                        border: solid 12px #000;
+
+                        @media (min-width: 480px) {
+                            border: solid 16px #000;
+                        }
+                    }
+
+                    &.card-character {
+                        top: 22px;
+                        img {
+                            width: 312px;
+                            height: 312px;
+                        }
+
+                        @media (min-width: 480px) {
+                            top: 28px;
+                            img {
+                                width: 416px;
+                                height: 416px;
+                            }
+                        }
+                    }
+
+                    &.card-flames {
+                        top: 52px;
+                        left: -12px;
+                        width: 322px;
+                        height: 230px;
+
+                        @media (min-width: 480px) {
+                            top: 69px;
+                            left: -15px;
+                            width: 429px;
+                            height: 306px;
+                        }
+                    }
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .depth-on {
+                transform-style: preserve-3d;
+                overflow: visible;
+
+                .card-layer {
+                    transform: translateZ(1px);
+
+                    &:nth-child(2) {
+                        transform: translateZ(20px) scale(0.97);
+                    }
+                    &:nth-child(3) {
+                        transform: translateZ(40px) scale(0.935);
+                    }
+                    &:nth-child(4) {
+                        transform: translateZ(60px) scale(0.90);
+                    }
+                    &:nth-child(5) {
+                        transform: translateZ(80px) scale(0.87);
+                    }
+                    &:nth-child(6) {
+                        transform: translateZ(100px) scale(0.84);
+                    }
+
+                    &.card-flames {
+                        top: 60px;
+                        left: -12px;
+
+                        @media (min-width: 480px) {
+                            top: 78px;
+                            left: -14px;
+                        }
+                    }
+
+                    &.card-character {
+                        top: 24px;
+                        left: -1px;
+
+                        @media (min-width: 480px) {
+                            top: 30px;
+                        }
+                    }
+                }
+            }
+
+            .shimmer-on {
+                .shimmer {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    display: grid;
+                    opacity: 0.4;
+
+                    filter: brightness(1) contrast(2) saturate(1);
+                    mix-blend-mode: color-dodge;
+                    background-blend-mode: luminosity, soft-light;
+
+                    transform: translateZ(2px);
+                    transform-style: preserve-3d;
+
+                    background-image: linear-gradient(-45deg, var(--r-clr-1), var(--r-clr-5)),
+                                    linear-gradient(-30deg, var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7), var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7), var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7), var(--r-clr-1));
+                    background-position: calc(25% + 50% * var(--shineBgX1)) calc(25% + 50% * var(--shineBgY1)),
+                                        calc(25% + var(--shineBgX2) / 2) calc(25% + var(--shineBgY2) / 2);
+                    background-size: 200% 200%,
+                                    400% 400%;
+
+    /*
+                    &:before,
+                    &:after {
+                        grid-area: 1 / 1;
+                        content: "";
+                        transform: translateZ(1px);
+                    }
+
+                    &:before {
+                        filter: brightness(2.5) contrast(1);
+                        mix-blend-mode: multiply;
+                        background-blend-mode: hard-light, multiply;
+                        background-position: 50%;
+                        background-size: cover;
+                        opacity: 1;
+                    }
+                    &:after {
+                        filter: brightness(0.5) contrast(2) saturate(1);
+                        mix-blend-mode: exclusion;
+                        background-blend-mode: soft-light;
+                        background-image:
+                            linear-gradient(-60deg, var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7), var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7), var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7), var(--r-clr-1));
+                        background-position: var(--shineBgX2) var(--shineBgY2);
+                        background-size: 400% 400%;
+                    }
+    */
+                }
+
+                .card-character .shimmer {
+                    --mask-img: url('card-character.png');
+                    --mask-pos: 0 -0;
+                    --mask-size: 312px 312px;
+
+                    @media (min-width: 480px) {
+                        --mask-size: 416px 416px;
+                    }
+
+                    -webkit-mask-image: var(--mask-img);
+                    mask-image: var(--mask-img);
+                    -webkit-mask-position: var(--mask-pos);
+                    mask-position: var(--mask-pos);
+                    -webkit-mask-size: var(--mask-size);
+                    mask-size: var(--mask-size);
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    opacity: 0.3;
+                }
+            }
+
+            .controls {
+                color: #999;
+                margin: 20px;
+
+                @media (min-height: 740px) {
+                    margin-bottom: calc((100vh - 700px) / 2);
+                }
+                @media (min-height: 860px) {
+                    margin-bottom: 80px;
+                }
+
+                @media (min-width: 480px) {
+                    margin: 20px 20px 30px;
+                }
+
+                @media (min-width: 480px) and (min-height: 900px) {
+                    position: absolute;
+                    top: 20px;
+                    left: 0;
+                    width: 100%;
+                    margin: 0;
+                }
+
+                p {
+                    font-size: 0.875em;
+                    line-height: 1.25em;
+                    margin: 0;
+
+                    &:last-child {
+                        font-size: 0.75em;
+                    }
+                }
+            }
+
+            .toggle-wrapper {
+                display: block;
+                height: 64px;
+                margin: 10px;
+
+                @media (min-width: 480px) {
+                    display: inline-block;
+                }
+            }
+
+            .toggle {
+                --width: 90px;
+                --height: 30px;
+
+                position: relative;
+                width: var(--width);
+                height: var(--height);
+                margin: 0 auto;
+
+                input {
+                    display: none;
+                }
+
+                label {
+                    width: var(--width);
+                    height: var(--height);
+                    cursor: pointer;
+                }
+
+                .toggle-name {
+                    display: block;
+                    color: #999;
+                    font-size: 14px;
+                    text-transform: uppercase;
+                    text-align: center;
+                    margin-bottom: 10px;
+                }
+
+                .track {
+                    position: absolute;
+                    width: var(--width);
+                    height: var(--height);
+                    left: 0;
+                    border: solid 1px #999;
+                    border-radius: 20px;
+                    box-shadow: 0 0 6px 0 rgba(0,0,0,0.5) inset;
+                }
+
+                .thumb {
+                    position: absolute;
+                    width: calc(var(--height) * 1.5);
+                    height: calc(var(--height) * 1.5);
+                    top: calc((var(--height) * 0.5) + 3px);
+                    left: 0;
+                    background: #fff;
+                    border: solid 1px #999;
+                    border-radius: 50%;
+                    box-shadow: 0 0 6px 0 rgba(0,0,0,0.5) inset;
+                    z-index: 1;
+                    transition: left 0.2s ease;
+                    cursor: pointer;
+                }
+
+                .txt {
+                    &:before, 
+                    &:after {
+                        position: absolute;
+                        left: calc(var(--height) * 0.5);
+                        top: 25%;
+                        content: "ON";
+                        font-size: 14px;
+                        color: #999;
+                    }
+                    &:after {
+                        content: "OFF";
+                        left: auto;
+                        right: calc(var(--height) * 0.5);
+                    }
+                }
+
+                input:checked + label .thumb {
+                    left: calc(100% - (var(--height) * 1.5));
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="controls">
+            <div class="toggle-wrapper">
+                <div class="toggle">
+                    <span class="toggle-name">Shimmer</span>
+                    <input id="btn-shimmer" type="checkbox" checked />
+                    <label for="btn-shimmer" onclick="setFeature('shimmer')">
+                        <span class="track"><span class="txt"></span></span>
+                        <span class="thumb"></span>
+                    </label>
+                </div>
+            </div>
+    
+            <div class="toggle-wrapper">
+                <div class="toggle">
+                    <span class="toggle-name">Depth</span>
+                    <input id="btn-depth" type="checkbox" checked />
+                    <label for="btn-depth" onclick="setFeature('depth')">
+                        <span class="track"><span class="txt"></span></span>
+                        <span class="thumb"></span>
+                    </label>
+                </div>
+            </div>
+
+            <p>Hover to interact with the card <span class="no-wrap">in 3D</span></p>
+            <p>(touch and drag on <span class="no-wrap">touch devices)</span></p>
+        </div>
+
+        <div class="card-wrapper"
+            style="--rX: 0deg; --rY: 0deg; --shadowSkew: 0deg; --shadowH: 30px; --shineBgX1: 0.5; --shineBgY1: 0.5; --shineBgX2: 50%; --shineBgY2: 50%;">
+            <div class="card shimmer-on depth-on">
+                <div class="card-background card-layer">
+                    <img src="card-bg.jpg" alt="" />
+                    <div class="shimmer"></div>
+                </div>
+                
+                <div class="card-border card-layer"></div>
+
+                <div class="card-layer card-character">
+                    <img src="card-character.png" alt="" />
+                    <div class="shimmer"></div>
+                </div>
+
+                <img src="card-name.png" alt="" class="card-layer card-name" />
+                <img src="card-stats.png" alt="" class="card-layer" />
+                <img src="card-flames.png" alt="" class="card-layer card-flames" />
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            function getCardEle(ele) {
+                if (ele.className.indexOf('card ') === -1)
+                    return getCardEle(ele.parentNode);
+                
+                return ele;
+            }
+
+            function styleValuesToString(xPercent, yPercent, rX, rY) {
+                const r = '--rX: ' + rX + 'deg; --rY: ' + rY + 'deg; ';
+                const s = '--shadowSkew: ' + (rY * -.5) +'deg; --shadowH: ' + ((rX * 0.5) + 30) + 'px; ';
+                const xy = '--shineBgX1: ' + xPercent + '; --shineBgY1: ' + yPercent + '; --shineBgX2: ' + (xPercent * 100) + '%; --shineBgY2: ' + (yPercent * 100) + '%;';
+
+                return r + s + xy;
+            }
+
+            let calcStyleValuesLast = Date.now();
+            function calcStyleValues (target, x, y) {
+                // throttle calls to help Chrome
+                if (Date.now() - calcStyleValuesLast < 20)
+                    return;
+                calcStyleValuesLast = Date.now();
+
+                const cardEle = getCardEle(target);
+                const rect = cardEle.getBoundingClientRect();
+                const xPercent = (x - rect.left) / rect.width;
+                const yPercent = (y - rect.top) / rect.height;
+                const rX = (yPercent * 40) -20;
+                const rY = (xPercent * -40) +20;
+
+                if (rX < -45) rX = -45;
+                if (rX > 45) rX = 45;
+                if (rY < -45) rY = -45;
+                if (rY > 45) rY = 45;
+
+                if (cardEle.parentNode.className.indexOf(' mouse-over') === -1)
+                    cardEle.parentNode.className += ' mouse-over';
+                cardEle.parentNode.style = styleValuesToString(xPercent, yPercent, rX, rY);
+            }
+
+            function cardReset (target) {
+                const cardEle = getCardEle(target);
+                cardEle.parentNode.className = cardEle.parentNode.className.replace(' mouse-over', '');
+                cardEle.parentNode.style = styleValuesToString(0.5, 0.5, 0, 0); 
+            }
+            
+            const card = document.getElementsByClassName('card')[0];
+            card.addEventListener("mousemove", (e) => {
+                calcStyleValues(e.target, e.clientX, e.clientY);
+            });
+            card.addEventListener("touchmove", (e) => {
+                calcStyleValues(e.target, e.changedTouches[0].pageX, e.changedTouches[0].pageY);
+            });
+            card.addEventListener("mouseout", (e) => {
+                cardReset(e.target);
+            });
+            card.addEventListener("touchend", (e) => {
+                cardReset(e.target);
+            });
+
+            function setFeature (feature) {
+                const checked = !document.getElementById('btn-' + feature).checked;
+                const card = document.getElementsByClassName('card')[0];
+                const featureClass = feature + '-on';
+                let className = card.className;
+
+                if (checked) {
+                    className = className + ' ' + featureClass;
+                } else {
+                    className = className.replace(featureClass,'');
+                }
+
+                card.className = className.replace('  ', ' ');
+            }
+        </script>
+    </body>
+</html>

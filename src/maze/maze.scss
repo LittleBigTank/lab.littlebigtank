@@ -1,0 +1,102 @@
+@function gridPoint ($x, $space) {
+  @return calc(($x * $space) + ($space * 0.05) + 1px);
+}
+
+.maze-wrapper {
+  --space: 40px;
+  @media (min-width: 480px) and (min-height: 480px) {
+    --space: 60px;
+  }
+  @media (min-width: 640px) and (min-height: 640px) {
+    --space: 80px;
+  }
+
+  width: calc((var(--space) * 8));
+  height: calc((var(--space) * 8));
+  padding: calc(var(--space) - 1px) 0 0 calc(var(--space) - 1px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.maze {
+  display: block;
+  position: relative;
+  width: calc((var(--space) * 6) + 2px);
+  height: calc((var(--space) * 6) + 2px);
+  --line: linear-gradient(#000 0 0) no-repeat;
+  background:
+      var(--line), var(--line), var(--line), var(--line), var(--line), var(--line),
+      var(--line), var(--line), var(--line), var(--line), var(--line), var(--line), var(--line),
+      var(--line), var(--line), var(--line), var(--line), var(--line), var(--line),
+      var(--line),
+      var(--line),
+      var(--line);
+  background-size:
+      2px var(--space), calc(var(--space) * 6) 2px, 2px calc(var(--space) * 4), 2px calc(var(--space) + 2px), calc(var(--space) * 6) 2px, 2px calc(var(--space) * 4),
+      var(--space) 2px, 2px calc(var(--space) + 2px), var(--space) 2px, 2px calc(var(--space) * 2), calc(var(--space) * 2) 2px, 2px calc((var(--space) * 2) + 2px), var(--space) 2px,
+      2px calc(var(--space) * 2), calc(var(--space) * 4) 2px, var(--space) 2px, 2px var(--space), 2px calc((var(--space) * 2) + 2px), var(--space) 2px,
+      2px calc(var(--space) * 2),
+      2px var(--space),
+      var(--space) 2px;
+  background-position:
+      0 0, 0 0, calc(var(--space) * 6) 0, calc(var(--space) * 6) calc(var(--space) * 5), 0 calc(var(--space) * 6), 0 calc(var(--space) * 2),
+      0 calc(var(--space) * 2), var(--space) var(--space), var(--space) var(--space), calc(var(--space) * 2) var(--space), calc(var(--space) * 2) calc(var(--space) * 3), calc(var(--space) * 4) var(--space), calc(var(--space) * 4) var(--space),
+      var(--space) calc(var(--space) * 3), var(--space) calc(var(--space) * 4), var(--space) calc(var(--space) * 5), calc(var(--space) * 4) calc(var(--space) * 4), calc(var(--space) * 5) calc(var(--space) * 2), calc(var(--space) * 5) calc(var(--space) * 3),
+      calc(var(--space) * 3) 0,
+      calc(var(--space) * 3) calc(var(--space) * 5),
+      calc(var(--space) * 5) calc(var(--space) * 5);
+  animation: MazeFlip 40s infinite;
+  animation-timing-function: linear;
+
+  &:before {
+      display: block;
+      position: absolute;
+      top: gridPoint(1, var(--space));
+      left: gridPoint(1, var(--space));
+      content: '';
+      width: calc(var(--space) - (var(--space) * 0.1));
+      height: calc(var(--space) - (var(--space) * 0.1));
+      background: #000;
+      box-sizing: border-box;
+      border-radius: 50%;
+      border: solid 4px #fff; // stop denting
+      animation: MazeSolution 20s infinite;
+      animation-direction: alternate;
+      animation-timing-function: ease-in;
+  }
+}
+
+@keyframes MazeFlip {
+  0%, 49% { rotate: 0deg }
+  50%, 99% { rotate: 180deg }
+  100% { rotate: 360deg }
+}
+
+@keyframes MazeSolution {
+  0%, 2.5% { top: gridPoint(1, var(--space)); left: gridPoint(-1, var(--space)) }
+  5%    { top: gridPoint(1, var(--space)); left: gridPoint(0, var(--space)) }
+  7.5%  { top: gridPoint(0, var(--space)); left: gridPoint(0, var(--space)) }
+  12.5% { top: gridPoint(0, var(--space)); left: gridPoint(2, var(--space)) }
+  17.5% { top: gridPoint(2, var(--space)); left: gridPoint(2, var(--space)) }
+  20%   { top: gridPoint(2, var(--space)); left: gridPoint(3, var(--space)) }
+  25%   { top: gridPoint(0, var(--space)); left: gridPoint(3, var(--space)) }
+  30%   { top: gridPoint(0, var(--space)); left: gridPoint(5, var(--space)) }
+  35%   { top: gridPoint(2, var(--space)); left: gridPoint(5, var(--space)) }
+  37.5% { top: gridPoint(1, var(--space)); left: gridPoint(5, var(--space)) }
+  40%   { top: gridPoint(1, var(--space)); left: gridPoint(4, var(--space)) }
+  45%   { top: gridPoint(3, var(--space)); left: gridPoint(4, var(--space)) }
+  52.5% { top: gridPoint(3, var(--space)); left: gridPoint(1, var(--space)) }
+  57.5% { top: gridPoint(1, var(--space)); left: gridPoint(1, var(--space)) }
+  60%   { top: gridPoint(2, var(--space)); left: gridPoint(1, var(--space)) }
+  62.5% { top: gridPoint(2, var(--space)); left: gridPoint(0, var(--space)) }
+  70%   { top: gridPoint(5, var(--space)); left: gridPoint(0, var(--space)) }
+  75%   { top: gridPoint(5, var(--space)); left: gridPoint(2, var(--space)) }
+  77.5% { top: gridPoint(4, var(--space)); left: gridPoint(2, var(--space)) }
+  80%   { top: gridPoint(4, var(--space)); left: gridPoint(1, var(--space)) }
+  85%   { top: gridPoint(4, var(--space)); left: gridPoint(3, var(--space)) }
+  87.5% { top: gridPoint(5, var(--space)); left: gridPoint(3, var(--space)) }
+  /*87.5% { top: gridPoint(5, var(--space)); left: gridPoint(5, var(--space)) }*/
+  90%   { top: gridPoint(5, var(--space)); left: gridPoint(4, var(--space)) }
+  92.5% { top: gridPoint(4, var(--space)); left: gridPoint(4, var(--space)) }
+  97.5%, 100% { top: gridPoint(4, var(--space)); left: gridPoint(6, var(--space)) }
+}

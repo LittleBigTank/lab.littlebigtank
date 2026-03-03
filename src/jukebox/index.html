@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Jukebox</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Alexander McCormick" />
+    <meta name="keywords" content="Canvas, HTML5, Javascript, Jukebox" />
+    <meta name="description" content="Jukebox built in JavaScript back in 2013 designed to look like a winamp player" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script type="text/javascript"
+            src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script type="text/javascript"
+            src="jquery-ui-1.9.2.custom.min.js"></script>
+    <script type="text/javascript"
+            src="../html5Common.js"></script>
+    <script type="text/javascript"
+            src="track.js"></script>
+    <script type="text/javascript"
+            src="audioPlayer.js"></script>
+
+    <link type="text/css"
+          rel="stylesheet"
+          href="jukebox.css"></link>
+
+    <script type="text/javascript">
+      var tracks = [];
+      tracks.push(['Brad Paisley - Online', 'tracks/01-online.ogg']);
+      tracks.push(['Brad Paisley - Alcohol', 'tracks/02-alcohol.ogg']);
+      tracks.push(['Brad Paisley - Still A Guy', 'tracks/03-imStillAGuy.ogg']);
+
+      $(document).ready(function() {
+        if (isCanvasSupported()
+            && isAudioContextSupported()) {
+          $("#message").hide();
+          setupCanvas("canvas");
+          player = new AudioPlayer('player', $("#canvas")[0]);
+          player.addTrackList();
+          initVolume(player.volume);
+          initBalance(player.balance);
+          initProgress();
+        }
+        else {
+          $("#message").show();
+        }
+      });
+
+      function initVolume(val) {
+        $("#volume").slider({
+          orientation: "vertical",
+          range: "min",
+          min: 0,
+          max: 10,
+          value: val,
+          slide: function(event, ui) {
+            player.setVolume(ui.value);
+          }
+        });
+      }
+
+      function initBalance(val) {
+        $("#balance").slider({
+          orientation: "vertical",
+          range: "min",
+          min: 0,
+          max: 10,
+          value: val,
+          slide: function(event, ui) {
+            player.setBalance(ui.value);
+          }
+        });
+      }
+
+      function initProgress() {
+        $("#progress").slider({
+          range: "min",
+          min: 0,
+          max: $("#progress").width(),
+          value: 0,
+          start: function(event, ui) {
+            player.pauseAudio(0);
+          },
+          stop: function(e,ui){
+            player.setTrackPos(ui.value);
+          }
+        });
+      }
+
+      function callEqualiser() {
+        player.outputEqualiser();
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>JavaScript needs to be enabled</noscript>
+    <div id="message">Your browser does not support the HTML5 canvas or webkitAudioContext please try in Chrome.</div>
+
+    <div id="jukeboxWrapper">
+      <div id="amp">
+        <div id="status"></div>
+        <div id="time"></div>
+        <div id="trackName"></div>
+        <div id="progress"></div>
+        <a id="prev" href="javascript: player.prevTrack()">prev</a>
+        <a id="play" href="javascript: player.unpauseAudio()">play</a>
+        <a id="pause" href="javascript: player.pauseAudio(true)">pause</a>
+        <a id="stop" href="javascript: player.stopAudio()">stop</a>
+        <a id="next" href="javascript: player.nextTrack()">next</a>
+        <a id="shuffle" href="javascript: player.toggleShuffle()">shuffle</a>
+        <a id="repeat" href="javascript: player.toggleRepeat()">repeat</a>
+      </div>
+      <div id="display">
+        <div id="volume"></div>
+        <div id="balance"></div>
+        <canvas id="canvas"></canvas>
+      </div>
+      <div id="trackListWrapper">
+        <img src="img/trackListTop.jpg" alt="" width="412" />
+        <div id="trackList"></div>
+      </div>
+    </div>
+  </body>
+</html>

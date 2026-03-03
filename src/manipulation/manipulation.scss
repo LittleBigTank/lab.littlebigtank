@@ -1,0 +1,98 @@
+html, body {
+  height: 100%;
+  margin: 0px;
+  padding: 0px;
+}
+body {
+  text-align: center;
+  font-family: Georgia,"Times New Roman",Times,serif;
+  font-size: 62.4%;
+  color: #666;
+  background: #f9f9f9;
+  overflow-y: scroll;
+}
+
+a {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  width: 160px;
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #fff;
+  background: #999;
+  border: none;
+  -moz-border-radius: 3px;
+  border-radius: 3px;
+  padding: 5px 0px;
+  margin: 0px 0px 0px 100px;
+  cursor: pointer;
+}
+
+#panelWrapper {
+  width: 100%;
+  background: #f3f3f3;
+  border-bottom: 1px solid #999;
+}
+#panel {
+  text-align: left;
+  width: 400px;
+  padding: 10px 0px 20px;
+  margin: 0px auto;
+}
+.field {
+  clear: both;
+  padding-top: 10px;
+
+  &:after {
+    content: ".";
+    display: block;
+    clear: both;
+    visibility: hidden;
+    line-height: 0;
+    height: 0;
+  }
+
+  p {
+    clear: both;
+    font-size: 1.2em;
+    margin: 0px 0px 0px 100px;
+    padding-top: 5px;
+  }
+}
+label {
+  float: left;
+  width: 100px;
+  font-size: 1.6em;
+  padding-top: 4px;
+}
+input, select { 
+  float: left;
+  width: 160px;
+  border: 1px solid #999;
+  -moz-border-radius: 3px;
+  border-radius: 3px;
+  padding: 5px;
+}
+input[type="file"]  {
+  width: auto;
+  border: 0px;
+  padding: 0px;
+}
+
+#canvasWrapper {
+  font-size: 2.6em;
+  padding: 10px 0px;
+}
+#buttons,
+#message {
+  display: none;
+}
+canvas {
+  display: none;
+  border: 1px solid #999;
+  margin: 10px;
+  -webkit-box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.4);
+  -moz-box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.4);
+  box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.4);
+}

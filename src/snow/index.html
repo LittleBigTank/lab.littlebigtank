@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Snow (CSS only)</title>
+        <meta name="author" content="Alex McCormick">
+        <meta name="keywords" content="CSS, CSS3, Seasons, Snow" />
+        <meta name="description" content="Snow falling in pure CSS following Rain which was built back in 2013. Built to compare the changes in web techology and how CSS has gone from colouring pixels to full animations" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            html {
+                background: #000;
+            }
+            body {
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(#0E132F, #000);
+                margin: 0;
+                overflow: hidden;
+            }
+
+            .snowflakes {
+                position: relative;
+                width: 100vw;
+                height: 100vh;
+                overflow: hidden;
+            }
+
+            .message-wrapper {
+                display: grid;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                place-content: center;
+            }
+
+            .message {
+                position: relative;
+                max-width: 600px;
+                font-size: 1em;
+                color: #0E132F;
+                text-align: justify;
+                letter-spacing: 1px;
+                line-height: 1.25em;
+                background: #fff;
+                border-radius: 20px;
+                padding: 30px 20px;
+                margin: 0 10px;
+                opacity: 0.9;
+
+                &.close {
+                    display: none;
+                }
+
+                p {
+                    padding: 0 0 0.5em;
+                    margin: 0;
+
+                    &:last-child {
+                        padding: 0;
+                    }
+                }
+
+                .no-wrap {
+                    white-space: nowrap;
+                }
+
+                a {
+                    color: #0E132F;
+                }
+
+                button {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    font-size: 16px;
+                    padding: 10px 15px;
+                    background: transparent;
+                    border: none;
+                    cursor: pointer;
+                }
+            }
+
+            @media (min-width: 480px) {
+                .message {
+                    font-size: 1.25em;
+                    padding: 40px;
+                    margin: 0 20px;
+
+                    
+                    button {
+                        top: 5px;
+                        right: 5px;
+                        font-size: 24px;
+                    }
+                }
+            }
+
+            @media (min-width: 900px) {
+                .message {
+                    font-size: 1.5em;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="./snowflake.css" />
+        
+        <script type="text/javascript">
+            function closeMessage () {
+                document.getElementsByClassName('message')[0].className = 'message close';
+            }
+
+            function addMessage () {
+                const closeBtn = document.createElement('button');
+                closeBtn.onclick = closeMessage;
+                closeBtn.innerHTML = 'X';
+
+                const para1 = document.createElement('p');
+                para1.innerHTML = 'In 2013, I created <a href="/lab/rain" target="_blank">Rain</a> using JavaScript prototyping.';
+
+                const para2 = document.createElement('p');
+                para2.innerHTML = 'With the evolution of CSS animations and the power of SASS enabling iteration and randomization, I was inspired to explore a similar concept but this time without a single line of JavaScript.';
+
+                const para3 = document.createElement('p');
+                para3.innerHTML = 'The result <span class="no-wrap">is Snow.</span>';
+
+                const messageEle = document.createElement('div');
+                messageEle.className = 'message';
+                messageEle.appendChild(closeBtn);
+                messageEle.appendChild(para1);
+                messageEle.appendChild(para2);
+                messageEle.appendChild(para3);
+
+                const messageWrapperEle = document.createElement('div');
+                messageWrapperEle.className = 'message-wrapper';
+                messageWrapperEle.append(messageEle);
+
+                document.body.appendChild(messageWrapperEle);
+            }
+        </script>
+    </head>
+    <body>
+        <div class="snowflakes">
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+            <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+        </div>
+        <script type="text/javascript">addMessage();</script>
+    </body>
+</html>

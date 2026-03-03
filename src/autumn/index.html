@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Autumn (CSS only)</title>
+        <meta name="author" content="Alexander McCormick" />
+        <meta name="keywords" content="CSS, CSS3, Autumn, animation" />
+        <meta name="description" content="Animation of autumn coloured leaves falling completely in CSS3" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            html {
+                background: #3865A0;
+            }
+            body {
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(#153577, #3865A0);
+                margin: 0;
+                overflow: hidden;
+            }
+
+            .leaves {
+                position: relative;
+                width: 100vw;
+                height: 100vh;
+                overflow: hidden;
+            }
+
+            .message-wrapper {
+                display: grid;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                place-content: center;
+            }
+
+            .message {
+                position: relative;
+                max-width: 600px;
+                font-size: 1em;
+                color: #0E132F;
+                text-align: justify;
+                letter-spacing: 1px;
+                line-height: 1.25em;
+                background: #fff;
+                border-radius: 20px;
+                padding: 30px 20px;
+                margin: 0 10px;
+                opacity: 0.9;
+                z-index: 500;
+
+                &.close {
+                    display: none;
+                }
+
+                p {
+                    padding: 0 0 0.5em;
+                    margin: 0;
+
+                    &:last-child {
+                        font-size: 0.7em;
+                        line-height: 1.25em;
+                        padding: 0;
+                    }
+                }
+
+                .no-wrap {
+                    white-space: nowrap;
+                }
+
+                a {
+                    color: #0E132F;
+                }
+
+                button {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    font-size: 16px;
+                    padding: 10px 15px;
+                    background: transparent;
+                    border: none;
+                    cursor: pointer;
+                }
+            }
+
+            @media (min-width: 480px) {
+                .message {
+                    font-size: 1.25em;
+                    padding: 40px;
+                    margin: 0 20px;
+
+                    
+                    button {
+                        top: 5px;
+                        right: 5px;
+                        font-size: 24px;
+                    }
+                }
+            }
+
+            @media (min-width: 900px) {
+                .message {
+                    font-size: 1.5em;
+
+                    p:last-child {
+                        font-size: 0.6666666666666666em;
+                    }
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="./leaf.css" />
+
+        <script type="text/javascript">
+            function closeMessage () {
+                document.getElementsByClassName('message')[0].className = 'message close';
+            }
+
+            function addMessage () {
+                const closeBtn = document.createElement('button');
+                closeBtn.onclick = closeMessage;
+                closeBtn.innerHTML = 'X';
+
+                const para1 = document.createElement('p');
+                para1.innerHTML = 'The natural progression of <a href="/lab/snow" target="_blank" class="no-wrap">Snow (CSS only)</a> was to introduce color, drawing inspiration from the stunning hues of autumn leaves.';
+
+                const para2 = document.createElement('p');
+                para2.innerHTML = '(There\'s a known issue where the animation can be a jerky in Chrome. I plan to explore this issue once I get through my current <span class="no-wrap">to-do list.)</span>';
+
+                const messageEle = document.createElement('div');
+                messageEle.className = 'message';
+                messageEle.appendChild(closeBtn);
+                messageEle.appendChild(para1);
+                messageEle.appendChild(para2);
+
+                const messageWrapperEle = document.createElement('div');
+                messageWrapperEle.className = 'message-wrapper';
+                messageWrapperEle.append(messageEle);
+
+                document.body.appendChild(messageWrapperEle);
+            }
+        </script>
+    </head>
+    <body>
+        <div class="leaves">
+            <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+            <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+            <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+            <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+            <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+        </div>
+        <script type="text/javascript">addMessage();</script>
+    </body>
+</html>

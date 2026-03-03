@@ -1,0 +1,805 @@
+.scene-top {
+  --sceneWidth: 1100;
+  height: 50vh;
+  background-image: url('./images/scene-top.jpg');
+  background-size: calc(var(--sceneWidth) * 1px) calc((200 / (2600 / var(--sceneWidth))) * 1px);
+  background-position: 50% bottom;
+}
+
+.scene {
+  width: 100vw;
+  height: 100vh;
+  
+  img {
+    height: 100%;
+    width: 100%;
+  }
+}
+
+.clock {
+  --clockWidth: 320;
+  --clockWidthDiv: calc(740 / var(--clockWidth));
+
+  position: absolute;
+  top: 50%;
+  left: calc(50% - ((var(--clockWidth) / 2)) * 1px);
+
+  &:after {
+    position: absolute;
+    display: block;
+    top: calc(round(240 / var(--clockWidthDiv)) * 1px);
+    left: calc(round(30 / var(--clockWidthDiv)) * 1px);
+    width: calc(round(710 / var(--clockWidthDiv)) * 1px);
+    height: calc(round(55 / var(--clockWidthDiv)) * 1px);;
+    content: '';
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.6) 70%, rgba(255, 0, 0, 0));
+    filter: blur(10px);
+    transform: rotate(-2deg);
+  }
+
+  .clock-shell {
+    position: relative;
+    width: calc(var(--clockWidth) * 1px); //740px;
+    height: calc(round(302 / var(--clockWidthDiv)) * 1px);
+    z-index: 2;
+    clip-path: polygon(
+      calc(round(8 / var(--clockWidthDiv)) * 1px) calc(round(40 / var(--clockWidthDiv)) * 1px),
+      calc(round(13 / var(--clockWidthDiv)) * 1px) calc(round(33 / var(--clockWidthDiv)) * 1px),
+      calc(round(20 / var(--clockWidthDiv)) * 1px) calc(round(27 / var(--clockWidthDiv)) * 1px),
+      calc(round(34 / var(--clockWidthDiv)) * 1px) calc(round(22 / var(--clockWidthDiv)) * 1px),
+      calc(round(580 / var(--clockWidthDiv)) * 1px) calc(round(0 / var(--clockWidthDiv)) * 1px),
+      calc(round(600 / var(--clockWidthDiv)) * 1px) calc(round(1 / var(--clockWidthDiv)) * 1px),
+      calc(round(612 / var(--clockWidthDiv)) * 1px) calc(round(2 / var(--clockWidthDiv)) * 1px),
+      calc(round(625 / var(--clockWidthDiv)) * 1px) calc(round(6 / var(--clockWidthDiv)) * 1px),
+      calc(round(700 / var(--clockWidthDiv)) * 1px) calc(round(50 / var(--clockWidthDiv)) * 1px),
+      calc(round(710 / var(--clockWidthDiv)) * 1px) calc(round(57 / var(--clockWidthDiv)) * 1px),
+      calc(round(715 / var(--clockWidthDiv)) * 1px) calc(round(65 / var(--clockWidthDiv)) * 1px),
+      calc(round(718 / var(--clockWidthDiv)) * 1px) calc(round(94 / var(--clockWidthDiv)) * 1px),
+      calc(round(723 / var(--clockWidthDiv)) * 1px) calc(round(123 / var(--clockWidthDiv)) * 1px),
+      calc(round(735 / var(--clockWidthDiv)) * 1px) calc(round(123 / var(--clockWidthDiv)) * 1px), 
+      calc(round(738 / var(--clockWidthDiv)) * 1px) calc(round(130 / var(--clockWidthDiv)) * 1px),
+      calc(round(739 / var(--clockWidthDiv)) * 1px) calc(round(140 / var(--clockWidthDiv)) * 1px),
+      calc(round(738 / var(--clockWidthDiv)) * 1px) calc(round(150 / var(--clockWidthDiv)) * 1px),
+      calc(round(736 / var(--clockWidthDiv)) * 1px) calc(round(154 / var(--clockWidthDiv)) * 1px),
+      calc(round(723 / var(--clockWidthDiv)) * 1px) calc(round(155 / var(--clockWidthDiv)) * 1px),
+      calc(round(722 / var(--clockWidthDiv)) * 1px) calc(round(166 / var(--clockWidthDiv)) * 1px),
+      calc(round(720 / var(--clockWidthDiv)) * 1px) calc(round(175 / var(--clockWidthDiv)) * 1px),
+      calc(round(720 / var(--clockWidthDiv)) * 1px) calc(round(220 / var(--clockWidthDiv)) * 1px),
+      calc(round(718 / var(--clockWidthDiv)) * 1px) calc(round(227 / var(--clockWidthDiv)) * 1px),
+      calc(round(712 / var(--clockWidthDiv)) * 1px) calc(round(234 / var(--clockWidthDiv)) * 1px),
+      calc(round(706 / var(--clockWidthDiv)) * 1px) calc(round(238 / var(--clockWidthDiv)) * 1px),
+      calc(round(658 / var(--clockWidthDiv)) * 1px) calc(round(242 / var(--clockWidthDiv)) * 1px),
+      calc(round(651 / var(--clockWidthDiv)) * 1px) calc(round(275 / var(--clockWidthDiv)) * 1px),
+      calc(round(112 / var(--clockWidthDiv)) * 1px) calc(round(300 / var(--clockWidthDiv)) * 1px),
+      calc(round(92 / var(--clockWidthDiv)) * 1px) calc(round(275 / var(--clockWidthDiv)) * 1px),
+      calc(round(91 / var(--clockWidthDiv)) * 1px) calc(round(269 / var(--clockWidthDiv)) * 1px),
+      calc(round(76 / var(--clockWidthDiv)) * 1px) calc(round(267 / var(--clockWidthDiv)) * 1px),
+      calc(round(69 / var(--clockWidthDiv)) * 1px) calc(round(261 / var(--clockWidthDiv)) * 1px),
+      calc(round(6 / var(--clockWidthDiv)) * 1px) calc(round(195 / var(--clockWidthDiv)) * 1px),
+      calc(round(5 / var(--clockWidthDiv)) * 1px) calc(round(185 / var(--clockWidthDiv)) * 1px),
+      0 calc(round(180 / var(--clockWidthDiv)) * 1px),
+      0 calc(round(156 / var(--clockWidthDiv)) * 1px),
+      calc(round(5 / var(--clockWidthDiv)) * 1px) calc(round(150 / var(--clockWidthDiv)) * 1px)
+    );
+    cursor: url('./images/fist.png') 12 12, pointer;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .clock-face {
+    position: absolute;
+    top: calc(round(56 / var(--clockWidthDiv)) * 1px);
+    left: calc(round(62 / var(--clockWidthDiv)) * 1px);
+    width: calc(round(656 / var(--clockWidthDiv)) * 1px);
+    height: calc(round(207 / var(--clockWidthDiv)) * 1px);
+    transform-origin: calc(round(20 / var(--clockWidthDiv)) * 1px) calc(round(20 / var(--clockWidthDiv)) * 1px);
+    z-index: 2;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .clock-speaker {
+    position: absolute;
+    top: calc(round(70 / var(--clockWidthDiv)) * 1px);
+    left: calc(round(540 / var(--clockWidthDiv)) * 1px);
+    width: calc(round(160 / var(--clockWidthDiv)) * 1px);
+    height: calc(round(160 / var(--clockWidthDiv)) * 1px);
+
+    .img {
+      width: 95%;
+      height: 100%;
+    }
+
+    .clock-speaker-outer {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  .time {
+    position: absolute;
+    top: calc(round(81 / var(--clockWidthDiv)) * 1px);
+    left: calc(round(125 / var(--clockWidthDiv)) * 1px);
+    transform: rotate(-2deg);
+    opacity: 0.4;
+
+    .time-panel {
+      display: block;
+      position: relative;
+      width: calc(round(77 / var(--clockWidthDiv)) * 1px);
+      height: calc(round(35 / var(--clockWidthDiv)) * 1px);
+      background: #111;
+      transform-style: preserve-3d;
+      transform-origin: bottom;
+
+      img {
+        display: block;
+        position: absolute;
+      }
+    }
+
+    .top-panel {
+      position: absolute;
+      top: 0px;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+    }
+
+    .move-panel {
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      transform: rotateX(0deg);
+      transition: transform 0.25s linear;
+      z-index: 2;
+
+      img:nth-child(1) {
+        transform: translateZ(1px);
+      }
+
+      img:nth-child(2) {
+        transform: translateZ(-1px) rotateX(180deg);
+      }
+    }
+
+    .bottom-panel {
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+    }
+
+    .hour {
+      .time-panel img {
+        top: calc((8 / var(--clockWidthDiv)) * 1px);
+        left: calc(round(25 / var(--clockWidthDiv)) * 1px);
+        width: calc(round(27 / var(--clockWidthDiv)) * 1px);
+        height: calc(round(27 / var(--clockWidthDiv)) * 1px);
+      }
+
+      .bottom-panel img {
+        top: calc(round(1 / var(--clockWidthDiv)) * 1px);
+      }
+    }
+
+    .minute {
+      position: absolute;
+      top: 0;
+      left: calc(round(81 / var(--clockWidthDiv)) * 1px);
+
+      .time-panel img {
+        top: calc((7 / var(--clockWidthDiv)) * 1px);
+        left: calc(round(11 / var(--clockWidthDiv)) * 1px);
+        width: calc(round(54 / var(--clockWidthDiv)) * 1px);
+        height: calc(round(29 / var(--clockWidthDiv)) * 1px);
+      }
+
+      .bottom-panel img {
+        top: 0px;
+      }
+    }
+
+    .lights {
+      display: none;
+      position: relative;
+      z-index: 3;
+
+      & > span:nth-child(1) {
+        display: block;
+        position: absolute;
+        top: calc((-35 / var(--clockWidthDiv)) * 1px);
+        left: calc((30 / var(--clockWidthDiv)) * 1px);
+        width: calc((140 / var(--clockWidthDiv)) * 1px);
+        height: calc((8 / var(--clockWidthDiv)) * 1px);
+        background: linear-gradient(90deg, rgba(0,0,0,0), #c1af8e 60%, rgba(0,0,0,0) 90%);
+
+        &:before,
+        &:after {
+          display: block;
+          position: absolute;
+          width: calc((140 / var(--clockWidthDiv)) * 1px);
+          height: calc((8 / var(--clockWidthDiv)) * 1px);
+          content: '';
+          background: linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0));
+          top: calc((-5 / var(--clockWidthDiv)) * 1px);
+        }
+        &:after {
+          background: linear-gradient(0deg, rgba(0,0,0), rgba(0,0,0,0));
+          top: calc((3 / var(--clockWidthDiv)) * 1px);
+        }
+      }
+
+      & > span:nth-child(2) {
+        display: block;
+        position: absolute;
+        top: calc((-10 / var(--clockWidthDiv)) * 1px);
+        left: calc((-2 / var(--clockWidthDiv)) * 1px);
+        width: calc((184 / var(--clockWidthDiv)) * 1px);
+        height: calc((10 / var(--clockWidthDiv)) * 1px);
+        background: rgba(193, 175, 142, 0.6);
+        clip-path: polygon(
+          0 0,
+          calc((182 / var(--clockWidthDiv)) * 1px) 0,
+          calc((182 / var(--clockWidthDiv)) * 1px) calc((2 / var(--clockWidthDiv)) * 1px),
+          calc((175 / var(--clockWidthDiv)) * 1px) calc((10 / var(--clockWidthDiv)) * 1px),
+          calc((1 / var(--clockWidthDiv)) * 1px) calc((10 / var(--clockWidthDiv)) * 1px)
+        );
+
+        &:before,
+        &:after {
+          display: block;
+          position: absolute;
+          top: calc((-2 / var(--clockWidthDiv)) * 1px);
+          width: calc((184 / var(--clockWidthDiv)) * 1px);
+          height: calc((4 / var(--clockWidthDiv)) * 1px);
+          content: '';
+          background: linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0));
+        }
+        &:after {
+          top: calc((6 / var(--clockWidthDiv)) * 1px);
+          background: linear-gradient(0deg, rgba(0,0,0), rgba(0,0,0,0));
+        }
+
+        span {
+          position: relative;
+        }
+
+        span:nth-child(1) {
+          &:before,
+          &:after {
+            display: block;
+            position: absolute;
+            top: calc((-40 / var(--clockWidthDiv)) * 1px);
+            left: calc((-10 / var(--clockWidthDiv)) * 1px);
+            width: calc((60 / var(--clockWidthDiv)) * 1px);
+            height: calc((60 / var(--clockWidthDiv)) * 1px);
+            content: '';
+            background: radial-gradient(circle closest-side, rgb(0,0,0), rgba(0,0,0,0));
+          }
+          &:after {
+            top: calc((-40 / var(--clockWidthDiv)) * 1px);
+            left: calc((140 / var(--clockWidthDiv)) * 1px);
+          }
+        }
+
+        span:nth-child(2) {
+          &:before,
+          &:after {
+            display: block;
+            position: absolute;
+            top: calc((-10 / var(--clockWidthDiv)) * 1px);
+            left: calc((20 / var(--clockWidthDiv)) * 1px);
+            width: calc((60 / var(--clockWidthDiv)) * 1px);
+            height: calc((60 / var(--clockWidthDiv)) * 1px);
+            content: '';
+            background: radial-gradient(circle closest-side, #c1af8e, rgba(0,0,0,0));
+          }
+          &:after {
+            top: calc((-35 / var(--clockWidthDiv)) * 1px);
+            left: calc((83 / var(--clockWidthDiv)) * 1px);
+          }
+        }
+      }
+
+      & > span:nth-child(3) {
+        display: block;
+        position: absolute;
+        top: calc((-8 / var(--clockWidthDiv)) * 1px);
+        left: calc((-2 / var(--clockWidthDiv)) * 1px);
+        width: calc((3 / var(--clockWidthDiv)) * 1px);
+        height: calc((88 / var(--clockWidthDiv)) * 1px);
+        background: rgba(193, 175, 142, 0.6);
+        clip-path: polygon(
+          0 0,
+          calc((3 / var(--clockWidthDiv)) * 1px) calc((3 / var(--clockWidthDiv)) * 1px),
+          calc((3 / var(--clockWidthDiv)) * 1px) calc((86 / var(--clockWidthDiv)) * 1px),
+          0 calc((88 / var(--clockWidthDiv)) * 1px)
+        );
+
+        &:before {
+          display: block;
+          position: absolute;
+          left: 0;
+          width: calc((4 / var(--clockWidthDiv)) * 1px);
+          height: calc((88 / var(--clockWidthDiv)) * 1px);
+          content: '';
+          background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0));
+        }
+
+        &:after {
+          display: block;
+          position: absolute;
+          top: calc((35 / var(--clockWidthDiv)) * 1px);
+          left: calc((-40 / var(--clockWidthDiv)) * 1px);
+          width: calc((60 / var(--clockWidthDiv)) * 1px);
+          height: calc((60 / var(--clockWidthDiv)) * 1px);
+          content: '';
+          background: radial-gradient(circle closest-side, rgb(0,0,0), rgba(0,0,0,0));
+        }
+      }
+
+      & > span:nth-child(4) {
+        display: block;
+        position: absolute;
+        top: calc((-8 / var(--clockWidthDiv)) * 1px);
+        left: calc((170 / var(--clockWidthDiv)) * 1px);
+        width: calc((10 / var(--clockWidthDiv)) * 1px);
+        height: calc((90 / var(--clockWidthDiv)) * 1px);
+        background: rgba(193, 175, 142, 0.6);
+        clip-path: polygon(
+          0 calc((10 / var(--clockWidthDiv)) * 1px),
+          calc((10 / var(--clockWidthDiv)) * 1px) 0,
+          calc((10 / var(--clockWidthDiv)) * 1px) calc((92 / var(--clockWidthDiv)) * 1px),
+          0 calc((82 / var(--clockWidthDiv)) * 1px)
+        );
+
+        &:before,
+        &:after {
+          display: block;
+          position: absolute;
+          left: calc((3 / var(--clockWidthDiv)) * 1px);
+          width: calc((10 / var(--clockWidthDiv)) * 1px);
+          height: calc((90 / var(--clockWidthDiv)) * 1px);;
+          content: '';
+          background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0));
+        }
+        &:after {
+          left: -1px;
+          background: linear-gradient(90deg, rgba(0,0,0), rgba(0,0,0,0));
+        }
+
+        span:nth-child(1) {
+          display: block;
+          position: absolute;
+          top: calc((20 / var(--clockWidthDiv)) * 1px);
+          left: calc((-45 / var(--clockWidthDiv)) * 1px);
+          width: calc((60 / var(--clockWidthDiv)) * 1px);
+          height: calc((60 / var(--clockWidthDiv)) * 1px);
+          background: radial-gradient(circle closest-side, #c1af8e, rgba(0,0,0,0));
+        }
+      }
+
+      & > span:nth-child(5) {
+        display: block;
+        position: absolute;
+        top: calc((74 / var(--clockWidthDiv)) * 1px);
+        left: calc((-2 / var(--clockWidthDiv)) * 1px);
+        width: calc((184 / var(--clockWidthDiv)) * 1px);
+        height: calc((10 / var(--clockWidthDiv)) * 1px);
+        background: rgba(193, 175, 142, 0.6);
+        clip-path: polygon(
+          calc((2 / var(--clockWidthDiv)) * 1px) 0,
+          calc((172 / var(--clockWidthDiv)) * 1px) 0,
+          calc((184 / var(--clockWidthDiv)) * 1px) calc((12 / var(--clockWidthDiv)) * 1px),
+          0 calc((12 / var(--clockWidthDiv)) * 1px)
+        );
+        overflow: hidden;
+
+        &:before,
+        &:after {
+          display: block;
+          position: absolute;
+          top: calc((-3 / var(--clockWidthDiv)) * 1px);
+          width: calc((184 / var(--clockWidthDiv)) * 1px);
+          height: calc((4 / var(--clockWidthDiv)) * 1px);
+          content: '';
+          background: linear-gradient(0deg, rgba(0,0,0,0), rgba(0,0,0));
+        }
+        &:after {
+          top: calc((8 / var(--clockWidthDiv)) * 1px);
+          background: linear-gradient(0deg, rgba(0,0,0), rgba(0,0,0,0));
+        }
+
+        span {
+          position: relative;
+
+          &:before,
+          &::after {
+            display: block;
+            position: absolute;
+            top: calc((-40 / var(--clockWidthDiv)) * 1px);
+            left: calc((10 / var(--clockWidthDiv)) * 1px);
+            width: calc((60 / var(--clockWidthDiv)) * 1px);
+            height: calc((60 / var(--clockWidthDiv)) * 1px);
+            content: '';
+            background: radial-gradient(circle closest-side, #c1af8e, rgba(0,0,0,0));
+          }
+          &:after {
+            left: calc((90 / var(--clockWidthDiv)) * 1px);
+          }
+        }
+      }
+
+      & > span:nth-child(6) {
+        display: block;
+        position: absolute;
+        top: calc((90 / var(--clockWidthDiv)) * 1px);
+        left: 0;
+        width: calc((180 / var(--clockWidthDiv)) * 1px);
+        height: calc((4 / var(--clockWidthDiv)) * 1px);
+        background: linear-gradient(90deg, rgba(0,0,0,0), #c1af8e 20%, #c1af8e 80%, rgba(0,0,0,0));
+        overflow: hidden;
+
+        &:before,
+        &:after {
+          display: block;
+          width: calc((180 / var(--clockWidthDiv)) * 1px);
+          height: calc((4 / var(--clockWidthDiv)) * 1px);
+          content: '';
+          background: linear-gradient(0deg, rgba(0,0,0, 0), rgba(0,0,0));
+          margin-top: calc((-2 / var(--clockWidthDiv)) * 1px);
+        }
+        &:after {
+          background: linear-gradient(0deg, rgba(0,0,0), rgba(0,0,0, 0));
+          margin-top: 0;
+        }
+
+        span {
+          display: block;
+          position: absolute;
+          top: calc((-15 / var(--clockWidthDiv)) * 1px);
+          left: calc((40 / var(--clockWidthDiv)) * 1px);
+          width: calc((80 / var(--clockWidthDiv)) * 1px);
+          height: calc((80 / var(--clockWidthDiv)) * 1px);
+          background: radial-gradient(circle closest-side, rgb(0,0,0), rgba(0,0,0,0));
+        }
+      }
+
+      & > span:nth-child(7) {
+        &:before,
+        &:after {
+          display: block;
+          position: absolute;
+          top: calc((-8 / var(--clockWidthDiv)) * 1px);
+          left: calc((-1 / var(--clockWidthDiv)) * 1px);
+          width: calc((1 / var(--clockWidthDiv)) * 1px);
+          height: calc((6 / var(--clockWidthDiv)) * 1px);
+          content: '';
+          background: rgba(193, 175, 142, 0.4);
+          transform: rotate(-15deg);
+        }
+        &:after {
+          top: calc((-10 / var(--clockWidthDiv)) * 1px);
+          left: calc((175 / var(--clockWidthDiv)) * 1px);
+          width: calc((2 / var(--clockWidthDiv)) * 1px);
+          height: calc((10 / var(--clockWidthDiv)) * 1px);
+          transform: rotate(45deg);
+        }
+
+        span {
+          position: relative;
+
+          &:before,
+          &:after {
+            display: block;
+            position: absolute;
+            top: calc((75 / var(--clockWidthDiv)) * 1px);
+            left: calc((-2 / var(--clockWidthDiv)) * 1px);
+            width: calc((2 / var(--clockWidthDiv)) * 1px);
+            height: calc((8 / var(--clockWidthDiv)) * 1px);
+            content: '';
+            background: rgba(193, 175, 142, 0.4);
+            transform: rotate(15deg);
+          }
+          &:after {
+            top: calc((72 / var(--clockWidthDiv)) * 1px);
+            left: calc((175 / var(--clockWidthDiv)) * 1px);
+            width: calc((2 / var(--clockWidthDiv)) * 1px);
+            height: calc((13 / var(--clockWidthDiv)) * 1px);
+            background: rgba(193, 175, 142, 0.6);
+            transform: rotate(-45deg);
+          }
+        }
+      }
+
+      & > span:nth-child(8) {
+        &:before,
+        &:after {
+          display: block;
+          position: absolute;
+          top: 0;
+          left: calc((28 / var(--clockWidthDiv)) * 1px);
+          width: calc((20 / var(--clockWidthDiv)) * 1px);
+          height: calc((20 / var(--clockWidthDiv)) * 1px);
+          content: '';
+          background: radial-gradient(circle closest-side, #c1af8e, rgba(0,0,0,0));
+          clip-path: polygon(
+            0 calc((10 / var(--clockWidthDiv)) * 1px),
+            calc((20 / var(--clockWidthDiv)) * 1px) calc((10 / var(--clockWidthDiv)) * 1px),
+            calc((20 / var(--clockWidthDiv)) * 1px) calc((20 / var(--clockWidthDiv)) * 1px),
+            0 calc((20 / var(--clockWidthDiv)) * 1px)
+          );
+        }
+        &:after {
+          top: calc((-2 / var(--clockWidthDiv)) * 1px);
+          left: calc((100 / var(--clockWidthDiv)) * 1px);
+          clip-path: polygon(
+            0 calc((11 / var(--clockWidthDiv)) * 1px),
+            calc((15 / var(--clockWidthDiv)) * 1px) calc((11 / var(--clockWidthDiv)) * 1px),
+            calc((15 / var(--clockWidthDiv)) * 1px) calc((20 / var(--clockWidthDiv)) * 1px),
+            0 calc((20 / var(--clockWidthDiv)) * 1px)
+          );
+        }
+
+        span {
+          position: relative;
+
+          &:before,
+          &:after {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: calc((115 / var(--clockWidthDiv)) * 1px);
+            width: calc((20 / var(--clockWidthDiv)) * 1px);
+            height: calc((20 / var(--clockWidthDiv)) * 1px);
+            content: '';
+            background: radial-gradient(circle closest-side, #c1af8e, rgba(0,0,0,0));
+            clip-path: circle(50% at 80% 90%);
+          }
+          &:after {
+            top: calc((46 / var(--clockWidthDiv)) * 1px);
+            clip-path: circle(50% at 80% 20%);
+            opacity: 0.5;
+          }
+        }
+      }
+    }
+  }
+
+  &.clock-on .clock-speaker-inner {
+    animation: Speaker 0.25s linear infinite;
+  }
+  &.clock-on .time {
+    opacity: 1;
+
+    .lights {
+      display: block;
+    }
+  }
+
+  &.clock-alarm .time .move-panel  {
+    transform: rotateX(180deg);
+  }
+
+  &.clock-alarm .time .lights > span:nth-child(8) {
+    &:before {
+      top: calc((-1 / var(--clockWidthDiv)) * 1px);
+    }
+    &:after {
+      top: calc((2 / var(--clockWidthDiv)) * 1px);
+      left: calc((101 / var(--clockWidthDiv)) * 1px);
+      clip-path: circle(50% at 20% 80%);
+    }
+  }
+
+  &.hit-1 {
+    .clock-shell {
+      clip-path: polygon(
+        calc(round(8 / var(--clockWidthDiv)) * 1px) calc(round(40 / var(--clockWidthDiv)) * 1px),
+        calc(round(13 / var(--clockWidthDiv)) * 1px) calc(round(33 / var(--clockWidthDiv)) * 1px),
+        calc(round(20 / var(--clockWidthDiv)) * 1px) calc(round(27 / var(--clockWidthDiv)) * 1px),
+        calc(round(34 / var(--clockWidthDiv)) * 1px) calc(round(22 / var(--clockWidthDiv)) * 1px),
+        calc(round(580 / var(--clockWidthDiv)) * 1px) calc(round(0 / var(--clockWidthDiv)) * 1px),
+        calc(round(600 / var(--clockWidthDiv)) * 1px) calc(round(1 / var(--clockWidthDiv)) * 1px),
+        calc(round(612 / var(--clockWidthDiv)) * 1px) calc(round(2 / var(--clockWidthDiv)) * 1px),
+        calc(round(625 / var(--clockWidthDiv)) * 1px) calc(round(6 / var(--clockWidthDiv)) * 1px),
+        calc(round(700 / var(--clockWidthDiv)) * 1px) calc(round(50 / var(--clockWidthDiv)) * 1px),
+        calc(round(710 / var(--clockWidthDiv)) * 1px) calc(round(57 / var(--clockWidthDiv)) * 1px),
+        calc(round(715 / var(--clockWidthDiv)) * 1px) calc(round(65 / var(--clockWidthDiv)) * 1px),
+        calc(round(718 / var(--clockWidthDiv)) * 1px) calc(round(94 / var(--clockWidthDiv)) * 1px),
+        calc(round(723 / var(--clockWidthDiv)) * 1px) calc(round(123 / var(--clockWidthDiv)) * 1px),
+        calc(round(735 / var(--clockWidthDiv)) * 1px) calc(round(123 / var(--clockWidthDiv)) * 1px), 
+        calc(round(738 / var(--clockWidthDiv)) * 1px) calc(round(130 / var(--clockWidthDiv)) * 1px),
+        calc(round(739 / var(--clockWidthDiv)) * 1px) calc(round(140 / var(--clockWidthDiv)) * 1px),
+        calc(round(738 / var(--clockWidthDiv)) * 1px) calc(round(150 / var(--clockWidthDiv)) * 1px),
+        calc(round(736 / var(--clockWidthDiv)) * 1px) calc(round(154 / var(--clockWidthDiv)) * 1px),
+        calc(round(723 / var(--clockWidthDiv)) * 1px) calc(round(155 / var(--clockWidthDiv)) * 1px),
+        calc(round(722 / var(--clockWidthDiv)) * 1px) calc(round(166 / var(--clockWidthDiv)) * 1px),
+        calc(round(720 / var(--clockWidthDiv)) * 1px) calc(round(175 / var(--clockWidthDiv)) * 1px),
+        calc(round(720 / var(--clockWidthDiv)) * 1px) calc(round(220 / var(--clockWidthDiv)) * 1px),
+        calc(round(718 / var(--clockWidthDiv)) * 1px) calc(round(227 / var(--clockWidthDiv)) * 1px),
+        calc(round(713 / var(--clockWidthDiv)) * 1px) calc(round(234 / var(--clockWidthDiv)) * 1px),
+        calc(round(709 / var(--clockWidthDiv)) * 1px) calc(round(241 / var(--clockWidthDiv)) * 1px),
+        calc(round(700 / var(--clockWidthDiv)) * 1px) calc(round(246 / var(--clockWidthDiv)) * 1px),
+        calc(round(658 / var(--clockWidthDiv)) * 1px) calc(round(248 / var(--clockWidthDiv)) * 1px),
+        calc(round(651 / var(--clockWidthDiv)) * 1px) calc(round(275 / var(--clockWidthDiv)) * 1px),
+        calc(round(112 / var(--clockWidthDiv)) * 1px) calc(round(300 / var(--clockWidthDiv)) * 1px),
+        calc(round(92 / var(--clockWidthDiv)) * 1px) calc(round(275 / var(--clockWidthDiv)) * 1px),
+        calc(round(91 / var(--clockWidthDiv)) * 1px) calc(round(269 / var(--clockWidthDiv)) * 1px),
+        calc(round(76 / var(--clockWidthDiv)) * 1px) calc(round(267 / var(--clockWidthDiv)) * 1px),
+        calc(round(69 / var(--clockWidthDiv)) * 1px) calc(round(261 / var(--clockWidthDiv)) * 1px),
+        calc(round(6 / var(--clockWidthDiv)) * 1px) calc(round(195 / var(--clockWidthDiv)) * 1px),
+        calc(round(5 / var(--clockWidthDiv)) * 1px) calc(round(185 / var(--clockWidthDiv)) * 1px),
+        0 calc(round(180 / var(--clockWidthDiv)) * 1px),
+        0 calc(round(156 / var(--clockWidthDiv)) * 1px),
+        calc(round(5 / var(--clockWidthDiv)) * 1px) calc(round(150 / var(--clockWidthDiv)) * 1px)
+      );
+    }
+
+    .clock-face{
+      transform: rotate(1deg);
+    }
+  }
+
+
+  &.hit-2 {
+    .clock-shell {
+      clip-path: polygon(
+        calc(round(8 / var(--clockWidthDiv)) * 1px) calc(round(40 / var(--clockWidthDiv)) * 1px),
+        calc(round(13 / var(--clockWidthDiv)) * 1px) calc(round(33 / var(--clockWidthDiv)) * 1px),
+        calc(round(20 / var(--clockWidthDiv)) * 1px) calc(round(27 / var(--clockWidthDiv)) * 1px),
+        calc(round(34 / var(--clockWidthDiv)) * 1px) calc(round(22 / var(--clockWidthDiv)) * 1px),
+        calc(round(580 / var(--clockWidthDiv)) * 1px) calc(round(0 / var(--clockWidthDiv)) * 1px),
+        calc(round(600 / var(--clockWidthDiv)) * 1px) calc(round(1 / var(--clockWidthDiv)) * 1px),
+        calc(round(612 / var(--clockWidthDiv)) * 1px) calc(round(2 / var(--clockWidthDiv)) * 1px),
+        calc(round(625 / var(--clockWidthDiv)) * 1px) calc(round(6 / var(--clockWidthDiv)) * 1px),
+        calc(round(700 / var(--clockWidthDiv)) * 1px) calc(round(50 / var(--clockWidthDiv)) * 1px),
+        calc(round(710 / var(--clockWidthDiv)) * 1px) calc(round(57 / var(--clockWidthDiv)) * 1px),
+        calc(round(715 / var(--clockWidthDiv)) * 1px) calc(round(65 / var(--clockWidthDiv)) * 1px),
+        calc(round(718 / var(--clockWidthDiv)) * 1px) calc(round(94 / var(--clockWidthDiv)) * 1px),
+        calc(round(723 / var(--clockWidthDiv)) * 1px) calc(round(123 / var(--clockWidthDiv)) * 1px),
+        calc(round(735 / var(--clockWidthDiv)) * 1px) calc(round(123 / var(--clockWidthDiv)) * 1px), 
+        calc(round(738 / var(--clockWidthDiv)) * 1px) calc(round(130 / var(--clockWidthDiv)) * 1px),
+        calc(round(739 / var(--clockWidthDiv)) * 1px) calc(round(140 / var(--clockWidthDiv)) * 1px),
+        calc(round(738 / var(--clockWidthDiv)) * 1px) calc(round(150 / var(--clockWidthDiv)) * 1px),
+        calc(round(736 / var(--clockWidthDiv)) * 1px) calc(round(154 / var(--clockWidthDiv)) * 1px),
+        calc(round(723 / var(--clockWidthDiv)) * 1px) calc(round(155 / var(--clockWidthDiv)) * 1px),
+        calc(round(722 / var(--clockWidthDiv)) * 1px) calc(round(166 / var(--clockWidthDiv)) * 1px),
+        calc(round(720 / var(--clockWidthDiv)) * 1px) calc(round(175 / var(--clockWidthDiv)) * 1px),
+        calc(round(720 / var(--clockWidthDiv)) * 1px) calc(round(220 / var(--clockWidthDiv)) * 1px),
+        calc(round(718 / var(--clockWidthDiv)) * 1px) calc(round(227 / var(--clockWidthDiv)) * 1px),
+        calc(round(710 / var(--clockWidthDiv)) * 1px) calc(round(236 / var(--clockWidthDiv)) * 1px),
+        calc(round(709 / var(--clockWidthDiv)) * 1px) calc(round(241 / var(--clockWidthDiv)) * 1px),
+        calc(round(709 / var(--clockWidthDiv)) * 1px) calc(round(254 / var(--clockWidthDiv)) * 1px),
+        calc(round(704 / var(--clockWidthDiv)) * 1px) calc(round(262 / var(--clockWidthDiv)) * 1px),
+        calc(round(693 / var(--clockWidthDiv)) * 1px) calc(round(268 / var(--clockWidthDiv)) * 1px),
+        calc(round(654 / var(--clockWidthDiv)) * 1px) calc(round(268 / var(--clockWidthDiv)) * 1px),
+        calc(round(651 / var(--clockWidthDiv)) * 1px) calc(round(275 / var(--clockWidthDiv)) * 1px),
+        calc(round(112 / var(--clockWidthDiv)) * 1px) calc(round(300 / var(--clockWidthDiv)) * 1px),
+        calc(round(92 / var(--clockWidthDiv)) * 1px) calc(round(275 / var(--clockWidthDiv)) * 1px),
+        calc(round(91 / var(--clockWidthDiv)) * 1px) calc(round(269 / var(--clockWidthDiv)) * 1px),
+        calc(round(76 / var(--clockWidthDiv)) * 1px) calc(round(267 / var(--clockWidthDiv)) * 1px),
+        calc(round(69 / var(--clockWidthDiv)) * 1px) calc(round(261 / var(--clockWidthDiv)) * 1px),
+        calc(round(60 / var(--clockWidthDiv)) * 1px) calc(round(255 / var(--clockWidthDiv)) * 1px),
+        calc(round(55 / var(--clockWidthDiv)) * 1px) calc(round(246 / var(--clockWidthDiv)) * 1px),
+        calc(round(6 / var(--clockWidthDiv)) * 1px) calc(round(195 / var(--clockWidthDiv)) * 1px),
+        calc(round(5 / var(--clockWidthDiv)) * 1px) calc(round(185 / var(--clockWidthDiv)) * 1px),
+        0 calc(round(180 / var(--clockWidthDiv)) * 1px),
+        0 calc(round(156 / var(--clockWidthDiv)) * 1px),
+        calc(round(5 / var(--clockWidthDiv)) * 1px) calc(round(150 / var(--clockWidthDiv)) * 1px)
+      );
+    }
+
+    .clock-face{
+      transform: rotate(3deg);
+    }
+  }
+
+  &.hit-2,
+  &.hit-3 {
+    .clock-face .time {
+      .lights {
+        & > span:nth-child(2) span:nth-child(2)::before,
+        & > span:nth-child(7):before,
+        & > span:nth-child(8):before {
+          display: none;
+        }
+
+        & > span:nth-child(2) span:nth-child(1):before {
+          width: calc(round(200 / var(--clockWidthDiv)) * 1px);
+          height: calc(round(200 / var(--clockWidthDiv)) * 1px);
+          top: calc(round(100 / var(--clockWidthDiv)) * -1px);
+          left: calc(round(70 / var(--clockWidthDiv)) * -1px);
+        }
+          
+        & > span:nth-child(3) {
+          opacity: 0.2;
+
+          &:before,
+          &:after {
+            display: none;
+          }
+        }
+      }
+
+      .hour .top-panel {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  &.hit-3,
+  &.hit-4 {
+    .clock-shell {
+      clip-path: polygon(
+        calc(round(8 / var(--clockWidthDiv)) * 1px) calc(round(40 / var(--clockWidthDiv)) * 1px),
+        calc(round(13 / var(--clockWidthDiv)) * 1px) calc(round(33 / var(--clockWidthDiv)) * 1px),
+        calc(round(20 / var(--clockWidthDiv)) * 1px) calc(round(27 / var(--clockWidthDiv)) * 1px),
+        calc(round(34 / var(--clockWidthDiv)) * 1px) calc(round(22 / var(--clockWidthDiv)) * 1px),
+        calc(round(580 / var(--clockWidthDiv)) * 1px) calc(round(0 / var(--clockWidthDiv)) * 1px),
+        calc(round(600 / var(--clockWidthDiv)) * 1px) calc(round(1 / var(--clockWidthDiv)) * 1px),
+        calc(round(612 / var(--clockWidthDiv)) * 1px) calc(round(2 / var(--clockWidthDiv)) * 1px),
+        calc(round(625 / var(--clockWidthDiv)) * 1px) calc(round(6 / var(--clockWidthDiv)) * 1px),
+        calc(round(700 / var(--clockWidthDiv)) * 1px) calc(round(50 / var(--clockWidthDiv)) * 1px),
+        calc(round(710 / var(--clockWidthDiv)) * 1px) calc(round(57 / var(--clockWidthDiv)) * 1px),
+        calc(round(715 / var(--clockWidthDiv)) * 1px) calc(round(65 / var(--clockWidthDiv)) * 1px),
+        calc(round(718 / var(--clockWidthDiv)) * 1px) calc(round(94 / var(--clockWidthDiv)) * 1px),
+        calc(round(723 / var(--clockWidthDiv)) * 1px) calc(round(123 / var(--clockWidthDiv)) * 1px),
+        calc(round(735 / var(--clockWidthDiv)) * 1px) calc(round(123 / var(--clockWidthDiv)) * 1px), 
+        calc(round(738 / var(--clockWidthDiv)) * 1px) calc(round(130 / var(--clockWidthDiv)) * 1px),
+        calc(round(739 / var(--clockWidthDiv)) * 1px) calc(round(140 / var(--clockWidthDiv)) * 1px),
+        calc(round(738 / var(--clockWidthDiv)) * 1px) calc(round(150 / var(--clockWidthDiv)) * 1px),
+        calc(round(736 / var(--clockWidthDiv)) * 1px) calc(round(154 / var(--clockWidthDiv)) * 1px),
+        calc(round(723 / var(--clockWidthDiv)) * 1px) calc(round(155 / var(--clockWidthDiv)) * 1px),
+        calc(round(722 / var(--clockWidthDiv)) * 1px) calc(round(166 / var(--clockWidthDiv)) * 1px),
+        calc(round(720 / var(--clockWidthDiv)) * 1px) calc(round(175 / var(--clockWidthDiv)) * 1px),
+        calc(round(720 / var(--clockWidthDiv)) * 1px) calc(round(220 / var(--clockWidthDiv)) * 1px),
+        calc(round(718 / var(--clockWidthDiv)) * 1px) calc(round(227 / var(--clockWidthDiv)) * 1px),
+        calc(round(710 / var(--clockWidthDiv)) * 1px) calc(round(236 / var(--clockWidthDiv)) * 1px),
+        calc(round(706 / var(--clockWidthDiv)) * 1px) calc(round(238 / var(--clockWidthDiv)) * 1px),
+        calc(round(703 / var(--clockWidthDiv)) * 1px) calc(round(276 / var(--clockWidthDiv)) * 1px),
+        calc(round(693 / var(--clockWidthDiv)) * 1px) calc(round(287 / var(--clockWidthDiv)) * 1px),
+        calc(round(680 / var(--clockWidthDiv)) * 1px) calc(round(290 / var(--clockWidthDiv)) * 1px),
+        calc(round(508 / var(--clockWidthDiv)) * 1px) calc(round(282 / var(--clockWidthDiv)) * 1px),
+        calc(round(112 / var(--clockWidthDiv)) * 1px) calc(round(300 / var(--clockWidthDiv)) * 1px),
+        calc(round(92 / var(--clockWidthDiv)) * 1px) calc(round(275 / var(--clockWidthDiv)) * 1px),
+        calc(round(91 / var(--clockWidthDiv)) * 1px) calc(round(269 / var(--clockWidthDiv)) * 1px),
+        calc(round(76 / var(--clockWidthDiv)) * 1px) calc(round(267 / var(--clockWidthDiv)) * 1px),
+        calc(round(69 / var(--clockWidthDiv)) * 1px) calc(round(262 / var(--clockWidthDiv)) * 1px),
+        calc(round(59 / var(--clockWidthDiv)) * 1px) calc(round(260 / var(--clockWidthDiv)) * 1px),
+        calc(round(50 / var(--clockWidthDiv)) * 1px) calc(round(249 / var(--clockWidthDiv)) * 1px),
+        calc(round(48 / var(--clockWidthDiv)) * 1px) calc(round(239 / var(--clockWidthDiv)) * 1px),
+        calc(round(6 / var(--clockWidthDiv)) * 1px) calc(round(195 / var(--clockWidthDiv)) * 1px),
+        calc(round(5 / var(--clockWidthDiv)) * 1px) calc(round(185 / var(--clockWidthDiv)) * 1px),
+        0 calc(round(180 / var(--clockWidthDiv)) * 1px),
+        0 calc(round(156 / var(--clockWidthDiv)) * 1px),
+        calc(round(5 / var(--clockWidthDiv)) * 1px) calc(round(150 / var(--clockWidthDiv)) * 1px)
+      );
+    }
+
+    .clock-face {
+      transform: rotate(5deg);
+    }
+  }
+
+  &.hit-3 .time {
+    animation: Flicker 4s linear infinite;
+  }
+}
+
+@keyframes Speaker {
+  0%, 50%, 100% { scale: 1; }
+  25% { scale: 0.99; }
+  75% { scale: 1.01; }
+}
+
+@keyframes Flicker {
+  0%, 50%, 100% { opacity: 0.8; }
+  25% { opacity: 0.7; }
+  75% { opacity: 0.9; }
+}

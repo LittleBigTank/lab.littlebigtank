@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Quick Change</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Alexander McCormick" />
+    <meta name="keywords" content="Javascript, Game" />
+    <meta name="description" content="Simple 3D quick change game built in Javascript in 2013" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script type="text/javascript"
+            src="//ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+    <script type="text/javascript"
+            src="quick-change.js"></script>
+    <link type="text/css"
+          rel="stylesheet"
+          href="quick-change.css" />
+</head>
+<body id="body"
+      class="no-js">
+    <script type="text/javascript">
+        document.getElementById("body").className = document.getElementById("body").className.replace("no-js", "js");
+    </script>
+
+    <h1>
+        Quick Change
+    </h1>
+
+    <p>
+        Click/Tap on the left or right of each panel to change the selected option.
+    </p>
+
+    <div class="panels-wrapper">
+        <div class="panel panel1">
+            <div class="panel-options">
+                <div class="panel-option1">
+                    <div class="option-border"></div>
+                    <div class="option option-head1"></div>
+                </div>
+                <div class="panel-option2">
+                    <div class="option-border"></div>
+                    <div class="option option-head2"></div>
+                </div>
+                <div class="panel-option3">
+                    <div class="option-border"></div>
+                    <div class="option option-head3"></div>
+                </div>
+                <div class="panel-option4">
+                    <div class="option-border"></div>
+                    <div class="option option-head4"></div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel2">
+            <div class="panel-options">
+                <div class="panel-option1">
+                    <div class="option-border"></div>
+                    <div class="option option-body1"></div>
+                </div>
+                <div class="panel-option2">
+                    <div class="option-border"></div>
+                    <div class="option option-body2"></div>
+                </div>
+                <div class="panel-option3">
+                    <div class="option-border"></div>
+                    <div class="option option-body3"></div>
+                </div>
+                <div class="panel-option4">
+                    <div class="option-border"></div>
+                    <div class="option option-body4"></div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel3">
+            <div class="panel-options">
+                <div class="panel-option1">
+                    <div class="option-border"></div>
+                    <div class="option option-legs1"></div>
+                </div>
+                <div class="panel-option2">
+                    <div class="option-border"></div>
+                    <div class="option option-legs2"></div>
+                </div>
+                <div class="panel-option3">
+                    <div class="option-border"></div>
+                    <div class="option option-legs3"></div>
+                </div>
+                <div class="panel-option4">
+                    <div class="option-border"></div>
+                    <div class="option option-legs4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

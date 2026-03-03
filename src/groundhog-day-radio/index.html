@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Groundhog Day - Radio</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Alexander McCormick" />
+    <meta name="keywords" content="Bill Murray, CSS, CSS3, Groundhog, Groundhog Day, Javascript, Radio" />
+    <meta name="description" content="Smashable radio inspired my the 80s hit movie Groundhog Day" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="text/javascript"
+            src="radio.js"></script>
+    <style>
+      html {
+        background: #000004;
+        overflow: hidden;
+      }
+      
+      body {
+        height: 100dvh;
+        margin: 0;
+      }
+
+      .page-wrapper {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .instructions {
+        position: absolute;
+        display: grid;
+        place-content: center;
+        width: 100vw;
+        height: 100vh;
+        transition: opacity 0.25s linear;
+        z-index: 4;
+
+        .instructions-bg {
+          position: absolute;
+          width: 100vw;
+          height: 100vh;
+          background: #000;
+          transition: opacity 1s linear;
+        }
+
+        .instructions-inner {
+          position: relative;
+          max-width: 600px;
+          color: #fff;
+          font-family: sans-serif;
+          line-height: 1.5em;
+          text-align: center;
+          background: rgba(0,0,0,0.8);
+          padding: 1em;
+          margin: 1em;
+          border: solid 2px #fff;
+          border-radius: 1em;
+
+          p {
+            margin: 0;
+          }
+
+          .no-wrap {
+            white-space: nowrap;
+          }
+
+          .status-panel {
+            height: 28px;
+            margin-top: 1em;
+          }
+
+          .images-loading-message,
+          .audio-loading-message,
+          .wakeup-button {
+            display: none;
+            font-size: 1.25em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+          }
+
+          .images-loading-message,
+          .audio-loading-message {
+            animation: Loading 2s linear infinite;
+          }
+
+          .wakeup-button {
+            color: #fff;
+            background: transparent;
+            border: none;
+            transform-origin: 50%;
+            cursor: pointer;
+            animation: WakeUp 2s linear infinite;
+          }
+
+          @media (min-width: 1200px) {
+            max-width: none;
+            width: 800px;
+            font-size: 1.25em;
+            padding: 2em;
+
+            .status-panel {
+              height: 40px;
+              margin-top: 2em;
+            }
+
+            .images-loading-message,
+            .audio-loading-message,
+            .wakeup-button {
+              font-size: 1.5em;
+            }
+
+            .wakeup-button {
+              margin: -3px 0;
+            }
+          }
+        }
+
+        &.images-loading {
+          .images-loading-message {
+            display: inline-block;
+          }
+        }
+
+        &.images-loaded {
+          .instructions-bg {
+            opacity: 0;
+          }
+
+          .wakeup-button {
+            display: inline-block;
+          }
+        }
+
+        &.audio-loading {
+          .instructions-bg {
+            opacity: 0;
+          }
+
+          .audio-loading-message {
+            display: inline-block;
+          }
+        }
+
+        &.audio-loaded {
+          opacity: 0;
+
+          .instructions-bg {
+            opacity: 0;
+          }
+        }
+
+        &.hide {
+          display: none;
+        }
+      }
+
+      .reset {
+        position: absolute;
+        display: none;
+        top: 35%;
+        width: 100vw;
+        place-content: center;
+        opacity: 0;
+        transition: opacity 1s linear;
+        z-index: 5;
+
+        &.fade-in {
+          display: grid;
+          opacity: 0;
+        }
+
+        &.show {
+          display: grid;
+          opacity: 1;
+        }
+
+        .reset-inner {
+          position: relative;
+          background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 40%, rgba(0, 0, 0, 0.8) 60%, rgba(0, 0, 0, 0) 90%);
+          border-radius: 1em;
+          padding: 1em;
+
+          button {
+            font-family: sans-serif;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            line-height: 1em;
+            color: #fff;
+            text-shadow: 0px 0px 10px #fff, 0px 0px 20px #fff;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+          }
+        }
+      }
+
+      @keyframes Loading {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 0.8; }
+      }
+      @keyframes WakeUp {
+        0%, 42%, 58% { transform: rotate(0); }
+        46% { transform: rotate(10deg) }
+        54% { transform: rotate(-10deg) }
+      }
+    </style>
+    <link rel="stylesheet" href="./clock.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+    <div class="instructions images-loading">
+      <div class="instructions-bg"></div>
+      <div class="instructions-inner">
+        <p>
+          It's morning in Punxsutawney - again.
+          The same chipper voices, the same song, the same frozen nightmare.
+
+          When you've had enough of the radio, channel your inner <span class="no-wrap">Phil Connors...</span> <span class="no-wrap">smash it.</span>
+          Then do it all <span class="no-wrap">over again.</span>
+        </p>
+
+        <div class="status-panel">
+          <p class="images-loading-message">
+            Loading images
+          </p>
+          <p class="audio-loading-message">
+            Loading audio
+          </p>
+          <button onclick='radioAlarm()' class="wakeup-button">Wake up</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reset">
+      <div class="reset-inner">
+        <button onclick='replayRadio()' class="replay-button">The Next Day</button>
+      </div>
+    </div>
+
+    <div class="scene-top"></div>
+    <div class="scene"><img src="./images/scene.jpg" alt="" onLoad="imageLoaded()" /></div>
+    <div class="clock clock-on"
+         style="--clockWidth: 320"
+         tabindex="1">
+      <div class="clock-shell"
+        onclick="hitRadio()">
+        <img src="./images/clock.png" alt="" onLoad="imageLoaded()" />
+
+        <div class="clock-face">
+          <img src="./images/clock-face.png" alt="" onLoad="imageLoaded()" />
+
+          <div class="time">
+            <div class="lights">
+              <span></span>
+              <span><span></span><span></span></span>
+              <span></span>
+              <span><span></span></span>
+              <span><span></span></span>
+              <span><span></span></span>
+              <span><span></span></span>
+              <span><span></span></span>
+            </div>
+            <div class="hour">
+              <div class="time-panel top-panel"><img src="./images/6-top.png" alt="" /></div>
+              <div class="time-panel move-panel"><img src="./images/5-top.png" alt="" /><img src="./images/6-bottom.png" alt="" /></div>
+              <div class="time-panel bottom-panel"><img src="./images/5-bottom.png" alt="" /></div>
+            </div>
+
+            <div class="minute">
+              <div class="time-panel top-panel"><img src="./images/00-top.png" alt="" /></div>
+              <div class="time-panel move-panel"><img src="./images/59-top.png" alt="" /><img src="./images/00-bottom.png" alt="" /></div>
+              <div class="time-panel bottom-panel"><img src="./images/59-bottom.png" alt="" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="clock-speaker">
+          <img src="./images/speaker-inner.png" alt="" class="clock-speaker-inner" onLoad="imageLoaded()" />
+          <img src="./images/speaker-outer.png" alt="" class="clock-speaker-outer" onLoad="imageLoaded()" />
+        </div>
+      </div>
+    </div>
+    </div>
+    
+    <script type="text/javascript">
+      let hitCount = 0;
+      let radio = new Radio();
+      const instructions = document.getElementsByClassName('instructions')[0];
+      const clock = document.getElementsByClassName('clock')[0];
+      const scene = document.getElementsByClassName('scene')[0];
+      const sceneTop = document.getElementsByClassName('scene-top')[0];
+      const reset = document.getElementsByClassName('reset')[0];
+      let checkRadioStoppedInterval = null;
+
+
+      // -- images load code ----
+      const imageLoaded = () => {
+        const images = document.getElementsByTagName('img');
+        const arr = Array.prototype.slice.call(images);
+
+        if (arr.filter(x => !x.complete).length !== 0)
+          return;
+
+        clearInterval(checkImagesLoadedInterval);
+        instructions.className = 'instructions images-loaded';
+      }
+
+      const checkImagesLoadedInterval = setInterval(() => {
+        imageLoaded();
+      }, 500);
+
+
+      // -- radio code ----
+      clock.onkeydown = (e) => { 
+        if (e.key !== 'Enter') return;
+        hitRadio();
+      }
+
+      const radioAlarm = () => {
+        instructions.className = 'instructions audio-loading';
+        radio.loadAudio();
+
+        const loadInterval = setInterval(() => {
+          if (radioBuffer == null)
+            return;
+
+          clearInterval(loadInterval);
+          instructions.className = 'instructions audio-loaded';
+
+          setTimeout(() => {
+            instructions.className = 'instructions hide';
+          }, 500);
+
+          playRadio();
+        }, 100);
+      }
+
+      const playRadio = () => {
+        setTimeout(() => {
+          radio.play();
+
+          checkRadioStoppedInterval = setInterval(() => {
+            if (radio.isPlaying()) return;
+
+            clearInterval(checkRadioStoppedInterval);
+            showReset();
+          }, 250);
+        }, 750);
+
+        setTimeout(() => {
+          clock.className = 'clock clock-on clock-alarm';
+        }, 1500);
+      }
+
+      const hitRadio = () => {
+        if (clock.className.indexOf('clock-alarm') === -1) return;
+
+        hitCount++;
+        if (hitCount > 4) return;
+
+        if (hitCount === 4) stopRadio();
+
+        let className = 'clock ';
+        if (hitCount < 4) className += 'clock-on ';
+        clock.className = className + 'clock-alarm hit-' + hitCount;
+
+        radio.hit(hitCount);
+      }
+
+      const stopRadio = () => {
+        radio.stop();
+      }
+
+      const replayRadio = () => {
+        hitCount = 0;
+        clock.className = 'clock clock-on';
+        reset.className = 'reset';
+        playRadio();
+      }
+
+      const showReset = () => {
+        reset.className = 'reset fade-in';
+        setTimeout(() => {
+          reset.className = 'reset show';
+        }, 500);
+      }
+
+
+      // -- resize code ----
+      const handleResize = () => {
+        let stageWidth = 1100;
+        let stageHeight = 677; // 1.625
+        let clockWidth = 320;
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+
+        if (screenWidth >= 700) {
+          stageWidth = 1600;
+          stageHeight = 985;
+          clockWidth = 460;
+        }
+        if (screenWidth >= 1200) {
+          stageWidth = 2600;
+          stageHeight = 1600;
+          clockWidth = 740;
+        }
+
+        const top = screenHeight > stageHeight ? (screenHeight - stageHeight) / 2 : ((stageHeight - screenHeight) / 2) * -1;
+        const left = screenWidth > stageWidth ? (screenWidth - stageWidth) / 2 : ((stageWidth - screenWidth) / 2) * -1;
+
+        if (top > 0) {
+          scene.style = 'height: ' + stageHeight + 'px; width: ' + stageWidth + 'px; margin-left: ' + left + 'px;';
+          sceneTop.style = 'height: ' + top + 'px; --sceneWidth: ' + stageWidth;
+        } else {
+          scene.style = 'height: ' + stageHeight + 'px; width: ' + stageWidth + 'px; margin-top: ' + top + 'px; margin-left: ' + left + 'px;';
+          sceneTop.style = 'display: none';
+        }
+
+        clock.style = '--clockWidth: ' + clockWidth;
+      };
+
+      window.addEventListener('resize', handleResize);
+      handleResize();
+    </script>
+  </body>
+</html>

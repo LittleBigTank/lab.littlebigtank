@@ -1,0 +1,80 @@
+html, body {
+  height: 100%;
+  margin: 0px;
+  padding: 0px;
+}
+body {
+  text-align: center;
+  font-family: Georgia,"Times New Roman",Times,serif;
+  font-size: 62.4%;
+  color: #666;
+  background: #999999;
+}
+
+#message {
+  display: none;
+}
+
+#canvas {
+  width: 100%;
+  height: 99%;
+  margin: 0px;
+  padding: 0px;
+  background: #f0f0f0;
+}
+
+#panel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0px 10px 10px;
+  background: #f6f6f6;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+  opacity: 0.7;
+  -moz-opacity: 0.7;
+  -webkit-opacity: 0.7;
+  -khtml-opacity: 0.7
+}
+
+a {
+  cursor: pointer;
+
+  &.control {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 2em;
+    font-weight: bold;
+    color: #f0f0f0;
+    width: 25px;
+    height: 25px;
+    background: #999;
+    border: none;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+  }
+}
+
+.output {
+  padding: 10px 10px;
+  border-bottom: solid 1px #666;
+}
+
+.buttons {
+  padding: 10px 10px 0px;
+}
+
+ul {
+  list-style: none;
+  padding: 0px;
+  margin: 0px;
+
+  li {
+    display: inline-block;
+  }
+}
+
+.unit {
+  font-size: 1.4em;
+  padding: 0px 5px;
+}

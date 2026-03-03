@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <style type="text/css">
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      height: 100%;
+    }
+
+    #map {
+      width: 100%;
+      height: 500px;
+      margin: 0;
+      padding: 0;
+    }
+
+    #controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    #controls div {
+      background: #f9f9f9;
+      padding: 5px 15px;
+      cursor: pointer;
+    }
+  </style>
+  <body>
+<a onclick="startRecongizing()">
+  <img alt="Start" id="start_img" src="https://www.google.com/intl/en/chrome/assets/common/images/content/mic.gif">
+</a>
+<div id="results">
+  <span id="final_span" class="final"></span>
+  <span id="interim_span" class="interim"></span>
+  <p>
+</div>
+  </body>
+  <script type="text/javascript">
+    var recognizing = false;
+    var recognition = new webkitSpeechRecognition();
+    recognition.lang = 'en-GB';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onresult = function(event) {
+      for (var i = event.resultIndex; i < event.results.length; ++i) {
+        if (event.results[i].isFinal) {
+          console.log('FINAL: '+ event.results[i][0].transcript +':'+ event.results[i][0].confidence);
+        } else {
+          console.log(event.results[i][0].transcript +':'+ event.results[i][0].confidence);
+        }
+      }
+    }
+
+    function startRecongizing () {
+      if (recognizing) {
+        recognition.stop();
+        return;
+      }
+
+      recognizing = true;
+      recognition.start();
+    }
+  </script>
+</html>

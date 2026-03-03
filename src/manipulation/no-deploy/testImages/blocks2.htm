@@ -1,0 +1,66 @@
+<html>
+  <head>
+    <title>Test</title>
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <style>
+      body { margin: 0px; padding: 0px; overflow: hidden; }
+      .blockWrapper { position: absolute; }
+      .block { display: none; height: 100%; width: 100%; font-size: 1px; -moz-border-radius: 60px; border-radius: 60px; }
+      .alpha20 { opacity:0.2; }
+      .alpha40 { opacity:0.4; }
+      .alpha60 { opacity:0.6; }
+      .alpha80 { opacity:0.8; }
+      .alpha100 { opacity:0.8; }
+    </style>
+    <script>
+      bRows = 30;
+      bCols = 50;
+      blockCount = bRows*bCols;
+      blocksFaded = new Array(blockCount);
+      /*colours = new Array("#ff0000", "#00ff00", "#0000ff", "#7E0B80", "#34AB77");*/
+      colours = new Array("#ff0000", "#00ff00", "#0000ff");
+      alphas = new Array("alpha20", "alpha40", "alpha60", "alpha80", "alpha100");
+      bHeight = $(window).height() / bRows;
+      bWidth = $(window).width() / bCols;
+
+      $(document).ready(function() {
+        var i = Math.round(Math.random()*blockCount);
+        fadeBlock(i);
+      });
+
+      function fadeBlock(i) {
+        if (!blocksFaded[i]) {
+          var col = colours[Math.floor(colours.length * Math.random())];
+          var cssclass = alphas[Math.floor(alphas.length * Math.random())];
+          var y = Math.floor(i/bCols);
+          var x = Math.floor(i - (y*bCols));
+          $(".blocks").append("<div class=\"blockWrapper\" style=\"top:"+ (y*bHeight) +"px; left:"+ (x*bWidth) +"px; height:"+ bHeight +"px; width:"+ bWidth +"px;\"><div id=\"block"+ i +"\" class=\"block "+ cssclass +"\" style=\"background: "+ col +"\">&nbsp;</div></div>");
+
+          blocksFaded[i] = true;
+          $("#block"+ i).fadeIn();
+          i = Math.round(Math.random()*blockCount);
+          setTimeout("fadeBlock("+ i +")", 3);
+        } else {
+          if (i > blockCount) { i = 0; }
+          else { i++; }
+
+          if (arrayContains(blocksFaded, undefined)){ fadeBlock(i); }
+        }
+      }
+
+      function arrayContains(array, val) {
+        for (var i=0; i<array.length; i++) {
+          if (array[i] == val)
+          {
+            return true;
+          }
+        }
+        return false;
+      }
+    </script>
+
+    <div class="blocks"></div>
+  </body>
+</html>

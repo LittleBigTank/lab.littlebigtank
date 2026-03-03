@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Flip Board</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Alexander McCormick" />
+    <meta name="keywords" content="3D, CSS, CSS3, Flip board, Train board, Javascript" />
+    <meta name="description" content="Flip board letters inspired by the old train station flip lettering" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body {
+        display: grid;
+        height: 100vh;
+        place-content: center;
+        background: #202020;
+        margin: 0.5em;
+        overflow: hidden;
+      }
+
+      .destinations {
+        margin: 6px -6px 0 -6px;
+
+        button {
+          display: inline-block;
+          color: #999;
+          background: none;
+          padding: 6px;
+          border: none;
+          cursor: pointer;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./flip-board.css" />
+    <script type="text/javascript" src="./flip-board.js"></script>
+  </head>
+  <body>
+    <div class="flip-board"></div>
+
+    <div class="destinations">
+      <button onclick="setCharacters('Euston')">Euston</button>
+      <button onclick="setCharacters('Kings Cross')">Kings Cross</button>
+      <button onclick="setCharacters('Paddington')">Paddington</button>
+      <button onclick="setCharacters('St Pancras')">St Pancras</button>
+      <button onclick="setCharacters('Victoria')">Victoria</button>
+      <button onclick="setCharacters('Waterloo')">Waterloo</button>
+    </div>
+
+    <script type="text/javascript">
+      addCharacterFlippers();
+    </script>
+  </body>
+</html>

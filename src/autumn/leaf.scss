@@ -1,0 +1,80 @@
+@use 'sass:math';
+
+.leaf {
+  --colors: #8A9115, #A69E0E, #ECA320, #E88503, #DE3807, #C81D09;
+  position: absolute;
+  top: -350px;
+  width: calc(var(--size) * 1px);
+  height: calc(var(--size) * 1px);
+  background: linear-gradient(135deg, var( --colors));
+  background-size: var(--bg-size);
+  background-position: var(--bg-position-x) 0;
+  border-radius: 0 calc((var(--size) * 1px) - 10px);
+
+  &:before {
+    position: absolute;
+    top: -105px;
+    left: 35px;
+    width: 200px;
+    height: 200px;
+    content: '';
+    background: linear-gradient(135deg, var( --colors));
+    background-size: var(--bg-size);
+    background-position: var(--bg-position-x) 0;
+    rotate: -45deg;
+    clip-path: inset(0 198px 190px 0);
+  }
+
+  &:after {
+    position: absolute;
+    top: 8px;
+    left: 3px;
+    width: 2%;
+    height: 120%;
+    content: '';
+    background: linear-gradient(to left, rgba(0,0,0,.15), rgba(0,0,0,0));
+    border-radius: 50%;
+    transform-origin: top;
+    rotate: -45deg;
+  }
+}
+
+@keyframes leafdrop {
+  0% { transform: translate3d(var(--x-start), -350px, 0) rotate(var(--rotate-start)); }
+  100% { transform: translate3d(var(--x-end), calc(100vh + 350px),0) rotate(var(--rotate-end)); }
+}
+
+@for $i from 1 through 50 {
+  .leaf:nth-child(#{$i}) {
+    $depth: math.random(4);
+
+    --size: #{calc(($depth * 20) + 20)};
+    @media (min-width: 600px) {
+      --size: #{calc(($depth * 30) + 30)};
+    }
+    @media (min-width: 1200px) {
+      --size: #{calc(($depth * 40) + 40)};
+    }
+    @media (min-width: 1800px) {
+      --size: #{calc(($depth * 50) + 50)};
+    }
+
+    --bg-size: #{math.percentage((math.random(20) * 0.1) + 3)};
+    --bg-position-x: #{math.percentage((math.random(11) * 0.1) - 0.1)};
+    --x-start: #{math.random(15) - 10}vw;
+    --x-end: #{math.random(15) - 10}vw;
+    --rotate-start: #{math.random(120) - 15}deg;
+    --rotate-end: #{math.random(120) - 15}deg;
+    --speed: #{math.random(8) + 8};
+
+    left: #{math.random(100)}vw;
+    transform: skew(#{math.random(10)}deg, #{math.random(10)}deg);
+    animation: leafdrop calc(var(--speed) * 1s) linear infinite;
+    animation-delay: -#{math.random(10)}s;
+    z-index: calc(($depth * 100) + (20 - var(--speed)));
+
+    @if $depth == 3 { filter: blur(3px); }
+    @if $depth == 2 { filter: blur(6px); }
+    @if $depth == 1 { filter: blur(9px); }
+  }
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Dandelion</title>
+        <meta name="author" content="Alexander McCormick" />
+        <meta name="keywords" content="3D, CSS, CSS3, Dandelion" />
+        <meta name="description" content="3D dandelion built using CSS3 which can be blown and scattered into the wind" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            html {
+                background: #3865A0;
+            }
+            body {
+                height: 100vh;
+                background: linear-gradient(#153577, #3865A0);
+                margin: 0;
+                overflow: hidden;
+            }
+
+            .clickable-cover {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                z-index: 2;
+                cursor: pointer;
+            }
+
+            .controls {
+                color: #fff;
+                text-transform: uppercase;
+                text-align: center;
+                padding-top: 10px;
+
+                @media (min-height: 400px) {
+                    padding-top: 20px;
+                }
+                @media (min-height: 600px) {
+                    padding-top: calc((100vh - 520px) / 4);
+                }
+                @media (min-height: 840px) {
+                    padding-top: 80px;
+                }
+
+                p {
+                    font-family: sans-serif;
+                    font-size: 0.75em;
+                    margin: 0;
+                }
+
+                button {
+                    display: inline-block;
+                    position: relative;
+                    box-sizing: border-box;
+                    font-size: 3em;
+                    font-family: sans-serif;
+                    text-align: center;
+                    text-decoration: none;
+                    text-transform: uppercase;
+                    letter-spacing: 2px;
+                    text-shadow: 0px 0px 10px #fff, 0px 0px 20px #fff;
+                    color: #fff;
+                    background: transparent;
+                    border: none;
+                    cursor: pointer;
+
+                    span {
+                        position: absolute;
+                        width: 200px;
+                        top: -15px;
+                        left: -94px;
+
+                        &.blow {
+                            transition: opacity 0.25s linear;
+                            transition-delay: 0.5s;
+                            opacity: 1;
+                        }
+                        &.reset {
+                            transition: opacity 0.25s linear;
+                            opacity: 0;
+                        }
+
+                        .pre-animate &.blow,
+                        .animate &.blow {
+                            transition: opacity 1s linear;
+                            transition-delay: 0s;
+                            opacity: 0;
+                        }
+                        .pre-animate &.reset,
+                        .animate &.reset {
+                            transition: opacity 1s linear;
+                            transition-delay: 8s;
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+
+            .no-js .clickable-cover,
+            .no-js .controls .js-content,
+            .controls .no-js-content {
+                display: none;
+            }
+            .no-js .controls .no-js-content {
+                display: block;
+            }
+        </style>
+        <link rel="stylesheet" href="./dandelion.css" />
+    </head>
+    <body class="no-js">
+        <div class="clickable-cover" onclick="toggleAnimate()"></div>
+
+        <div class="controls">
+            <div class="js-content">
+                <p>Click to</p>
+                <button onclick="toggleAnimate()">
+                    <span class="blow">Blow</span>
+                    <span class="reset">Reset</span>
+                </button>
+            </div>
+            <div class="no-js-content">
+                <p>Enable Javascript to animate</p>
+            </div>
+        </div>
+
+        <div class="dandelion">
+            <div class="dandelion-clock">
+                <div class="dandelion-clock-part1">
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                </div>
+                <div class="dandelion-clock-part2">
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                </div>
+                <div class="dandelion-clock-part3">
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                    <div class="pappus"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="dandelion-stem"></div>
+        </div>
+
+        <script type="text/javascript">
+            const body = document.getElementsByTagName('body')[0];
+            body.className = '';
+
+            const toggleAnimate = () => {
+                if (body.className.indexOf('animate') > -1)
+                    body.className = '';
+                else {
+                    body.className = 'pre-animate';
+                    setTimeout(() => {
+                        body.className = 'animate';
+                    }, 1100);
+                }
+            }
+        </script>
+    </body>
+</html>

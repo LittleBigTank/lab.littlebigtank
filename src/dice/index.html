@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Dice</title>
+        <meta name="author" content="Alexander McCormick" />
+        <meta name="keywords" content="3D, CSS, CSS3, Dice" />
+        <meta name="description" content="3D dice roller, can be used instead of real dice when on the move" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            html {
+                background: #000;
+            }
+            body {
+                display: grid;
+                place-content: center;
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(135deg, #224422, #000);
+                margin: 0;
+                overflow: hidden;
+            }
+
+
+            .dice-wrapper {
+                margin-bottom: -20px;
+
+                @media (min-width: 480px) {
+                    margin-bottom: 60px;
+                }
+
+                @media (min-width: 600px) {
+                    margin: 0 -100px 80px;
+                }
+
+                @media (min-width: 800px) {
+                    margin: 0 -150px 120px;
+                }
+            }
+
+            .die-wrapper {
+                --size: 120px;
+
+                position: relative;
+                perspective: 2000px;
+                margin: 0 0 100px 0;
+
+                @media (min-width: 480px) {
+                    display: inline-block;
+                    margin: 0 40px;
+                }
+                @media (min-width: 600px) {
+                    margin: 0 calc(var(--size) * 0.5);
+                }
+                @media (min-width: 800px) {
+                    margin: 0 calc(var(--size) * 0.75);
+                }
+
+                .die {
+                    display: block;
+
+                    @media (min-width: 600px) {
+                        --size: 150px;
+                    }
+                    @media (min-width: 740px) {
+                        --size: 175px;
+                    }
+                    @media (min-width: 800px) {
+                        --size: 200px;
+                    }
+
+                    width: var(--size);
+                    height: var(--size);
+                    transform: rotateX(70deg) rotateY(0deg) rotateZ(60deg);
+                    transform-style: preserve-3d;
+                    transition-duration: 3s;
+
+                    .face-one,
+                    .face-two,
+                    .face-three,
+                    .face-four,
+                    .face-five,
+                    .face-six {
+                        position: absolute;
+                        display: flex;
+                        width: var(--size);
+                        height: var(--size);
+                        background: linear-gradient(135deg, rgba(230, 60, 60, 0.8), rgba(224, 0, 0, 0.8));
+                        border: 1px solid #cc0000;
+                        border-radius: 20px;
+
+                        &:before {
+                            position: absolute;
+                            display: block;
+                            top: 0;
+                            left: 0;
+                            width: var(--size);
+                            height: var(--size);
+                            content: '';
+
+                            background: #cc0000;
+                            --mask: radial-gradient(circle, #0000 calc((var(--size) * 0.7) - 9px), rgba(0, 0, 0, 1) 10px);
+                            -webkit-mask: var(--mask);
+                            mask: var(--mask);
+
+                            @media (min-width: 600px) {
+                                --mask: radial-gradient(circle, #0000 calc((var(--size) * 0.7) - 8px), rgba(0, 0, 0, 1) 10px);
+                            }
+                        }
+                    }
+
+                    .dot {
+                        position: relative;
+                        display: block;
+                        width: calc(var(--size) * 0.2);
+                        height: calc(var(--size) * 0.2);
+                        background: #eee;
+                        margin: calc(var(--size) * 0.05);
+                        border-radius: 50%;
+                        /*box-shadow: 2px 2px 2px 0px rgba(0, 0, 0, 0.6) inset, 2px 2px 2px 0px rgba(255, 255, 255, 0.6);*/
+                    }
+
+                    .face-one {
+                        align-items: center;
+                        justify-content: center;
+                        transform: translateZ(calc(var(--size) * 0.5));
+                    }
+                    .face-two {
+                        display: flex;
+                        justify-content : space-between;
+                        transform: rotateY(90deg) translateZ(calc(var(--size) * 0.5));
+
+                        .dot:nth-of-type(2) { align-self: flex-end; }
+                    }
+                    .face-three {
+                        display: flex;
+                        justify-content : space-between;
+                        transform: rotateX(90deg) translateZ(calc(var(--size) * 0.5));
+
+                        .dot:nth-of-type(3) { align-self: flex-end; }
+                        .dot:nth-of-type(2) { align-self: center; }
+                    }
+                    .face-four,
+                    .face-five,
+                    .face-six {
+                        display: flex;
+                        justify-content: space-between;
+
+                        .column {
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: space-between;
+                        }
+                    }
+                    .face-four {
+                        transform: rotateX(-90deg) translateZ(calc(var(--size) * 0.5));
+                    }
+                    .face-five {
+                        transform: rotateY(-90deg) translateZ(calc(var(--size) * 0.5));
+
+                        .column:nth-of-type(2) {
+                            justify-content: center;
+                        }
+                    }
+                    .face-six {
+                        transform: translateZ(calc(var(--size) * -0.5)) rotateY(180deg);
+                    }
+                }
+            }
+
+            button {
+                display: inline-block;
+                color: #fff;
+                font-weight: bold;
+                text-transform: uppercase;
+                background: #cc0000;
+                padding: 15px 30px;
+                margin: 0 auto;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+
+                &:hover {
+                    background: #ee0000;
+                }
+            }
+        </style>
+
+        <script type="text/javascript">
+            let rollNum = 0;
+
+            const positions = [
+                [70,0,60],
+                [340,30,270],
+                [340,120,0],
+                [160,330,0],
+                [160,240,270],
+                [250,0,210]
+            ];
+            
+            function rollDice () {
+                rollNum++;
+                if (rollNum === 100) {
+                    rollNum = 1;
+                }
+
+                rollDie(1);
+                rollDie(2);
+            }
+
+            function rollDie (num) {
+                const val = Math.floor(Math.random() * 6); // index 0
+                const ele = document.getElementsByClassName('die-' + num)[0];
+                const addDeg = rollNum * 360;
+                let newPosition = [ positions[val][0] + addDeg, positions[val][1] + addDeg, positions[val][2] + addDeg ];
+                let transform = 'rotateX(' + newPosition[0] + 'deg) rotateY(' + newPosition[1] + 'deg) rotateZ(' + newPosition[2] + 'deg)';
+                if (ele.style.transform === transform) {
+                    transform = 'rotateX(' + (newPosition[0] + 360) + 'deg) rotateY(' + (newPosition[1] + 360) + 'deg) rotateZ(' + (newPosition[2] + 360) + 'deg)';
+                }
+
+                ele.style.transform = transform;
+            }
+        </script>
+    </head>
+    <body>
+        <div class="dice-wrapper">
+            <div class="die-wrapper">
+                <div class="die die-1">
+                    <div class="face-one"><span class="dot"></span></div>
+                    <div class="face-two"><span class="dot"></span><span class="dot"></span></div>
+                    <div class="face-three"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                    <div class="face-four">
+                        <div class="column"><span class="dot"></span><span class="dot"></span></div>
+                        <div class="column"><span class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="face-five">
+                        <div class="column"><span class="dot"></span><span class="dot"></span></div>
+                        <div class="column"><span class="dot"></span></div>
+                        <div class="column"><span class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="face-six">
+                        <div class="column"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                        <div class="column"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="die-wrapper">
+                <div class="die die-2">
+                    <div class="face-one"><span class="dot"></span></div>
+                    <div class="face-two"><span class="dot"></span><span class="dot"></span></div>
+                    <div class="face-three"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                    <div class="face-four">
+                        <div class="column"><span class="dot"></span><span class="dot"></span></div>
+                        <div class="column"><span class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="face-five">
+                        <div class="column"><span class="dot"></span><span class="dot"></span></div>
+                        <div class="column"><span class="dot"></span></div>
+                        <div class="column"><span class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="face-six">
+                        <div class="column"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                        <div class="column"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="rollDice()">Roll</button>
+    </body>
+</html>

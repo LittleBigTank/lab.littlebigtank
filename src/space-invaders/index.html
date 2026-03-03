@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<!--[if lt IE 7]><html class="lt-ie10 lt-ie9 lt-ie8 lt-ie7" xml:lang="en" lang="en"><![endif]-->
+<!--[if IE 7]><html class="lt-ie10 lt-ie9 lt-ie8" xml:lang="en" lang="en"><![endif]-->
+<!--[if IE 8]><html class="lt-ie10 lt-ie9" xml:lang="en" lang="en"> <![endif]-->
+<!--[if IE 9]><html class="lt-ie10" xml:lang="en" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html xml:lang="en" lang="en">
+<!--<![endif]-->
+<head>
+    <title>Space Invaders</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Alex McCormick">
+    <meta name="keywords" content="Game, Javascript, Space Invaders, Santa Claus" />
+    <meta name="description" content="Single level Space Invaders game but with the protaganist being Santa Claus saving Christmas (built in 2013)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link type="text/css"
+          rel="stylesheet"
+          href="space-invaders.css" />
+</head>
+<body id="body" class="no-js no-canvas">
+    <script type="text/javascript">
+        document.getElementById("body").className = document.getElementById("body").className.replace("no-js", "js");
+
+        if ('ontouchstart' in window
+            || navigator.MaxTouchPoints > 0
+            || navigator.msMaxTouchPoints > 0)
+            document.getElementById("body").className += " touch";
+    </script>
+
+    <div id="canvas-wrapper">
+        <canvas id="canvas" width="300" height="250"></canvas>
+        <div id="intro">
+            <h1>Space Invaders</h1>
+            <p class="sub-header">Help Santa save Christmas!</p>
+            <p class="js-message">JavaScript is required to play the game. Please enable JavaScript and refresh <span class="no-widow">the page.</span></p>
+            <p class="canvas-message">Unfortunately the game requires a more <span class="no-widow">modern browser.</span></p>
+
+            <ul class="scoring">
+                <li><img src="img/alien1.gif" alt="" /> <span>= 10 pts</span></li>
+                <li><img src="img/alien2.gif" alt="" /> <span>= 25 pts</span></li>
+                <li><img src="img/alien3.gif" alt="" /> <span>= 50 pts</span></li>
+            </ul>
+            <ul class="controls">
+                <li><img src="img/arrow-left.gif" alt="" /> <span> LEFT</span></li>
+                <li><img src="img/arrow-up.gif" alt="" /> <span>FIRE</span></li>
+                <li><img src="img/arrow-right.gif" alt="" /> <span>RIGHT</span></li>
+            </ul>
+            <div class="intro-buttons">
+                <a href="#" class="btn controls-btn">View controls</a>
+                <a href="#" class="btn scoring-btn">View scoring</a>
+                <a href="#" class="btn play-btn">Play</a>
+            </div>
+        </div>
+        <div id="score">
+            <p>Score: 0</p>
+        </div>
+        <div id="gameOver">
+            <p class="h1">Game Over</p>
+            <p>Click to play</p>
+        </div>
+        <div id="completed">
+            <p class="h1">Merry Christmas</p>
+            <p>You helped Santa save Christmas!!</p>
+            <p>Click to play</p>
+        </div>
+        <div id="touchButtons">
+            <span class="left"></span>
+            <span class="fire"></span>
+            <span class="right"></span>
+        </div>
+    </div>
+
+    <script type="text/javascript"
+            src="//ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script>
+    <script type="text/javascript"
+            src="space-invaders.js"></script>
+    <script type="text/javascript">
+        var spaceInvadersInterval;
+        var pressInterval;
+        var spaceInvadersAction;
+
+        $(document).ready(function () {
+            if (!isCanvasSupported())
+                return;
+
+            document.getElementById("body").className = document.getElementById("body").className.replace("no-canvas", "");
+            spaceInvaders = new SpaceInvaders("canvas", "canvas-wrapper");
+            setupWindowEvents();
+        });
+
+        function setupWindowEvents() {
+            $("#canvas, #intro, #gameOver").click(function () {
+                spaceInvaders.click();
+            });
+
+            $("#canvas-wrapper a.play-btn").click(function (e) {
+                e.preventDefault();
+                spaceInvaders.startGame();
+            });
+            $("#canvas-wrapper a.scoring-btn").click(function (e) {
+                e.preventDefault();
+                $("#canvas-wrapper").removeClass("show-controls");
+            });
+            $("#canvas-wrapper a.controls-btn").click(function (e) {
+                e.preventDefault();
+                $("#canvas-wrapper").addClass("show-controls");
+            });
+
+            $("#touchButtons span").bind("touchstart mousedown", function (e) {
+                clearInterval(pressInterval);
+                spaceInvadersAction = $(e.currentTarget).attr("class");
+                spaceInvaders.buttonClick(spaceInvadersAction);
+
+                if (spaceInvadersAction != "fire")
+                    pressInterval = setInterval(doAction, 100);
+            }).bind("touchend mouseup", function (e) {
+                clearInterval(pressInterval);
+            });
+
+            clearInterval(spaceInvadersInterval);
+            spaceInvadersInterval = setInterval(function () {
+                spaceInvaders.next();
+            }, 50);
+        }
+
+        function doAction() {
+            spaceInvaders.buttonClick(spaceInvadersAction);
+        }
+
+        function isCanvasSupported() {
+            try {
+                return !!$("#canvas")[0].getContext && $("#canvas")[0].getContext('2d');
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // key press listener
+        function spaceInvadersKeypress(e) {
+            if (spaceInvaders == null)
+                return;
+
+            spaceInvaders.keypress(e.keyCode);
+        }
+        window.addEventListener('keydown', spaceInvadersKeypress, false);
+
+        //resize listener
+        function spaceInvadersResize() {
+            if (spaceInvaders == null)
+                return;
+
+            spaceInvaders.resize();
+        }
+
+        if (window.addEventListener) {
+            window.addEventListener("resize", function (e) {
+                spaceInvadersResize();
+            });
+        } else if (window.attachEvent) {
+            window.attachEvent("resize", function (e) {
+                spaceInvadersResize();
+            });
+        }
+    </script>
+</body>
+
+</html>

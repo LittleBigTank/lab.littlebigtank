@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Atom (CSS only)</title>
+        <meta name="author" content="Alexander McCormick" />
+        <meta name="keywords" content="CSS, CSS3, Atom, animation" />
+        <meta name="description" content="Atom animation built completely in CSS3" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            body {
+                display: grid;
+                place-content: center;
+                margin: 0;
+                height: 100vh;
+            }
+
+            .atom {
+                --atom-size: 300px;
+                --ball-size: 40px;
+                @media (min-width: 600px) and (min-height: 400px) {
+                    --atom-size: 400px;
+                    --ball-size: 50px;
+                }
+                @media (min-width: 800px) and (min-height: 500px) {
+                    --atom-size: 500px;
+                    --ball-size: 60px;
+                }
+                @media (min-width: 1000px) and (min-height: 600px) {
+                    --atom-size: 600px;
+                    --ball-size: 70px;
+                }
+
+                position: relative;
+                display: block;
+                width: calc(var(--atom-size) + 16px);
+                height: calc(var(--atom-size) + 16px);
+                overflow: hidden;
+
+                &:after {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    width: var(--ball-size);
+                    height: var(--ball-size);
+                    content: '';
+                    background: #000;
+                    border-radius: 50%;
+                    margin: calc(var(--ball-size) *-0.5) 0 0 calc(var(--ball-size) *-0.5);
+                }
+            }
+
+            .line {
+                width: var(--atom-size);
+                padding: 8px;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: #000;
+                --_m: conic-gradient(#0000 10%,#000),
+                    linear-gradient(#000 0 0) content-box;
+                -webkit-mask: var(--_m);
+                mask: var(--_m);
+                -webkit-mask-composite: source-out;
+                mask-composite: subtract;
+                animation: spin 3s infinite linear;
+            }
+
+            .position {
+                position: absolute;
+                top: 0;
+                left: 0;
+
+                &:nth-child(1) {
+                    transform: scaleY(0.333);
+                    .line { rotate: 90deg; }
+                }
+
+                &:nth-child(2) {
+                    transform: scaleX(0.333);
+                    .skew { transform: skew(120deg); }
+                    .line { rotate: -45deg; }
+                }
+
+                &:nth-child(3) {
+                    transform: scaleX(0.333);
+                    .skew { transform: skew(60deg); }
+                    .line { rotate: -90deg; }
+                }
+            }
+
+            @keyframes spin {to{transform: rotate(1turn)}}
+        </style>
+    </head>
+    <body>
+        <div class="atom">
+            <div class="position"><div class="line"></div></div>
+            <div class="position"><div class="skew"><div class="line"></div></div></div>
+            <div class="position"><div class="skew"><div class="line"></div></div></div>
+        </div>
+    </body>
+</html>

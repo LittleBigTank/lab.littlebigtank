@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Voice Nav</title>
+    <meta name="author" content="Alex McCormick">
+    <meta name="keywords" content="Directions, Javascript, Map, Navigation, Voice, Voice Recognition" />
+    <meta name="description" content="Voice recognition put on top of Google Maps" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="voice-nav.css" type="text/css" media="all" />
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="controls">
+      <div id="search-btn"> </div>
+      <div id="mic-btn"> </div>
+    </div>
+    <div id="search-panel">
+      <p class="close">x</p>
+      <div>
+        <input id="from" type="text" placeholder="From" />
+        <p class="current-location" title="current location">Current Location</p>
+        <p class="btn search" title="search">Search</p>
+      </div>
+      <div>
+        <input id="to" type="text" placeholder="To" />
+        <p class="btn directions" title="directions">Get directions</p>
+      </div>
+    </div>
+    <div id="voice-instructions">
+      <p class="close">x</p>
+      <p>
+        With voice controls enabled you're able to use the following commands to control the map <span class="no-wrap">hands free.</span>
+      </p>
+      <ul class="clearfix">
+        <li><strong>Zoom In</strong></li>
+        <li><strong>Zoom Out</strong></li>
+        <li><strong>Up</strong></li>
+        <li><strong>Down</strong></li>
+        <li><strong>Left</strong></li>
+        <li><strong>Right</strong></li>
+      </ul>
+      <p class="note">
+        (Audio gathered is outputted in the console log)
+      </p>
+    </div>
+    <div id="messagePopup">
+        "Test" is not a valid control 
+    </div>
+  </body>
+  <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js"></script>
+  <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD36LOXrVls5JqlQmHCEG60Ob20vlfH3dY&libraries=places"></script>
+  <script type="text/javascript" src="voice-nav.js"></script>
+</html>

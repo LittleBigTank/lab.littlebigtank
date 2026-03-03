@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rain</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Alex McCormick">
+    <meta name="keywords" content="Javascript, Prototype, Prototyping, Rain" />
+    <meta name="description" content="A rain simulator built using javascript object prototyping. This was truely advanced back in 2013 with collision detection and mathematically correct splashes" />
+    <meta name="copyright" content="Copyright 2013" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script type="text/javascript"
+            src="//ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.min.js"></script>
+    <script type="text/javascript"
+            src="../html5Common.js"></script>
+    <script type="text/javascript"
+            src="rain.js"></script>
+    <link type="text/css"
+          rel="stylesheet"
+          href="rain.css"></link>
+
+    <script type="text/javascript">
+      $(document).ready(function() {
+        if (isCanvasSupported()) {
+          $("#message").hide();
+
+          //setup canvas
+          setupCanvas("canvas");
+
+          //mouse listener
+          $("#canvas")[0].addEventListener('mousemove', function(e) {
+            mouse.moveMouse($("#canvas")[0], e);
+          }, false);
+          $("#canvas")[0].addEventListener('mousedown', function(e) {
+            mouse.mouseDown(e);
+	  }, false);
+          $("#canvas")[0].addEventListener('mouseup', function(e) {
+            mouse.mouseUp(e);
+	  }, false);
+
+          //rain
+          drawRaindrop();
+        }
+        else {
+          $("#message").show();
+        }
+      });
+
+      var rain;
+      var rainInterval;
+      var blocks = []
+      var mouse = new Mouse();
+      var wind = 8;
+      var freq = 1;
+      function drawRaindrop() {
+        clearInterval(rainInterval);
+        rain = new RainMaker($("#canvas")[0]);
+        rain.speed = 16;
+        rain.wind = wind;
+        rain.freq = freq;
+        rain.color = "#cccce0";
+
+        blocks = [];
+        var w = $("#canvas").width();
+        block = new Block($("#canvas")[0]);
+        block.x = w/3;
+        block.y = ($("#canvas").height()/3);
+        block.width = w/6;
+        block.height = 10;
+        block.color = "#999999";
+        blocks.push(block);
+
+        block2 = new Block($("#canvas")[0]);
+        block2.x = (w/6) *2.5;
+        block2.y = ($("#canvas").height()/3)*2;
+        block2.width = w/4;
+        block2.height = 10;
+        block2.color = "#999999";
+        blocks.push(block2);
+
+        createInterval();
+      }
+
+      function createInterval() {
+        rainInterval = setInterval(function() {
+          clearCanvas("canvas");
+
+          rain.next();
+          for (var i=0 ; i<blocks.length ; i++) {
+            blocks[i].draw();
+          }
+
+          $("#dropcount").html(rain.raindrops.length);
+          $("#windoutput").html(rain.wind);
+          $("#freqoutput").html(rain.freq);
+        }, 33);
+      }
+
+      function windPlus() {
+        if (rain.wind < 80) {
+          rain.wind++;
+          wind++;
+        }
+        $("#windoutput").html(rain.wind);
+      }
+
+      function windMinus() {
+        if (rain.wind > -80) {
+          rain.wind--;
+          wind--;
+        }
+        $("#windoutput").html(rain.wind);
+      }
+
+      function freqPlus() {
+        rain.freq++;
+        freq++;
+        $("#freqoutput").html(rain.freq);
+      }
+
+      function freqMinus() {
+        if (rain.freq > 0) {
+          rain.freq--;
+          freq--;
+        }
+        $("#freqoutput").html(rain.freq);
+      }
+
+      function pause() {
+        clearInterval(rainInterval);
+        $("#pause").hide();
+        $("#play").show();
+      }
+
+      function play() {
+        clearInterval(rainInterval);
+        createInterval();
+        $("#play").hide();
+        $("#pause").show();
+      }
+
+      //resize listener
+      if (window.addEventListener){
+        window.addEventListener("resize", function(e) {
+          setupCanvas("canvas");
+          drawRaindrop();
+          $("#play").hide();
+          $("#pause").show();
+        });
+      } else if (window.attachEvent){
+        window.attachEvent("resize", function(e) {
+          setupCanvas("canvas");
+          drawRaindrop();
+          $("#play").hide();
+          $("#pause").show();
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>JavaScript needs to be enabled</noscript>
+    <div id="message">Your browser does not support the HTML5 canvas please try in Firefox or Chrome.</div>
+
+    <canvas id="canvas"></canvas>
+    <div id="panel">
+      <div class="output">
+        WIND
+        <ul>
+          <li><a class="control" onclick="windPlus()">+</a></li>
+          <li><div id="windoutput" class="unit"></div></li>
+          <li><a class="control" onclick="windMinus()">-</a></li>
+        </ul>
+      </div>
+      <div class="output">
+        DOWNPOUR
+        <ul>
+          <li><a class="control" onclick="freqPlus()">+</a></li>
+          <li><div id="freqoutput" class="unit"></div></li>
+          <li><a class="control" onclick="freqMinus()">-</a></li>
+        </ul>
+      </div>
+      <div class="output">
+        RAINDROPS
+        <div id="dropcount"></div>
+      </div>
+      <div class="buttons">
+        <a id="pause" onclick="pause()">PAUSE</a>
+        <a id="play" onclick="play()" style="display:none">PLAY</a>
+      </div>
+    </div>
+  </body>
+</html>

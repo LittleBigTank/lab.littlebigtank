@@ -1,0 +1,30 @@
+@use 'sass:math';
+
+.snowflake {
+  --size: 20px;
+  position: absolute;
+  top: -50px;
+  width: var(--size);
+  height: var(--size);
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+@keyframes snowfall {
+  0%   { transform: translate3d(var(--x-start), -50px,               0); }
+  100% { transform: translate3d(var(--x-end),   calc(100vh + 100px), 0); }
+}
+
+@for $i from 1 through 100 {
+  .snowflake:nth-child(#{$i}) {
+    --size: #{(math.random(10) * 3) + 4}px;
+    --x-start: #{math.random(15) - 10}vw;
+    --x-end: #{math.random(15) - 10}vw;
+
+    left: #{math.random(100)}vw;
+    filter: blur(#{(math.random(3) + 2)}px);
+    animation: snowfall #{math.random(10) + 5}s linear infinite;
+    animation-delay: -#{math.random(10)}s;
+  }
+}
