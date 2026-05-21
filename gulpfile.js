@@ -43,18 +43,28 @@ const replaceGroundhogDayRadio = require('./gulp-tasks/replaceCSSName')(plugins,
 const replaceFlipBoard = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './build/flip-board', 'index.html', 'flip-board');
 
 const webserver = require('./gulp-tasks/webserver')(plugins, src, config.paths.output.devRoot);
+
 const watchFiles = () => {
-    //watch(config.paths.input.static, series(copyDev));
-    watch(config.paths.input.labStyles, series(sassDevelopLab));
-    //watch(config.paths.input.labStyles, series(sassDevelopLab));
-}
+    watch(
+        config.paths.input.labStyles,
+        sassDevelopLab
+    );
+
+    watch(
+        config.paths.input.static,
+        copyDev
+    );
+};
 
 const develop = series(
     cleanDev,
     copyDev,
     sassDevelopLab,
-    webserver,
-    watchFiles);
+    parallel(
+        webserver,
+        watchFiles
+    )
+);
 
 const build = series(
     cleanBuild,
