@@ -75,7 +75,10 @@ const skeleton = [
 // MOUSE
 // --------------------------------------------------
 
-const mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+const mouse = {
+    x: innerWidth / 2,
+    y: innerHeight / 2
+};
 
 window.addEventListener("mousemove", (e) => {
     mouse.x = e.clientX;
@@ -148,17 +151,13 @@ function animate() {
     // --------------------------------------------------
 
     for (let i = 1; i < spine.length; i++) {
-
         const prev = spine[i - 1];
-        const node = spine[i];
 
         const spacing = skeleton[i].x;
-
         const tx = prev.cx - dx * spacing;
         const ty = prev.cy - dy * spacing;
-
-        node.cx = lerp(node.cx, tx, 0.18);
-        node.cy = lerp(node.cy, ty, 0.18);
+        spine[i].cx = lerp(spine[i].cx, tx, 0.18);
+        spine[i].cy = lerp(spine[i].cy, ty, 0.18);
     }
 
     // --------------------------------------------------
@@ -168,7 +167,7 @@ function animate() {
     // prevents stretching by re-anchoring to head
     //
 
-    for (let i = 1; i < spine.length; i++) {
+    /*for (let i = 1; i < spine.length; i++) {
 
         const node = spine[i];
         const s = skeleton[i];
@@ -178,7 +177,7 @@ function animate() {
 
         node.cx = lerp(node.cx, tx, 0.06);
         node.cy = lerp(node.cy, ty, 0.06);
-    }
+    }*/
 
     // --------------------------------------------------
     // RENDER

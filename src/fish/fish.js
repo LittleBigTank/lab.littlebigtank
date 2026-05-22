@@ -1,218 +1,128 @@
-const svgNS = "http://www.w3.org/2000/svg";
+window.FISH.createFish = (respawned) => {
+    const fishWidth = FISH.rand(60, 180);
+    const fishHeight = fishWidth * FISH.rand(0.5, 1);
+    const fishSpeed = FISH.rand(1, 4);
+    const direction = Math.random() > 0.5 ? 1 : -1;
+    const depth = FISH.rand(0.3, 1);
+    const fishY = FISH.rand(100, innerHeight - 100);
+    const fishX = respawned ? (direction === 1 ? -FISH.rand(50, 300) : innerWidth + FISH.rand(50, 300)) : FISH.rand(0, innerWidth);
+    const [col1, col2] = colors[Math.floor(Math.random() * colors.length)];
 
-const container = document.getElementById("canvas-container");
+    // gradient
+    const gradientId =`fishGradient${crypto.randomUUID()}`;
+    const gradient = FISH.createGradient(gradientId, col1, col2, true);
+    defs.appendChild(gradient);
 
-// --------------------------------------------------
-// SVG SETUP
-// --------------------------------------------------
+    // fish group
+    const fish = document.createElementNS(svgNS, "g");
+    svg.appendChild(fish);
 
-const svg = document.createElementNS(svgNS, "svg");
-svg.setAttribute("width", "100%");
-svg.setAttribute("height", "100%");
-svg.style.background = "#111";
+    // body
+    const body = document.createElementNS(svgNS, "path");
+    body.setAttribute(
+        "d",
+        `
+        M 0 0
+        Q ${fishWidth * 0.4} ${fishHeight * -0.5} ${fishWidth} 0
+        Q ${fishWidth * 0.4} ${fishHeight * 0.5} 0 0
+        `
+    );
+    body.setAttribute("fill", `url(#${gradientId})`);
+    body.setAttribute("stroke", "none");
+    fish.appendChild(body);
 
-container.appendChild(svg);
+    // tail
+    const tail = document.createElementNS(svgNS, "path");
+    tail.setAttribute(
+        "d",
+        `
+        M ${fishWidth - 10} 0
+        L ${fishWidth * 1.2} ${fishHeight * -0.2}
+        L ${fishWidth * 1.1} 0
+        L ${fishWidth * 1.2} ${fishHeight * 0.2}
+        Z
+        `
+    );
+    tail.setAttribute("fill", col2);
+    tail.setAttribute("stroke", col2);
+    tail.setAttribute("stroke-width", "2");
+    fish.appendChild(tail);
 
-const group = document.createElementNS(svgNS, "g");
-svg.appendChild(group);
+    // eye
+    const eye = document.createElementNS(svgNS, "circle");
+    eye.setAttribute("cx", fishWidth * 0.2);
+    eye.setAttribute("cy", -fishHeight * 0.12);
+    eye.setAttribute("r", Math.max(1, fishWidth * 0.015));
+    eye.setAttribute("fill", "black");
+    fish.appendChild(eye);
 
-// --------------------------------------------------
-// SKELETON (absolute rig offsets)
-// --------------------------------------------------
-
-const skeleton = [
-    { h: 4,  x: 0,   y: -2 },
-    //{ h: 16, x: 5,   y: -8 },
-    { h: 24, x: 10,  y: -12 },
-    //{ h: 28, x: 15,  y: -15 },
-    { h: 34, x: 20,  y: -19 },
-
-    //{ h: 37, x: 25,  y: -22 },
-    { h: 41, x: 30,  y: -25 },
-    //{ h: 45, x: 35,  y: -28 },
-    { h: 47, x: 40,  y: -30 },
-    //{ h: 47, x: 45,  y: -30 },
-
-    { h: 47, x: 50,  y: -31 },
-    //{ h: 49, x: 55,  y: -33 },
-    { h: 47, x: 60,  y: -32 },
-    //{ h: 45, x: 65,  y: -31 },
-    { h: 43, x: 70,  y: -30 },
-
-    //{ h: 41, x: 75,  y: -29 },
-    { h: 39, x: 80,  y: -28 },
-    //{ h: 37, x: 85,  y: -27 },
-    { h: 35, x: 90,  y: -26 },
-    //{ h: 32, x: 95,  y: -24 },
-
-    { h: 23, x: 100, y: -26 },
-    //{ h: 22, x: 105, y: -23 },
-    { h: 21, x: 110, y: -23 },
-    //{ h: 22, x: 115, y: -25 },
-    { h: 26, x: 120, y: -28 },
-];
-
-// --------------------------------------------------
-// MOUSE
-// --------------------------------------------------
-
-const mouse = {
-    x: innerWidth / 2,
-    y: innerHeight / 2
-};
-
-window.addEventListener("mousemove", (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-});
-
-// --------------------------------------------------
-// SPINE (still used only for smoothing, not chaining)
-// --------------------------------------------------
-
-const spine = skeleton.map(() => ({
-    cx: mouse.x,
-    cy: mouse.y
-}));
-
-// --------------------------------------------------
-// SVG ELEMENTS
-// --------------------------------------------------
-
-const slices = spine.map(() => {
-    const ellipse = document.createElementNS(svgNS, "ellipse");
-
-    ellipse.setAttribute("fill", "none");
-    ellipse.setAttribute("stroke", "#E3DAC9");
-    ellipse.setAttribute("stroke-width", "2");
-
-    group.appendChild(ellipse);
-
-    return ellipse;
-});
-
-// --------------------------------------------------
-// UTILS
-// --------------------------------------------------
-
-const lerp = (a, b, t) => a + (b - a) * t;
-
-// --------------------------------------------------
-// ANIMATION
-// --------------------------------------------------
-
-function animate() {
-
-    // --------------------------------------------------
-    // HEAD FOLLOWS MOUSE
-    // --------------------------------------------------
-
-    const head = spine[0];
-
-    head.cx = lerp(head.cx, mouse.x, 0.12);
-    head.cy = lerp(head.cy, mouse.y, 0.12);
-
-    // --------------------------------------------------
-    // DIRECTION
-    // --------------------------------------------------
-
-    let dx = mouse.x - head.cx;
-    let dy = mouse.y - head.cy;
-
-    let len = Math.hypot(dx, dy) || 1;
-
-    dx /= len;
-    dy /= len;
-
-    // perpendicular axis
-    const px = -dy;
-    const py = dx;
-
-    // --------------------------------------------------
-    // RIGID SPINE (IMPORTANT CHANGE)
-    // --------------------------------------------------
-    //
-    // each segment is computed directly from HEAD
-    // NOT from previous node
-    //
-
-    for (let i = 1; i < spine.length; i++) {
-
-        const s = skeleton[i];
-
-        const targetX =
-            head.cx -
-            dx * s.x;
-
-        const targetY =
-            head.cy -
-            dy * s.x;
-
-        // smooth follow (optional damping)
-        spine[i].cx = lerp(spine[i].cx, targetX, 0.25);
-        spine[i].cy = lerp(spine[i].cy, targetY, 0.25);
-    }
-
-    // --------------------------------------------------
-    // RENDER
-    // --------------------------------------------------
-
-    for (let i = 0; i < spine.length; i++) {
-
-        const p = spine[i];
-        const s = skeleton[i];
-
-        const prev = spine[i - 1] || p;
-        const next = spine[i + 1] || p;
-
-        // segment direction
-        let sx = next.cx - prev.cx;
-        let sy = next.cy - prev.cy;
-
-        let slen = Math.hypot(sx, sy) || 1;
-
-        sx /= slen;
-        sy /= slen;
-
-        const angle = Math.atan2(sy, sx) * 180 / Math.PI;
-
-        // --------------------------------------------------
-        // BODY SHAPE
-        // --------------------------------------------------
-
-        const rx = s.h * 0.18;
-        const ry = s.h;
-
-        // belly offset (stable, no flip issues in this model)
-        const offset = s.y;
-
-        const wave =
-            Math.sin(Date.now() * 0.003 + i * 0.6) * 1.5;
-
-        const x =
-            p.cx +
-            px * offset;
-
-        const y =
-            p.cy +
-            py * offset +
-            wave;
-
-        const ellipse = slices[i];
-
-        ellipse.setAttribute("cx", x);
-        ellipse.setAttribute("cy", y);
-
-        ellipse.setAttribute("rx", rx);
-        ellipse.setAttribute("ry", ry);
-
-        ellipse.setAttribute(
-            "transform",
-            `rotate(${angle} ${x} ${y})`
-        );
-    }
-
-    requestAnimationFrame(animate);
+    return {
+        fish,
+        body,
+        tail,
+        x: fishX,
+        y: fishY,
+        width: fishWidth,
+        height: fishHeight,
+        speed: fishSpeed,
+        direction,
+        depth,
+        eye,
+        phase: FISH.rand(0, Math.PI * 2)
+    };
 }
 
-animate();
+window.FISH.respawnFish = (f) => {
+    f.fish.remove();
+    const newFish = FISH.createFish(true);
+    Object.assign(f, newFish);
+}
+
+window.FISH.animate = (f, time) => {
+    const scale = f.depth;
+    f.x += (f.speed * f.direction * f.depth);
+    f.y += Math.sin(time * 0.001 + f.phase) * 0.2;
+
+    // off screen
+    if (f.x < -200 || f.x > innerWidth + 200)
+        FISH.respawnFish(f);
+
+    // bobbing
+    //const bob = Math.sin(time * 0.002 + f.phase) * 10;
+    const t = time * 0.0015;
+    const curve = Math.sin(t + f.phase) * 60;
+    const drift = Math.cos(t * 0.7 + f.phase) * 25;
+
+    // flip svg
+    const flip = f.direction === 1 ? -1 : 1;
+
+    /*f.fish.setAttribute(
+        "transform",
+        `
+        translate(${f.x} ${f.y + bob})
+        scale(${flip * scale} ${scale})
+        `
+    );*/
+    const swim = Math.sin(time * 0.004 + f.phase) * 6 * f.depth;
+    const buoyancy = Math.sin(time * 0.0015 + f.phase * 2) * 1.5;
+    f.fish.setAttribute(
+        "transform",
+        `
+        translate(
+            ${f.x + curve}
+            ${f.y + drift + swim + buoyancy}
+        )
+        scale(${flip * scale} ${scale})
+        `
+    );
+
+
+    // move tail
+    const wag = Math.sin(time * 0.01 + f.phase) * 6 * f.depth;
+    f.tailAngle = (f.tailAngle || 0) + (wag - (f.tailAngle || 0)) * 0.2;
+    const tailBaseX = f.width * 0.98;
+    f.tail.setAttribute(
+        "transform",
+        `rotate(${f.tailAngle} ${tailBaseX} 0)`
+    );
+}

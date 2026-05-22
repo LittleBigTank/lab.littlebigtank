@@ -137,18 +137,9 @@ function animate() {
     //
 
     for (let i = 1; i < spine.length; i++) {
-
-        const s = skeleton[i];
-
-        const targetX =
-            head.cx -
-            dx * s.x;
-
-        const targetY =
-            head.cy -
-            dy * s.x;
-
-        // smooth follow (optional damping)
+        const spacing = skeleton[i].x;
+        const targetX = head.cx - dx * spacing;
+        const targetY = head.cy - dy * spacing;
         spine[i].cx = lerp(spine[i].cx, targetX, 0.25);
         spine[i].cy = lerp(spine[i].cy, targetY, 0.25);
     }
@@ -165,7 +156,6 @@ function animate() {
         const prev = spine[i - 1] || p;
         const next = spine[i + 1] || p;
 
-        // segment direction
         let sx = next.cx - prev.cx;
         let sy = next.cy - prev.cy;
 
@@ -176,27 +166,16 @@ function animate() {
 
         const angle = Math.atan2(sy, sx) * 180 / Math.PI;
 
-        // --------------------------------------------------
-        // BODY SHAPE
-        // --------------------------------------------------
-
         const rx = s.h * 0.18;
         const ry = s.h;
 
-        // belly offset (stable, no flip issues in this model)
         const offset = s.y;
 
         const wave =
             Math.sin(Date.now() * 0.003 + i * 0.6) * 1.5;
 
-        const x =
-            p.cx +
-            px * offset;
-
-        const y =
-            p.cy +
-            py * offset +
-            wave;
+        const x = p.cx + px * offset;
+        const y = p.cy + py * offset + wave;
 
         const ellipse = slices[i];
 
