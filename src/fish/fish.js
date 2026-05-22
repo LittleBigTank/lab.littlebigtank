@@ -87,22 +87,14 @@ window.FISH.animate = (f, time) => {
     if (f.x < -200 || f.x > innerWidth + 200)
         FISH.respawnFish(f);
 
-    // bobbing
-    //const bob = Math.sin(time * 0.002 + f.phase) * 10;
-    const t = time * 0.0015;
-    const curve = Math.sin(t + f.phase) * 60;
-    const drift = Math.cos(t * 0.7 + f.phase) * 25;
-
     // flip svg
     const flip = f.direction === 1 ? -1 : 1;
 
-    /*f.fish.setAttribute(
-        "transform",
-        `
-        translate(${f.x} ${f.y + bob})
-        scale(${flip * scale} ${scale})
-        `
-    );*/
+    // bobbing
+    /*
+    const t = time * 0.0015;
+    const curve = Math.sin(t + f.phase) * 60;
+    const drift = Math.cos(t * 0.7 + f.phase) * 25;
     const swim = Math.sin(time * 0.004 + f.phase) * 6 * f.depth;
     const buoyancy = Math.sin(time * 0.0015 + f.phase * 2) * 1.5;
     f.fish.setAttribute(
@@ -114,8 +106,16 @@ window.FISH.animate = (f, time) => {
         )
         scale(${flip * scale} ${scale})
         `
-    );
+    );*/
 
+    const bob = Math.sin(time * 0.002 + f.phase) * 4;
+    f.fish.setAttribute(
+        "transform",
+        `
+        translate(${f.x} ${f.y + bob})
+        scale(${flip * scale} ${scale})
+        `
+    );
 
     // move tail
     const wag = Math.sin(time * 0.01 + f.phase) * 6 * f.depth;
