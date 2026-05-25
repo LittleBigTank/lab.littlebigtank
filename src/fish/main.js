@@ -1,5 +1,3 @@
-const svgNS = "http://www.w3.org/2000/svg";
-
 const colors = [
     ["#00F5D4", "#0077B6"],
     ["#80FFDB", "#5390D9"],
@@ -12,89 +10,95 @@ const colors = [
     ["#FF6B6B", "#FFB4A2"],
     ["#F72585", "#B5179E"]
 ];
-const shards = Array.from({ length: 8 }, () => ({
-    x: Math.random() * 0.8,
-    width: 80 + Math.random() * 300,
-    skew: (Math.random() - 0.5) * 120,
-    opacity: 0.1 + Math.random() * 0.3
-}));
+
+const shards = Array.from(
+    { length: 8 },
+    () => ({
+        x: Math.random() * 0.8,
+        width: 80 + Math.random() * 300,
+        skew: (Math.random() - 0.5) * 120,
+        opacity: 0.1 + Math.random() * 0.3
+    })
+);
+
 const maxFish = 60;
+const maxParticles = 100;
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
 
-// container
-const container = document.getElementById("canvas-container");
+function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
 
-// svg
-const svg = document.createElementNS(svgNS, "svg");
-svg.setAttribute("width", "100%");
-svg.setAttribute("height", "100%");
-container.appendChild(svg);
+window.addEventListener(
+    "resize",
+    resize
+);
 
-// defs
-const defs = document.createElementNS(svgNS, "defs");
-svg.appendChild(defs);
-
-// background
-const bgGradient = FISH.createGradient("bgGradient", "#0B3D91", "#061A2B", false);
-defs.appendChild(bgGradient);
-svg.appendChild(FISH.createBackground());
+resize();
 
 // light shards
-defs.appendChild(FISH.createLightGradient());
-defs.appendChild(FISH.createRayBlur());
-const lightLayer = document.createElementNS(svgNS, "g");
-svg.appendChild(lightLayer);
-
 const lightShards = [];
-for (let i = 0; i < shards.length; i++) {
-    const lightShard = FISH.createLightShard(shards[i].x, shards[i].width, shards[i].skew, shards[i].opacity);
-    lightLayer.appendChild(lightShard);
-    lightShards.push(lightShard);
+for (const s of shards) {
+    lightShards.push(
+        FISH.createLightShard(
+            s.x,
+            s.width,
+            s.skew,
+            s.opacity
+        )
+    );
 }
 
 // particles
-const particleSystem = FISH.createParticles(300);
-svg.appendChild(particleSystem.group);
+const particles = [];
+for (let i = 0; i < maxParticles; i++) {
+    particles.push(FISH.createParticle());
+}
 
-// fish
+// fishes
 const fishes = [];
 for (let i = 0; i < maxFish; i++) {
     fishes.push(FISH.createFish(false));
 }
 
-// animate
-function animate(time) {
-    fishes.forEach((f) => {
-        FISH.animate(f, time);
-    });
-
-    /*const t = time * 0.001;
-    for (const shard of lightShards) {
-        const drift = Math.sin(t * shard._speed + shard._phase) * 20;
-
-        shard.setAttribute(
-            "transform",
-            `translate(${drift} 0)`
-        );
-    }*/
-
-    const t = time * 0.001;
-    // 🫧 PARTICLES UPDATE
-    for (const p of particleSystem.particles) {
-        p._y -= p._speed; // rising motion
-
-        p._x += Math.sin(t + p._phase) * p._drift;
-
-        // reset when out of screen
-        if (p._y < -10) {
-            p._y = innerHeight + 10;
-            p._x = Math.random() * innerWidth;
-        }
-
-        p.setAttribute("transform", `translate(${p._x} ${p._y})`);
-        //p.setAttribute("opacity", 0.15 + Math.sin(t + p._phase) * 0.05);
-    }
-
-    requestAnimationFrame(animate);
+function drawBackground() {
+    const gradient = ctx.createLinearGradient(0, 0, 0, innerHeight);
+    gradient.addColorStop(0, "#0B3D91");
+    gradient.addColorStop(1, "#061A2B");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 
-requestAnimationFrame(animate);
+function animate(time) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawBackground();
+
+    const t = time * 0.001;
+
+    // light shards
+    for (const s of lightShards)
+        FISH.drawLightShard(ctx, s, time);
+
+    // particles
+    for (const p of particles) {
+        FISH.animateParticle(p, t);
+        FISH.drawParticle(ctx, p);
+    }
+
+    // fishes
+    for (const f of fishes)
+        FISH.animateFish(f, time);
+    fishes.sort((a, b) => a.depth - b.depth);
+    for (const f of fishes)
+        FISH.drawFish(ctx, f, time);
+
+    requestAnimationFrame(
+        animate
+    );
+}
+
+requestAnimationFrame(
+    animate
+);

@@ -1,44 +1,23 @@
-window.FISH.rand = (min, max) => Math.random() * (max - min) + min;
+window.FISH.rand = (min, max) => {
+    return Math.random() * (max - min) + min;
+};
 
-window.FISH.createGradient = (gradientId, col1, col2, gradientHoriz) => {
-    const gradient = document.createElementNS(svgNS, "linearGradient");
-    gradient.setAttribute("id", gradientId);
+window.FISH.mixColor = (c1, c2, amount) => {
+    const a = parseInt(c1.slice(1), 16);
+    const b = parseInt(c2.slice(1), 16);
 
-    // direction
-    if (gradientHoriz) {
-        gradient.setAttribute("x1", "0%");
-        gradient.setAttribute("y1", "0%");
-        gradient.setAttribute("x2", "100%");
-        gradient.setAttribute("y2", "0%");
-    } else {
-        gradient.setAttribute("x1", "0%");
-        gradient.setAttribute("y1", "0%");
-        gradient.setAttribute("x2", "0%");
-        gradient.setAttribute("y2", "100%");    
-    }
+    const r1 = (a >> 16) & 255;
+    const g1 = (a >> 8) & 255;
+    const b1 = a & 255;
 
-     // colours
-    const stop1 = document.createElementNS(svgNS, "stop");
-    stop1.setAttribute("offset", "0%");
-    stop1.setAttribute("stop-color", col1);
+    const r2 = (b >> 16) & 255;
+    const g2 = (b >> 8) & 255;
+    const b2 = b & 255;
 
-    const stop2 = document.createElementNS(svgNS, "stop");
-    stop2.setAttribute("offset", "100%");
-    stop2.setAttribute("stop-color", col2);
+    const r = Math.round(r1 + (r2 - r1) * amount);
+    const g = Math.round(g1 + (g2 - g1) * amount);
+    const b3 = Math.round(b1 + (b2 - b1) * amount);
+    const darken = 1 - (amount * 0.25);
 
-    gradient.appendChild(stop1);
-    gradient.appendChild(stop2);
-
-    return gradient;
-}
-
-window.FISH.createBackground = () => {
-    const background = document.createElementNS(svgNS, "rect");
-    background.setAttribute("x", "0");
-    background.setAttribute("y", "0");
-    background.setAttribute("width", "100%");
-    background.setAttribute("height", "100%");
-    background.setAttribute("fill", "url(#bgGradient)");
-
-    return background;
-}
+    return `rgb(${r * darken}, ${g * darken}, ${b3 * darken})`;
+};

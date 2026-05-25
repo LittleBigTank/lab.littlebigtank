@@ -1,83 +1,40 @@
-window.FISH.createRayBlur = () => {
-    const rayBlur = document.createElementNS(svgNS, "filter");
-    rayBlur.setAttribute("id", "rayBlur");
-
-    const blur = document.createElementNS(svgNS, "feGaussianBlur");
-    blur.setAttribute("stdDeviation", "18"); // stronger, softer light
-
-    rayBlur.appendChild(blur);
-    return rayBlur;
-};
-
-
-// NEW: gradient for all beams
-window.FISH.createLightGradient = () => {
-    const grad = document.createElementNS(svgNS, "linearGradient");
-    grad.setAttribute("id", "lightBeamGrad");
-    grad.setAttribute("x1", "0");
-    grad.setAttribute("x2", "0");
-    grad.setAttribute("y1", "0");
-    grad.setAttribute("y2", "1");
-
-    const top = document.createElementNS(svgNS, "stop");
-    top.setAttribute("offset", "0%");
-    top.setAttribute("stop-color", "white");
-    top.setAttribute("stop-opacity", "0.22");
-
-    const mid = document.createElementNS(svgNS, "stop");
-    mid.setAttribute("offset", "50%");
-    mid.setAttribute("stop-color", "white");
-    mid.setAttribute("stop-opacity", "0.08");
-
-    const bottom = document.createElementNS(svgNS, "stop");
-    bottom.setAttribute("offset", "100%");
-    bottom.setAttribute("stop-color", "white");
-    bottom.setAttribute("stop-opacity", "0");
-
-    grad.appendChild(top);
-    grad.appendChild(mid);
-    grad.appendChild(bottom);
-
-    return grad;
-};
-
-
-window.FISH.createLightShard = (xPercentage, width, skew, opacity) => {
+window.FISH.createLightShard = (
+    xPercentage,
+    width,
+    skew,
+    opacity
+) => {
+    const wobble = () => (Math.random() - 0.5) * 40;
     const x = innerWidth * xPercentage;
 
-    const shard = document.createElementNS(svgNS, "path");
+    return {
+        x1: x + wobble(),
+        x2: x + width + wobble(),
+        x3: x + skew + wobble(),
+        x4: x + width + skew + wobble(),
+        opacity,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.0005 + Math.random() * 0.001
+    };
+};
 
-    // add subtle randomness so beams are not “CG perfect”
-    const wobble = () => (Math.random() - 0.5) * 40;
+window.FISH.drawLightShard = (ctx, shard, time) => {
+    const drift = Math.sin(time * shard.speed + shard.phase) * 20;
+    const gradient = ctx.createLinearGradient(0, 0, 0, innerHeight);
+    gradient.addColorStop(0, `rgba(255,255,255,${0.22 * shard.opacity})`);
+    gradient.addColorStop(0.5, `rgba(255,255,255,${0.08 * shard.opacity})`);
+    gradient.addColorStop(1, `rgba(255,255,255,0)`);
 
-    const x1 = x + wobble();
-    const x2 = x + width + wobble();
-    const x3 = x + skew + wobble();
-    const x4 = x + width + skew + wobble();
+    ctx.save();
+    ctx.filter = "blur(18px)";
+    ctx.fillStyle = gradient;
 
-    shard.setAttribute(
-        "d",
-        `
-        M ${x1} 0
-        L ${x2} 0
-        L ${x4} ${innerHeight}
-        L ${x3} ${innerHeight}
-        Z
-        `
-    );
-
-    // IMPORTANT CHANGE: gradient instead of flat white
-    shard.setAttribute("fill", "url(#lightBeamGrad)");
-
-    // base opacity now acts as intensity multiplier
-    shard.setAttribute("opacity", opacity);
-
-    // blur makes it feel underwater instead of geometric
-    shard.setAttribute("filter", "url(#rayBlur)");
-
-    // store motion data for animation later (optional but useful)
-    shard._phase = Math.random() * Math.PI * 2;
-    shard._speed = 0.0005 + Math.random() * 0.001;
-
-    return shard;
+    ctx.beginPath();
+    ctx.moveTo(shard.x1 + drift, 0);
+    ctx.lineTo(shard.x2 + drift, 0);
+    ctx.lineTo(shard.x4 + drift, innerHeight);
+    ctx.lineTo(shard.x3 + drift, innerHeight);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
 };

@@ -1,0 +1,56 @@
+2. 🌫 DEPTH FOG / WATER ATTENUATION
+
+Right now everything is equally visible.
+
+Real underwater scenes have:
+
+distance fade (far fish slightly desaturated + dimmer)
+slight blue shift with depth
+
+
+
+3. 🌊 LIGHT RAY INTERACTION (cheap but high impact illusion)
+
+Right now rays are decorative.
+
+In real underwater scenes:
+
+objects brighten slightly when inside beams
+beams feel “solid” because they react to occlusion
+
+
+
+4. 🐟 GROUP BEHAVIOR (optional, but powerful if subtle)
+
+Right now fish are independent agents.
+
+Even very light behavior adds realism:
+
+occasional loose alignment (2–3 fish “kind of” swim together)
+soft spacing avoidance (very weak repulsion)
+
+
+
+5. 🌊 WATER DISTORTION / REFRACTION (very optional)
+
+This is where people often overbuild.
+
+But a tiny version is powerful:
+
+global sine distortion of whole scene (very low amplitude)
+or background gradient shift over time
+
+Gives “moving water mass” feeling.
+
+
+
+
+6. 🫧 OCCASIONAL EVENTS (low frequency, high impact)
+
+Instead of constant complexity:
+
+single bubble clusters rising every few seconds
+a rare larger fish passing
+occasional “light surge” pulse
+
+These are attention anchors.

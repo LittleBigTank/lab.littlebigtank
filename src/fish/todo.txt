@@ -1,12 +1,3 @@
-1. 🫧 PARTICLES (highest ROI missing element)
-
-Right now your scene is “clean water”. Real underwater environments always have:
-
-floating dust / plankton / microbubbles
-slow drifting particles with parallax
-
-
-
 2. 🌫 DEPTH FOG / WATER ATTENUATION
 
 Right now everything is equally visible.

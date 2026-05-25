@@ -1,38 +1,40 @@
-window.FISH.createParticles = (count = 250) => {
-    const group = document.createElementNS(svgNS, "g");
-    group.setAttribute("class", "particles");
+window.FISH.createParticle = () => {
+    const depth = Math.random();
 
-    const particles = [];
+    return {
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        depth,
+        size: 0.5 + (1 - depth) * 1.5,
+        speed: 0.1 + Math.random() * 0.4,
+        drift: (Math.random() - 0.5) * 0.3,
+        phase: Math.random() * Math.PI * 2,
+        opacity: 0.1 + (1 - depth) * 0.3
+    };
+};
 
-    for (let i = 0; i < count; i++) {
-        const p = document.createElementNS(svgNS, "circle");
+window.FISH.animateParticle = (p, t) => {
+    p.y -= p.speed;
+    p.x += Math.sin(t + p.phase) * p.drift;
 
-        const depth = Math.random(); // 0 = near, 1 = far
-
-        const x = Math.random() * innerWidth;
-        const y = Math.random() * innerHeight;
-
-        const size = 0.5 + (1 - depth) * 1.5;
-
-        p.setAttribute("cx", x);
-        p.setAttribute("cy", y);
-        p.setAttribute("r", size);
-
-        // subtle blue-white tint (important for underwater feel)
-        p.setAttribute("fill", "rgba(200, 240, 255, 0.8)");
-
-        p.setAttribute("opacity", 0.1 + (1 - depth) * 0.3);
-
-        p._x = x;
-        p._y = y;
-        p._depth = depth;
-        p._speed = 0.1 + Math.random() * 0.4;
-        p._drift = (Math.random() - 0.5) * 0.3;
-        p._phase = Math.random() * Math.PI * 2;
-
-        group.appendChild(p);
-        particles.push(p);
+    if (p.y < -10) {
+        p.y = innerHeight + 10;
+        p.x = Math.random() * innerWidth;
     }
+};
 
-    return { group, particles };
+window.FISH.drawParticle = (ctx, p) => {
+    ctx.globalAlpha = p.opacity;
+
+    ctx.beginPath();
+    ctx.arc(
+        p.x,
+        p.y,
+        p.size,
+        0,
+        Math.PI * 2
+    );
+    ctx.fillStyle = "rgb(200,240,255)";
+    ctx.fill();
+    ctx.globalAlpha = 1;
 };
