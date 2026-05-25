@@ -21,3 +21,12 @@ window.FISH.mixColor = (c1, c2, amount) => {
 
     return `rgb(${r * darken}, ${g * darken}, ${b3 * darken})`;
 };
+
+window.FISH.drawBackground = (time, lightPulse) => {
+    const gradient = ctx.createLinearGradient(0, 0, 0, innerHeight);
+    gradient.addColorStop(0, `rgb(11, 61, 145)`);
+    gradient.addColorStop(1, `rgb(6, 26, 43)`);
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
