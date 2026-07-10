@@ -152,6 +152,8 @@
                 img {
                     width: 100%;
                     height: 100%;
+                    -webkit-user-drag: none;
+                    user-select: none;
                 }
             }
 
@@ -424,20 +426,20 @@
             style="--rX: 0deg; --rY: 0deg; --shadowSkew: 0deg; --shadowH: 30px; --shineBgX1: 0.5; --shineBgY1: 0.5; --shineBgX2: 50%; --shineBgY2: 50%;">
             <div class="card shimmer-on depth-on">
                 <div class="card-background card-layer">
-                    <img src="card-bg.jpg" alt="" />
+                    <img src="card-bg.webp" alt="" />
                     <div class="shimmer"></div>
                 </div>
                 
                 <div class="card-border card-layer"></div>
 
                 <div class="card-layer card-character">
-                    <img src="card-character.png" alt="" />
+                    <img src="card-character.webp" alt="" />
                     <div class="shimmer"></div>
                 </div>
 
-                <img src="card-name.png" alt="" class="card-layer card-name" />
-                <img src="card-stats.png" alt="" class="card-layer" />
-                <img src="card-flames.png" alt="" class="card-layer card-flames" />
+                <img src="card-name.webp" alt="" class="card-layer card-name" />
+                <img src="card-stats.webp" alt="" class="card-layer" />
+                <img src="card-flames.webp" alt="" class="card-layer card-flames" />
             </div>
         </div>
 
@@ -512,6 +514,9 @@
             });
             card.addEventListener("touchend", (e) => {
                 cardReset(e.target);
+            });
+            card.addEventListener("contextmenu", (e) => {
+                e.preventDefault()
             });
 
             const setFeature = (feature) => {
