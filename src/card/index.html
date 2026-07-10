@@ -55,7 +55,7 @@
                     content: '';
                     background: radial-gradient(farthest-side, #666 0%, #6660);
                     transform: skewY(var(--shadowSkew));
-                    transition: all 0.5s linear;
+                    transition: all 0.3s linear;
 
                     @media (min-width: 480px) {
                         bottom: -80px;
@@ -64,6 +64,11 @@
 
                 @media (min-width: 480px) {
                     width: 400px;
+                }
+
+                &.pre-mouse-over .card,
+                &.pre-mouse-over:after {
+                    transition: all 0.1s linear;
                 }
 
                 &.mouse-over .card,
@@ -83,7 +88,7 @@
                 width: var(--width);
                 height: var(--height);
                 transform: rotateY(var(--rY)) rotateX(var(--rX));
-                transition: all 0.5s linear;
+                transition: all 0.3s linear;
                 border-radius: 20px;
                 overflow: hidden;
 
@@ -437,14 +442,14 @@
         </div>
 
         <script type="text/javascript">
-            function getCardEle(ele) {
+            const getCardEle = (ele) => {
                 if (ele.className.indexOf('card ') === -1)
                     return getCardEle(ele.parentNode);
                 
                 return ele;
             }
 
-            function styleValuesToString(xPercent, yPercent, rX, rY) {
+            const styleValuesToString = (xPercent, yPercent, rX, rY) => {
                 const r = '--rX: ' + rX + 'deg; --rY: ' + rY + 'deg; ';
                 const s = '--shadowSkew: ' + (rY * -.5) +'deg; --shadowH: ' + ((rX * 0.5) + 30) + 'px; ';
                 const xy = '--shineBgX1: ' + xPercent + '; --shineBgY1: ' + yPercent + '; --shineBgX2: ' + (xPercent * 100) + '%; --shineBgY2: ' + (yPercent * 100) + '%;';
@@ -453,7 +458,7 @@
             }
 
             let calcStyleValuesLast = Date.now();
-            function calcStyleValues (target, x, y) {
+            const calcStyleValues = (target, x, y) => {
                 // throttle calls to help Chrome
                 if (Date.now() - calcStyleValuesLast < 20)
                     return;
@@ -471,14 +476,27 @@
                 if (rY < -45) rY = -45;
                 if (rY > 45) rY = 45;
 
-                if (cardEle.parentNode.className.indexOf(' mouse-over') === -1)
-                    cardEle.parentNode.className += ' mouse-over';
+                setMouseOver(cardEle);
+
                 cardEle.parentNode.style = styleValuesToString(xPercent, yPercent, rX, rY);
             }
 
-            function cardReset (target) {
+            const setMouseOver = (cardEle) => {
+                if (cardEle.parentNode.className.indexOf(' pre-mouse-over') !== -1
+                    || cardEle.parentNode.className.indexOf(' mouse-over') !== -1)
+                    return;
+
+                cardEle.parentNode.className += ' pre-mouse-over';
+
+                setTimeout(() => {
+                    if (cardEle.parentNode.className.indexOf(' pre-mouse-over') !== -1)
+                        cardEle.parentNode.className = cardEle.parentNode.className.replace(' pre-mouse-over', ' mouse-over');                       
+                }, 110);
+            }
+
+            const cardReset = (target) => {
                 const cardEle = getCardEle(target);
-                cardEle.parentNode.className = cardEle.parentNode.className.replace(' mouse-over', '');
+                cardEle.parentNode.className = cardEle.parentNode.className.replace(' pre-mouse-over', '').replace(' mouse-over', '');
                 cardEle.parentNode.style = styleValuesToString(0.5, 0.5, 0, 0); 
             }
             
@@ -496,7 +514,7 @@
                 cardReset(e.target);
             });
 
-            function setFeature (feature) {
+            const setFeature = (feature) => {
                 const checked = !document.getElementById('btn-' + feature).checked;
                 const card = document.getElementsByClassName('card')[0];
                 const featureClass = feature + '-on';
