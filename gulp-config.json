@@ -6,8 +6,8 @@
 			"labStyles": ["src/**/*.scss"]
 		},
 		"output": {
-			"buildRoot": "./build",
-			"buildLab": "./build",
+			"buildRoot": "./public",
+			"buildLab": "./public",
 			"devRoot": "./dist",
 			"devLab": "dist"
 		}
