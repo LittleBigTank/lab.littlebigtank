@@ -32,7 +32,7 @@ const replaceQuickChange = require('./gulp-tasks/replaceCSSName')(plugins, src, 
 const replaceRain = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/rain', 'index.html', 'rain');
 const replaceSpaceInvaders = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/space-invaders', 'index.html', 'space-invaders');
 const replaceTree = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/tree', 'index.html', 'tree');
-const replaceVoiceNav = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/voice-nav', 'index.html', 'voice-nav');
+//const replaceVoiceNav = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/voice-nav', 'index.html', 'voice-nav');
 const replaceMaze = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/maze', 'index.html', 'maze');
 const replaceSnow = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/snow', 'index.html', 'snowflake');
 const replaceAutumn = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/autumn', 'index.html', 'leaf');
@@ -72,7 +72,7 @@ const build = series(
     sassBuildLab,
     parallel(
         replaceIndex, replaceJukeBox, replaceManipulation, replaceQuickChange, replaceRain,
-        replaceSpaceInvaders, replaceTree, replaceVoiceNav, replaceMaze, replaceSnow,
+        replaceSpaceInvaders, replaceTree, replaceMaze, replaceSnow,
         replaceAutumn, replaceDandelion, replaceDiscoLight, replaceDiscoBall, replaceGroundhogDayRadio,
         replaceFlipBoard));
 
