@@ -112,10 +112,14 @@
             .list {
                 position: relative;
                 min-width: 240px;
-                max-width: 1000px;
+                max-width: 380px;
                 padding: 0 1rem 2rem;
                 margin: 0 auto;
                 z-index: 2;
+
+                @media (min-width: 580px) {
+                    max-width: 1400px;
+                }
 
                 @media (min-width: 760px) {
                     padding: 0 1.5rem 2rem;
@@ -130,7 +134,7 @@
                 padding: 0;
                 margin: 0;
 
-                @media (min-width: 510px) {
+                @media (min-width: 580px) {
                     grid-template-columns: 1fr 1fr;
                 }
 
@@ -139,38 +143,47 @@
                     gap: 1.5rem;
                 }
 
+                @media (min-width: 960px) {
+                    grid-template-columns: 1fr 1fr 1fr 1fr;
+                    gap: 2rem;
+                }
+
                 li a {
+                    position: relative;
                     display: block;
+                    aspect-ratio: 16 / 9;
                     color: #666;
                     text-decoration: none;
-                    background: #f0f0f0;
-                    padding: 1rem;
-                    border: solid 1px #666;
+                    background: var(--bg) center / cover;
+                    border: solid 1px var(--brd);
                     border-radius: 0.5rem;
-                    box-shadow:
-                        inset 0 1px 0 #ffffff59,
-                        inset 0 -2px 0 #0003,
-                        0 1px 2px #0006,
-                        0 8px 16px -8px #6669;
 
-                    &:hover {
-                        background: #fff;
+                    &:before {
+                        content: "";
+                        position: absolute;
+                        inset: 0;
+                        background: inherit;
+                        filter: blur(0.5rem);
+                        opacity: 0.8;
+                        z-index: -1;
+                        border-radius: inherit;
                     }
-                }
-            }
 
-            ul li a:focus-visible {
-                outline: 2px solid #555;
-                outline-offset: 3px;
-            }
+                    span {
+                        display: flex;
+                        height: 100%;
+                        align-items: center;
+                        justify-content: center;
+                        color: #fff;
+                        background: #000000cc;
+                        border-radius: 0.5rem;
+                        transition: opacity 0.2s linear;
+                        opacity: 0;
+                    }
 
-            @media (prefers-reduced-motion: reduce) {
-                ul li a {
-                    transition: none;
-                }
-
-                ul li a:hover {
-                    transform: none;
+                    &:hover span {
+                        opacity: 1;
+                    }
                 }
             }
         </style>
@@ -187,26 +200,125 @@
 
         <div class="list">
             <ul>
-                <li><a href="/atom/">Atom</a></li>
-                <li><a href="/autumn/">Autumn</a></li>
-                <li><a href="/buttons/">Buttons</a></li>
-                <li><a href="/card/">Card</a></li>
-                <li><a href="/components/">Components</a></li>
-                <li><a href="/dandelion/">Dandelion</a></li>
-                <li><a href="/dice/">Dice</a></li>
-                <li><a href="/disco-ball/">Disco Ball</a></li>
-                <li><a href="/disco-light/">Disco Light</a></li>
-                <li><a href="/flip-board/">Flip Board</a></li>
-                <li><a href="/groundhog-day-radio/">Groundhog Day Radio</a></li>
-                <li><a href="/jukebox/">Jukebox</a></li>
-                <li><a href="/loaders/">Loaders</a></li>
-                <li><a href="/manipulation/">Manipulation</a></li>
-                <li><a href="/maze/">Maze</a></li>
-                <li><a href="/quick-change/">Quick Change</a></li>
-                <li><a href="/rain/">Rain</a></li>
-                <li><a href="/snow/">Snow</a></li>
-                <li><a href="/space-invaders/">Space Invaders</a></li>
-                <li><a href="/tree/">Tree</a></li>
+                <li>
+                    <a href="/card/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/card.webp&quot;); --brd: #e9e9e9">
+                        <span>Card</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/groundhog-day-radio/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/groundhog-day-radio.webp&quot;); --brd: transparent">
+                        <span>Groundhog Day Radio</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/dice/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/dice.webp&quot;); --brd: transparent">
+                        <span>Dice</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/autumn/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/autumn.webp&quot;); --brd: transparent">
+                        <span>Autumn</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/dandelion/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/dandelion.webp&quot;); --brd: transparent">
+                        <span>Dandelion</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/flip-board/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/flip-board.webp&quot;); --brd: transparent">
+                        <span>Flip Board</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/snow/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/snow.webp&quot;); --brd: transparent">
+                        <span>Snow</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/jukebox/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/jukebox.webp&quot;); --brd: #e9e9e9">
+                        <span>Jukebox</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/disco-ball/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/disco-ball.webp&quot;); --brd: transparent">
+                        <span>Disco Ball</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/disco-light/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/disco-light.webp&quot;); --brd: transparent">
+                        <span>Disco Ball</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/buttons/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/buttons.webp&quot;); --brd: #e9e9e9">
+                        <span>Buttons</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/loaders/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/loaders.webp&quot;); --brd: #e9e9e9">
+                        <span>Loaders</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/manipulation/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/manipulation.webp&quot;); --brd: #e9e9e9">
+                        <span>Manipulation</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/rain/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/rain.webp&quot;); --brd: #a1a1a1">
+                        <span>Rain</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/tree/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/tree.webp&quot;); --brd: #e9e9e9">
+                        <span>Tree</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/space-invaders/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/space-invaders.webp&quot;); --brd: #e9e9e9">
+                        <span>Space Invaders</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/quick-change/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/quick-change.webp&quot;); --brd: #e9e9e9">
+                        <span>Quick Change</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/components/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/components.webp&quot;); --brd: #e9e9e9">
+                        <span>Components</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/atom/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/atom.webp&quot;); --brd: #e9e9e9">
+                        <span>Atom</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/maze/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/maze.webp&quot;); --brd: #e9e9e9">
+                        <span>Maze</span>
+                    </a>
+                </li>
             </ul>
         </div>
     </body>
