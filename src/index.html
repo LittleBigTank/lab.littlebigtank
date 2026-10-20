@@ -118,7 +118,7 @@
                 z-index: 2;
 
                 @media (min-width: 580px) {
-                    max-width: 1400px;
+                    max-width: 1800px;
                 }
 
                 @media (min-width: 760px) {
@@ -135,17 +135,21 @@
                 margin: 0;
 
                 @media (min-width: 580px) {
-                    grid-template-columns: 1fr 1fr;
+                    grid-template-columns: repeat(2, 1fr);
                 }
 
                 @media (min-width: 760px) {
-                    grid-template-columns: 1fr 1fr 1fr;
+                    grid-template-columns: repeat(3, 1fr);
                     gap: 1.5rem;
                 }
 
                 @media (min-width: 960px) {
-                    grid-template-columns: 1fr 1fr 1fr 1fr;
+                    grid-template-columns: repeat(4, 1fr);
                     gap: 2rem;
+                }
+
+                @media (min-width: 1220px) {
+                    grid-template-columns: repeat(5, 1fr);
                 }
 
                 li a {
@@ -155,7 +159,6 @@
                     color: #666;
                     text-decoration: none;
                     background: var(--bg) center / cover;
-                    border: solid 1px var(--brd);
                     border-radius: 0.5rem;
 
                     &:before {
@@ -163,8 +166,7 @@
                         position: absolute;
                         inset: 0;
                         background: inherit;
-                        filter: blur(0.5rem);
-                        opacity: 0.8;
+                        filter: blur(0.625rem);
                         z-index: -1;
                         border-radius: inherit;
                     }
@@ -181,8 +183,10 @@
                         opacity: 0;
                     }
 
-                    &:hover span {
-                        opacity: 1;
+                    &:hover {
+                        span {
+                            opacity: 1;
+                        }
                     }
                 }
             }
@@ -201,122 +205,152 @@
         <div class="list">
             <ul>
                 <li>
-                    <a href="/card/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/card.webp&quot;); --brd: #e9e9e9">
+                    <a href="https://tnkii.littlebigtank.com" target="_blank" class="app-link" style="--bg: url(&quot;/_images/tnkii.webp&quot;)">
+                        <span>TNK II"</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/card/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/card.webp&quot;); border: solid 1px #e9e9e9">
                         <span>Card</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/groundhog-day-radio/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/groundhog-day-radio.webp&quot;); --brd: transparent">
-                        <span>Groundhog Day Radio</span>
+                    <a href="https://3d-viewer.littlebigtank.com" target="_blank" class="app-link" style="--bg: url(&quot;/_images/3d-viewer.webp&quot;)">
+                        <span>3D Viewer</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/dice/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/dice.webp&quot;); --brd: transparent">
-                        <span>Dice</span>
+                    <a href="https://swingers-movie.littlebigtank.com" target="_blank" class="app-link" style="--bg: url(&quot;/_images/swingers.webp&quot;)">
+                        <span>Swingers</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/autumn/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/autumn.webp&quot;); --brd: transparent">
-                        <span>Autumn</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/dandelion/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/dandelion.webp&quot;); --brd: transparent">
-                        <span>Dandelion</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/flip-board/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/flip-board.webp&quot;); --brd: transparent">
+                    <a href="/flip-board/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/flip-board.webp&quot;)">
                         <span>Flip Board</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/snow/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/snow.webp&quot;); --brd: transparent">
+                    <a href="/groundhog-day-radio/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/groundhog-day-radio.webp&quot;)">
+                        <span>Groundhog Day Radio</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/dandelion/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/dandelion.webp&quot;)">
+                        <span>Dandelion</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/dice/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/dice.webp&quot;)">
+                        <span>Dice</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/autumn/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/autumn.webp&quot;)">
+                        <span>Autumn</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/snow/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/snow.webp&quot;)">
                         <span>Snow</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/jukebox/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/jukebox.webp&quot;); --brd: #e9e9e9">
-                        <span>Jukebox</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/disco-ball/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/disco-ball.webp&quot;); --brd: transparent">
+                    <a href="/disco-ball/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/disco-ball.webp&quot;)">
                         <span>Disco Ball</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/disco-light/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/disco-light.webp&quot;); --brd: transparent">
+                    <a href="/disco-light/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/disco-light.webp&quot;)">
                         <span>Disco Ball</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/buttons/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/buttons.webp&quot;); --brd: #e9e9e9">
+                    <a href="/buttons/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/buttons.webp&quot;); border: solid 1px #e9e9e9">
                         <span>Buttons</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/loaders/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/loaders.webp&quot;); --brd: #e9e9e9">
+                    <a href="/loaders/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/loaders.webp&quot;); border: solid 1px #e9e9e9">
                         <span>Loaders</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/manipulation/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/manipulation.webp&quot;); --brd: #e9e9e9">
-                        <span>Manipulation</span>
+                    <a href="https://competition-poc.littlebigtank.com" target="_blank" class="app-link" style="--bg: url(&quot;/_images/competition-poc.webp&quot;)">
+                        <span>Competition POC</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/rain/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/rain.webp&quot;); --brd: #a1a1a1">
-                        <span>Rain</span>
+                    <a href="https://charts.littlebigtank.com" target="_blank" class="app-link" style="--bg: url(&quot;/_images/charts.webp&quot;); border: solid 1px #e9e9e9">
+                        <span>Charts</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/tree/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/tree.webp&quot;); --brd: #e9e9e9">
-                        <span>Tree</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/space-invaders/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/space-invaders.webp&quot;); --brd: #e9e9e9">
-                        <span>Space Invaders</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/quick-change/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/quick-change.webp&quot;); --brd: #e9e9e9">
-                        <span>Quick Change</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/components/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/components.webp&quot;); --brd: #e9e9e9">
+                    <a href="/components/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/components.webp&quot;); border: solid 1px #e9e9e9">
                         <span>Components</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/atom/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/atom.webp&quot;); --brd: #e9e9e9">
+                    <a href="/atom/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/atom.webp&quot;); border: solid 1px #e9e9e9">
                         <span>Atom</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/maze/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/maze.webp&quot;); --brd: #e9e9e9">
+                    <a href="/maze/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/maze.webp&quot;); border: solid 1px #e9e9e9">
                         <span>Maze</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/jukebox/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/jukebox.webp&quot;); border: solid 1px #e9e9e9">
+                        <span>Jukebox</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/space-invaders/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/space-invaders.webp&quot;); border: solid 1px #e9e9e9">
+                        <span>Space Invaders</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/quick-change/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/quick-change.webp&quot;); border: solid 1px #e9e9e9">
+                        <span>Quick Change</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/rain/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/rain.webp&quot;); border: solid 1px #a1a1a1">
+                        <span>Rain</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/manipulation/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/manipulation.webp&quot;); border: solid 1px #e9e9e9">
+                        <span>Manipulation</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/tree/" target="_blank" class="app-link" style="--bg: url(&quot;/_images/tree.webp&quot;); border: solid 1px #e9e9e9">
+                        <span>Tree</span>
                     </a>
                 </li>
             </ul>
