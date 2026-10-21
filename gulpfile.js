@@ -74,7 +74,9 @@ const build = series(
         replaceIndex, replaceJukeBox, replaceManipulation, replaceQuickChange, replaceRain,
         replaceSpaceInvaders, replaceTree, replaceMaze, replaceSnow,
         replaceAutumn, replaceDandelion, replaceDiscoLight, replaceDiscoBall, replaceGroundhogDayRadio,
-        replaceFlipBoard));
+        replaceFlipBoard
+    )
+);
 
 exports.develop = develop;
 exports.build = build;

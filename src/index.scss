@@ -139,7 +139,7 @@ header {
     min-width: 240px;
     font-size: 0.875rem;
     padding: 0;
-    margin: 0 fluid(1rem, 1.5rem, 320px, 460px) fluid(1rem, 1.5rem, 320px, 460px);
+    margin: 0 fluid(1rem, 1.5rem, 320px, 460px) 1.5rem;
     z-index: 2;
 
     @media (min-width: 460px) {
