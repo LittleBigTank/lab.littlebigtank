@@ -10,11 +10,9 @@ const Menu = ({ children }: MenuProps) => {
     <div className="menu-wrapper">
       {children}
 
-      <ul className="menu">
-        <li>
-          <a href="https://www.youtube.com/watch?v=nWCct8XbQD0" target="_blank" rel="noopener noreferrer">Trailer</a>
-        </li>
-      </ul>
+      <div className="menu">
+        <a href="https://www.youtube.com/watch?v=nWCct8XbQD0" target="_blank" rel="noopener noreferrer">Trailer</a>
+      </div>
     </div>
   );
 };
