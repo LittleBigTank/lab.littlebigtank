@@ -1,0 +1,35 @@
+.tagline {
+  display: none;
+  margin-left: calc(75% - 190px);
+  margin-bottom: 260px;
+
+  p {
+    font-size: 3em;
+    font-weight: 700;
+    color: #000;
+  }   
+
+  .quote {
+    display: block;
+    color: #F9E5B2;
+    padding-bottom: 40px;
+
+    .quote-line {
+      font-size: 3em;
+      font-weight: 700;
+      line-height: 1.1em;
+      word-spacing: 100vw;
+    }
+
+    .quote-source {
+      display: block;
+      font-size: 0.875em;
+      text-transform: uppercase;
+      padding-top: 8px;
+    }
+  }
+
+  @media ((screen(xl3)) and (min-height: 1070px)) {
+    display: block;
+  }
+}

@@ -1,0 +1,130 @@
+.loader {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  z-index: 11;
+  transition: opacity .5s linear;
+
+  &.loader-stage-2 {
+    opacity: 0;
+  }
+
+  &.loader-stage-3 {
+    display: none;
+  }
+
+  .die-wrapper {
+    --size: 120px;
+
+    display: inline-block;
+    position: absolute;
+    left: round(calc(50% - (var(--size) * 0.6666)), 1px);
+    top: round(calc(50% - (var(--size) * 0.6666)), 1px);
+    width: round(calc(var(--size) * 1.3333), 1px);
+    height: round(calc(var(--size) * 1.3333), 1px);
+    perspective: 2000px;
+    margin: round(calc(var(--size) * 0.165), 1px) 0 0 round(calc(var(--size) * 0.165), 1px);
+
+    .die {
+      display: block;
+      width: var(--size);
+      height: var(--size);
+      transform: rotateX(70deg) rotateY(0deg) rotateZ(40deg);
+      transform-style: preserve-3d;
+      animation: Roll 3s infinite linear;
+
+      @keyframes Roll {
+        0%, 100%  { transform: rotateX(70deg) rotateY(0deg) rotateZ(0deg) }
+        99.9999%  { transform: rotateX(70deg) rotateY(-359.999deg) rotateZ(359.999deg) }
+      }
+
+      .face-one,
+      .face-two,
+      .face-three,
+      .face-four,
+      .face-five,
+      .face-six {
+        display: flex;
+        position: absolute;
+        width: var(--size);
+        height: var(--size);
+        background: linear-gradient(135deg, rgba(230, 60, 60, 0.8), rgba(224, 0, 0, 0.8));
+        border: 1px solid #cc0000;
+        border-radius: 20px;
+
+        &:before {
+          display: block;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: var(--size);
+          height: var(--size);
+          content: '';
+          background: #cc0000;
+          --mask: radial-gradient(circle, #0000 calc((var(--size) * 0.7) - 9px), rgba(0, 0, 0, 1) 10px);
+          -webkit-mask: var(--mask);
+          mask: var(--mask);
+        }
+      }
+
+      .dot {
+        display: block;
+        position: relative;
+        width: calc(var(--size) * 0.2);
+        height: calc(var(--size) * 0.2);
+        background: #eee;
+        margin: calc(var(--size) * 0.05);
+        border-radius: 50%;
+      }
+
+      .face-one {
+        align-items: center;
+        justify-content: center;
+        transform: translateZ(calc(var(--size) * 0.5));
+      }
+      .face-two {
+        display: flex;
+        justify-content : space-between;
+        transform: rotateY(90deg) translateZ(calc(var(--size) * 0.5));
+
+        .dot:nth-of-type(2) { align-self: flex-end; }
+      }
+      .face-three {
+        display: flex;
+        justify-content : space-between;
+        transform: rotateX(90deg) translateZ(calc(var(--size) * 0.5));
+
+        .dot:nth-of-type(3) { align-self: flex-end; }
+        .dot:nth-of-type(2) { align-self: center; }
+      }
+      .face-four,
+      .face-five,
+      .face-six {
+        display: flex;
+        justify-content: space-between;
+
+        .column {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+      }
+      .face-four {
+        transform: rotateX(-90deg) translateZ(calc(var(--size) * 0.5));
+      }
+      .face-five {
+        transform: rotateY(-90deg) translateZ(calc(var(--size) * 0.5));
+
+        .column:nth-of-type(2) {
+          justify-content: center;
+        }
+      }
+      .face-six {
+        transform: translateZ(calc(var(--size) * -0.5)) rotateY(180deg);
+      }
+    }
+  }
+}

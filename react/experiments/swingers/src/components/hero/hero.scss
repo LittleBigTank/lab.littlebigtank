@@ -1,0 +1,85 @@
+@import "../../styles/mixins.scss";
+
+.hero {
+  position: relative;
+  height: 100dvh;
+  min-height: 400px;
+  overflow: hidden;
+  background-color: #FA891F;
+
+  @media (screen(md)) {
+    min-height: 600px;
+  }
+
+  .hero-bg {
+    z-index: 1;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 2200px;
+    height: 100%;
+    //background: #ff0000;
+    margin: 0 auto;
+  }
+
+  .credits-menu-stack {
+    position: relative;
+    height: 100dvh;
+    min-height: 400px;
+    width: 100%;
+    display: flex;
+    padding-top: 20px;
+    z-index: 3;
+
+    @media (min-height: 460px) {
+      align-items: center;
+      padding: 0;
+    }
+
+    .credits-stack {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      align-items: normal;
+    }
+
+    @media (screen(md)) and (min-height: 900px), (screen(xl)) {
+      display: block;
+      position: absolute;
+      height: auto;
+      min-height: auto;
+      bottom: 0;
+      left: 0;
+
+      .credits-stack {
+        position: relative;
+      }
+    }
+  }
+
+  .doug {
+    color: #a95300;
+    font-size: 1em;
+    font-weight: 700;
+    text-transform: none;
+    line-height: 1em;
+    padding-top: 0.25em;
+    @include fluid(padding-left, 15px, 30px, 760px, 1800px);
+    @include fluid(padding-bottom, 15px, 30px, 760px, 1800px);
+
+    @media (screen(xl2)) {
+      font-size: 1.25em;
+    }
+  }
+}

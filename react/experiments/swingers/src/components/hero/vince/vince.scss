@@ -1,0 +1,33 @@
+.vince {
+  display: none;
+  position: absolute;
+  top: 20px;
+  //left: 10%;
+  //left: calc(((var(--xPercent) + 0.5) * 40px));
+  transform-origin: top center;
+  //background: #ff0000;
+  z-index: 2;
+
+  @media (screen(md)) {
+    left: calc((var(--xPercent) + 0.5) * 40px);
+  }
+
+  @media (screen(xl)) {
+    left: calc(10% + ((var(--xPercent) + 0.5) * 40px));
+  }
+
+  @media (screen(md)) and (min-height: 900px), (screen(xl)) {
+    display: block;
+  }
+  
+  .vince-inner {
+    position: relative;
+
+    .hand {
+      position: absolute;
+      top: 86px;
+      left: calc(170px + (var(--xPercent) * 40px));
+      z-index: 3;
+    }
+  }
+}

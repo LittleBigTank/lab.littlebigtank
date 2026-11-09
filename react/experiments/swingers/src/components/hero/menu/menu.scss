@@ -1,0 +1,58 @@
+@import "../../../styles/mixins.scss";
+
+.menu-wrapper {
+  position: relative;
+  //width: 300px; // 540px; //640px;
+  //height: 388px; //460px;
+  @include fluid(width, 300px, 480px, var(--screen-width-min), var(--screen-width-md));
+  @include fluid(height, 216px, 446px, var(--screen-width-min), var(--screen-width-md));
+  transition: margin-bottom 0.25s linear;
+  margin: 0 auto;
+  z-index: 2;
+
+  @media (screen(md)) and (min-height: 900px), (screen(xl)) {
+    @include fluid(margin-left, calc(50% - 240px), calc(75% - 240px), var(--screen-width-md), var(--screen-width-xl));
+    @include fluid(margin-bottom, -60px, -120px, 400px, 600px, dvh);
+  }
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+.menu {
+  position: absolute;
+  @include fluid(top, 140px, 230px, var(--screen-width-min), var(--screen-width-md));
+  @include fluid(left, 30px, 50px, var(--screen-width-min), var(--screen-width-md));
+  @include fluid(width, 200px, 310px, var(--screen-width-min), var(--screen-width-md));
+  z-index: 2;
+  rotate: (9.5deg);
+  //background: #ccc;
+
+  li {
+    display: inline-block;
+    width: 50%;
+    margin: 0;
+
+    a {
+      display: block;
+      width: 100%;
+      color: #250F07;
+      @include fluid(font-size, 1.5em, 2.25em, var(--screen-width-min), var(--screen-width-md));
+      text-transform: lowercase;
+      text-align: center;
+      font-weight: 700;
+      text-decoration: none;
+      text-shadow: 0 0 4px rgba(0,0,0,0.4);
+      padding: 8px;
+      transition: color 0.2s linear, text-shadow 0.2s linear;
+
+      &:hover {
+        color: #f0f0f0;
+        text-shadow: 0 0 4px rgba(240,240,240,0.4);
+      }
+    }
+  }
+}

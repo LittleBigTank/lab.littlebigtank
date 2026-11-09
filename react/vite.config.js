@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { readdirSync, existsSync } from 'fs'
+import svgr from 'vite-plugin-svgr'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const experimentsDir = resolve(root, 'experiments')
@@ -57,6 +58,7 @@ export default defineConfig({
 
   plugins: [
     react(),
+    svgr(),
     flattenExperimentPaths()
   ],
 

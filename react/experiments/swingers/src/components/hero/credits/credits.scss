@@ -1,0 +1,84 @@
+@import "../../../styles/mixins.scss";
+
+.credits {
+  font-family: "Stint Ultra Condensed", serif;
+  font-size: 12px;
+  line-height: 26px;
+  color: #a95300;
+  text-transform: uppercase;
+  padding: 0 40px; //40px 40px 0 40px;
+  transform-origin: bottom left;
+  @include fluid(scale, 0.4, 0.75, var(--screen-width-lg), 1800px);
+  @include fluid(width, 250%, 100%, var(--screen-width-lg), 1800px);
+  //scale: clamp(0.4, calc(0.4 + (100vw - var(--screen-width-lg)) / (1800px - var(--screen-width-lg)) * 0.35), 0.75);
+  //width: clamp(250%, calc(250% - (100vw - var(--screen-width-lg)) / (1800px - var(--screen-width-lg)) * 100%), 100%);
+
+  p {
+    padding: 0;
+    margin: 0;
+
+    &.with-images {
+      .chunk {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .icon {
+        display: inline-block;
+        height: 20px;
+        width: auto;
+          
+        &.rating,
+        &.miramax {
+          height: 28px;
+          margin-top: -4px;
+        }
+      }
+
+      .icon path,
+      .icon polygon {
+        fill: #a95300;
+      }
+
+      @media (screen(sm)) {
+        display: flex;
+        align-items: center;
+
+        .chunk {
+          display: inline-block;
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  @media (screen(lg)) {
+    .line {
+      display: block;
+    }
+  }
+
+  .chunk {
+    display: inline-block;
+    margin-right: 20px;
+  }
+
+  .person {
+    white-space: nowrap;
+
+    .double-line {
+      display: inline-block;
+      text-align: right;
+      line-height: 1em;
+      padding-right: 3px;
+
+      span {
+        display: block;
+      }
+    }
+  }
+
+  .large {
+    font-size: 32px;
+  }
+}
