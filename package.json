@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "gulp develop",
-    "build": "gulp build"
+    "build:site": "gulp build",
+    "build:react": "npm --prefix react run build",
+    "build": "npm run build:site && npm run build:react"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.20",
