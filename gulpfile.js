@@ -14,7 +14,12 @@ const plugins = {
         webserver: require('gulp-webserver')
     }
 }
+
 const config = require('./gulp-config.json');
+const projects = require('./gulp-projects');
+const replaceCSSName = require('./gulp-tasks/replaceCSSName');
+const injectHTML = require('./gulp-tasks/injectHTML');
+const googleAnalytics = require('./gulp-tasks/snippets/googleAnalytics');
 
 // tasks
 const cleanDev = require('./gulp-tasks/clean')(plugins, src, config.paths.output.devRoot);
@@ -25,22 +30,39 @@ const copyBuild = require('./gulp-tasks/copyBuild')(src, dest, config.paths.inpu
 const sassDevelopLab = require('./gulp-tasks/sassDevelop')(plugins, src, dest, config.paths.input.labStyles, config.paths.output.devLab);
 //const sassBuild = require('./gulp-tasks/sassBuild')(plugins, src, dest, config.paths.input.buildStyles, config.paths.output.buildStyles);
 const sassBuildLab = require('./gulp-tasks/sassBuild')(plugins, src, dest, config.paths.input.labStyles, config.paths.output.buildLab);
-const replaceIndex = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public', 'index.html', 'index');
-const replaceJukeBox = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/jukebox', 'index.html', 'jukebox');
-const replaceManipulation = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/manipulation', 'index.html', 'manipulation');
-const replaceQuickChange = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/quick-change', 'index.html', 'quick-change');
-const replaceRain = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/rain', 'index.html', 'rain');
-const replaceSpaceInvaders = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/space-invaders', 'index.html', 'space-invaders');
-const replaceTree = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/tree', 'index.html', 'tree');
-//const replaceVoiceNav = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/voice-nav', 'index.html', 'voice-nav');
-const replaceMaze = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/maze', 'index.html', 'maze');
-const replaceSnow = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/snow', 'index.html', 'snowflake');
-const replaceAutumn = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/autumn', 'index.html', 'leaf');
-const replaceDandelion = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/dandelion', 'index.html', 'dandelion');
-const replaceDiscoLight = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/disco-light', 'index.html', 'disco-light');
-const replaceDiscoBall = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/disco-ball', 'index.html', 'disco-ball');
-const replaceGroundhogDayRadio = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/groundhog-day-radio', 'index.html', 'clock');
-const replaceFlipBoard = require('./gulp-tasks/replaceCSSName')(plugins, src, dest, './public/flip-board', 'index.html', 'flip-board');
+
+// tasks for each project
+const projectTasks = projects.map(project => {
+    const tasks = [];
+
+    // CSS filename replacement
+    if (project.css) {
+        tasks.push(
+            replaceCSSName(
+                plugins,
+                src,
+                dest,
+                project.path,
+                project.html,
+                project.css
+            )
+        );
+    }
+
+    // injection Google Analytics 
+    if (project.analytics) {
+        tasks.push(
+            injectHTML(
+                project.path,
+                project.html,
+                'google-analytics',
+                googleAnalytics(project.analytics)
+            )
+        );
+    }
+
+    return series(...tasks);
+});
 
 const webserver = require('./gulp-tasks/webserver')(plugins, src, config.paths.output.devRoot);
 
@@ -70,12 +92,7 @@ const build = series(
     cleanBuild,
     copyBuild,
     sassBuildLab,
-    parallel(
-        replaceIndex, replaceJukeBox, replaceManipulation, replaceQuickChange, replaceRain,
-        replaceSpaceInvaders, replaceTree, replaceMaze, replaceSnow,
-        replaceAutumn, replaceDandelion, replaceDiscoLight, replaceDiscoBall, replaceGroundhogDayRadio,
-        replaceFlipBoard
-    )
+    parallel(...projectTasks)
 );
 
 exports.develop = develop;
