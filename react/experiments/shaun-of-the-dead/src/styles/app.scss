@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --screen-width-min: 320px;
+  --screen-width-sm: 479px;
+  --screen-width-md: 599px;
+  --screen-width-lg: 759px;
+  --screen-width-xl: 979px;
+  --screen-width-xl2: 1199px;
+  --screen-width-xl3: 1599px;
+}
+
+body {
+  height: 100dvh;
+  min-width: 320px;
+  font-family: sans-serif;
+  font-optical-sizing: auto;
+  color: #F0E0F0;
+  background: #262626;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
