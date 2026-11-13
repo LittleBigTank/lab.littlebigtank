@@ -7,45 +7,84 @@
     background-color: #bc2428;
 }
 
-.scene-bg {
+.poster-scene {
     position: absolute;
     inset: 0;
     z-index: 1;
-    overflow: hidden;
 
-    img {
-        display: block;
-    }
-
-    // background
-    &-bg {
+    &__bg {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: fill;
-        z-index: 1;
+    }
+}
+
+.poster-stage {
+    --stage-min: 720px;
+    --stage-max: 1200px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: max(var(--stage-min), min(100vw, var(--stage-max)));
+    height: 100%;
+
+    container-type: inline-size;
+    z-index: 3;
+
+    // Centre once the viewport can accommodate the entire stage
+    @media (min-width: 720px) {
+        left: 50%;
+        transform: translateX(-50%);
     }
 
-    // top
-    &-top {
+    &__top,
+    &__bottom {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        object-fit: fill;
+    }
+
+    &__top {
+        top: 0;
+    }
+
+    &__bottom {
+        bottom: 0;
+    }
+
+    &__doors-join {
         position: absolute;
         top: 0;
-        left: 0;
-        width: 100%;
-        height: 120px;
-        object-fit: fill;
-        z-index: 2;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 23.58cqw;
+        height: 100%;
+        z-index: 3;
     }
+}
 
-    // bottom
-    &-bottom {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 120px;
-        object-fit: fill;
-        z-index: 2;
-    }
+.poster-windows {
+    position: absolute;
+    inset: 120px 0 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8.33cqw;
+    z-index: 4;
+}
+
+.poster-title-credits {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    text-align: center;
+    z-index: 20;
 }
