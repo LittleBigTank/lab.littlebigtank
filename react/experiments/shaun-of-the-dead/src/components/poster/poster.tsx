@@ -5,13 +5,14 @@ import "./poster.scss";
 import Title from "./title/title";
 import WindowOne from "./window-one/window-one";
 import WindowTwo from "./window-two/window-two";
+import Credits from "./credits/credits";
 
 // images
 import bgImage from "./images/bg.webp";
-import topImage from "./images/top.webp";
-import bottomImage from "./images/bottom.webp";
-import doorsJoinImage from "./images/doors-join.webp";
-import Credits from "./credits/credits";
+//import topImage from "./images/top.webp";
+//import bottomImage from "./images/bottom.webp";
+import doorsTopImage from "./images/doors-top.webp";
+import doorsBottomImage from "./images/doors-bottom.webp";
 
 const Poster = () => {
     return (
@@ -21,9 +22,10 @@ const Poster = () => {
             </div>
 
             <div className="poster-stage">
-                <img src={topImage} className="poster-stage__top" alt="" />
-                <img src={bottomImage} className="poster-stage__bottom" alt="" />
-                <img src={doorsJoinImage} className="poster-stage__doors-join" alt="" />
+                <div className="poster-doors">
+                    <img src={doorsTopImage} className="poster-doors__top" alt="" />
+                    <img src={doorsBottomImage} className="poster-doors__bottom" alt="" />
+                </div>
 
                 <div className="poster-windows">
                     <WindowOne />

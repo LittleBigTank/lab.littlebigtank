@@ -1,4 +1,12 @@
+@import "../../styles/mixins.scss";
+
 .poster {
+    --stage-min: 720px;
+    --stage-max: 1200px;
+
+    --stage-height-min: 720px;
+    --stage-height-max: 1600px;
+
     position: relative;
     width: 100%;
     height: 100dvh;
@@ -6,6 +14,10 @@
     overflow: hidden;
     background-color: #bc2428;
 }
+
+// ==========================================
+// Background
+// ==========================================
 
 .poster-scene {
     position: absolute;
@@ -21,33 +33,41 @@
     }
 }
 
-.poster-stage {
-    --stage-min: 720px;
-    --stage-max: 1200px;
+// ==========================================
+// Main artwork
+// ==========================================
 
+.poster-stage {
     position: absolute;
     top: 0;
     left: 0;
-
     width: max(var(--stage-min), min(100vw, var(--stage-max)));
-    height: 100%;
+
+    // Height follows the stage width, not viewport height
+    height: clamp(
+        var(--stage-height-min),
+        100cqw,
+        var(--stage-height-max)
+    );
+    min-height: 100%;
 
     container-type: inline-size;
     z-index: 3;
 
-    // Centre once the viewport can accommodate the entire stage
+    // Centre once the complete composition fits
     @media (min-width: 720px) {
         left: 50%;
         transform: translateX(-50%);
     }
 
+    // Top and bottom sections
     &__top,
     &__bottom {
         position: absolute;
         left: 0;
         width: 100%;
-        height: 120px;
-        object-fit: fill;
+        height: auto;
+        z-index: 2;
     }
 
     &__top {
@@ -58,7 +78,8 @@
         bottom: 0;
     }
 
-    &__doors-join {
+    // Central door join
+    /*&__doors-join {
         position: absolute;
         top: 0;
         left: 50%;
@@ -66,25 +87,62 @@
         width: 23.58cqw;
         height: 100%;
         z-index: 3;
+    }*/
+}
+
+.poster-doors {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100vh;
+    min-height: 1200px;
+    margin-left: -103px;
+    background-image: url("./images/doors-repeat.webp");
+    background-repeat: repeat-y;
+
+    &__bottom {
+        position: absolute;
+        height: 385px;
+        bottom: 0;
     }
 }
 
+// ==========================================
+// Windows
+// ==========================================
+
 .poster-windows {
     position: absolute;
-    inset: 120px 0 120px;
-    display: grid;
+    inset: 120px 0 120px; //inset: 11.5% 0 14.75%;
+
+    display: none;
+    //display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8.33cqw;
+
     z-index: 4;
 }
+
+// ==========================================
+// Title and credits
+// ==========================================
 
 .poster-title-credits {
     position: absolute;
     bottom: 20px;
     left: 0;
+
     display: flex;
     flex-flow: column;
     align-items: center;
+
     text-align: center;
     z-index: 20;
+}
+
+// ==========================================
+// Short screens
+// ==========================================
+.poster-stage {
+    @include fluid(top, 0px, -180px, 700px, 550px, vh);
 }
