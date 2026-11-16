@@ -1,4 +1,3 @@
-// styles
 import "./poster.scss";
 
 // components
@@ -9,8 +8,9 @@ import Credits from "./credits/credits";
 
 // images
 import bgImage from "./images/bg.webp";
-//import topImage from "./images/top.webp";
-//import bottomImage from "./images/bottom.webp";
+import bgTopImage from "./images/bg-top.webp";
+import bgBottomImage from "./images/bg-bottom.webp";
+
 import doorsTopImage from "./images/doors-top.webp";
 import doorsBottomImage from "./images/doors-bottom.webp";
 
@@ -19,6 +19,8 @@ const Poster = () => {
         <div className="poster">
             <div className="poster-scene">
                 <img src={bgImage} className="poster-scene__bg" alt="" />
+                <img src={bgTopImage} className="poster-scene__bg-top" alt="" />
+                <img src={bgBottomImage} className="poster-scene__bg-bottom" alt="" />
             </div>
 
             <div className="poster-stage">

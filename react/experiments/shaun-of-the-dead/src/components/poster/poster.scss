@@ -1,11 +1,25 @@
+
 @import "../../styles/mixins.scss";
 
 .poster {
     --stage-min: 720px;
     --stage-max: 1200px;
 
-    --stage-height-min: 720px;
-    --stage-height-max: 1600px;
+    --stage-height-min: 800px;
+    --stage-height-max: 1200px;
+
+    // Use the poster as the shared container for cqw.
+    container-type: inline-size;
+
+    // Keep the door width within the same limits as the stage.
+    --doors-width: clamp(
+        169.776px,
+        23.58cqw,
+        282.96px
+    );
+
+    --doors-top-height: calc(var(--doors-width) * 2.522);
+    --doors-bottom-height: calc(var(--doors-width) * 0.932204);
 
     position: relative;
     width: 100%;
@@ -27,9 +41,35 @@
     &__bg {
         position: absolute;
         inset: 0;
+
         width: 100%;
         height: 100%;
+
         object-fit: fill;
+    }
+
+    &__bg-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: var(--doors-top-height);
+
+        object-fit: fill;
+        z-index: 2;
+    }
+
+    &__bg-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+        height: var(--doors-bottom-height);
+
+        object-fit: fill;
+        z-index: 2;
     }
 }
 
@@ -41,69 +81,73 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: max(var(--stage-min), min(100vw, var(--stage-max)));
 
-    // Height follows the stage width, not viewport height
+    width: max(
+        var(--stage-min),
+        min(100vw, var(--stage-max))
+    );
+
+    // The stage grows up to its maximum height,
+    // rather than continuing to follow viewport width.
     height: clamp(
         var(--stage-height-min),
-        100cqw,
+        min(100vw, var(--stage-height-max)),
         var(--stage-height-max)
     );
+
     min-height: 100%;
 
     container-type: inline-size;
     z-index: 3;
 
-    // Centre once the complete composition fits
+    // Centre once the composition fits.
     @media (min-width: 720px) {
         left: 50%;
         transform: translateX(-50%);
     }
-
-    // Top and bottom sections
-    &__top,
-    &__bottom {
-        position: absolute;
-        left: 0;
-        width: 100%;
-        height: auto;
-        z-index: 2;
-    }
-
-    &__top {
-        top: 0;
-    }
-
-    &__bottom {
-        bottom: 0;
-    }
-
-    // Central door join
-    /*&__doors-join {
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 23.58cqw;
-        height: 100%;
-        z-index: 3;
-    }*/
 }
+
+// ==========================================
+// Doors
+// ==========================================
 
 .poster-doors {
     position: absolute;
     top: 0;
     left: 50%;
-    height: 100vh;
-    min-height: 1200px;
-    margin-left: -103px;
+
+    transform: translateX(-50%);
+
+    width: var(--doors-width);
+    height: 100%;
+
     background-image: url("./images/doors-repeat.webp");
     background-repeat: repeat-y;
+    background-position: top center;
+    background-size: 100% auto;
+
+    z-index: 2;
+
+    &__top {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        display: block;
+
+        width: 100%;
+        height: auto;
+    }
 
     &__bottom {
         position: absolute;
-        height: 385px;
         bottom: 0;
+        left: 0;
+
+        display: block;
+
+        width: 100%;
+        height: auto;
     }
 }
 
@@ -113,10 +157,11 @@
 
 .poster-windows {
     position: absolute;
-    inset: 120px 0 120px; //inset: 11.5% 0 14.75%;
+    inset: 120px 0 120px;
 
     display: none;
-    //display: grid;
+    // display: grid;
+
     grid-template-columns: 1fr 1fr;
     gap: 8.33cqw;
 
@@ -137,12 +182,14 @@
     align-items: center;
 
     text-align: center;
+
     z-index: 20;
 }
 
 // ==========================================
 // Short screens
 // ==========================================
+
 .poster-stage {
     @include fluid(top, 0px, -180px, 700px, 550px, vh);
 }
