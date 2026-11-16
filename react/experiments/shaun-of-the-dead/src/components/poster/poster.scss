@@ -3,15 +3,11 @@
 
 .poster {
     --stage-min: 720px;
-    --stage-max: 1200px;
 
     --stage-height-min: 800px;
     --stage-height-max: 1200px;
 
-    // Use the poster as the shared container for cqw.
-    container-type: inline-size;
-
-    // Keep the door width within the same limits as the stage.
+    // Door dimensions relative to the stage
     --doors-width: clamp(
         169.776px,
         23.58cqw,
@@ -27,6 +23,43 @@
     min-height: 400px;
     overflow: hidden;
     background-color: #bc2428;
+
+    // Shared container for cqw sizing
+    container-type: inline-size;
+}
+
+// ==========================================
+// Main artwork stage
+// ==========================================
+
+.poster-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    // Fill the viewport width, retaining a minimum width
+    width: max(var(--stage-min), 100vw);
+
+    height: clamp(
+        var(--stage-height-min),
+        min(100vw, var(--stage-height-max)),
+        var(--stage-height-max)
+    );
+
+    min-height: 100%;
+
+    container-type: inline-size;
+    z-index: 3;
+
+    // Centre the stage when the viewport is wider
+    // than the minimum stage width
+    @media (min-width: 720px) {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    // Short-screen positioning
+    @include fluid(top, 0px, -180px, 700px, 550px, vh);
 }
 
 // ==========================================
@@ -70,40 +103,6 @@
 
         object-fit: fill;
         z-index: 2;
-    }
-}
-
-// ==========================================
-// Main artwork
-// ==========================================
-
-.poster-stage {
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    width: max(
-        var(--stage-min),
-        min(100vw, var(--stage-max))
-    );
-
-    // The stage grows up to its maximum height,
-    // rather than continuing to follow viewport width.
-    height: clamp(
-        var(--stage-height-min),
-        min(100vw, var(--stage-height-max)),
-        var(--stage-height-max)
-    );
-
-    min-height: 100%;
-
-    container-type: inline-size;
-    z-index: 3;
-
-    // Centre once the composition fits.
-    @media (min-width: 720px) {
-        left: 50%;
-        transform: translateX(-50%);
     }
 }
 
@@ -184,12 +183,4 @@
     text-align: center;
 
     z-index: 20;
-}
-
-// ==========================================
-// Short screens
-// ==========================================
-
-.poster-stage {
-    @include fluid(top, 0px, -180px, 700px, 550px, vh);
 }

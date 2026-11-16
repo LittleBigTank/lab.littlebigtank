@@ -17,13 +17,13 @@ import doorsBottomImage from "./images/doors-bottom.webp";
 const Poster = () => {
     return (
         <div className="poster">
-            <div className="poster-scene">
-                <img src={bgImage} className="poster-scene__bg" alt="" />
-                <img src={bgTopImage} className="poster-scene__bg-top" alt="" />
-                <img src={bgBottomImage} className="poster-scene__bg-bottom" alt="" />
-            </div>
-
             <div className="poster-stage">
+                <div className="poster-scene">
+                    <img src={bgImage} className="poster-scene__bg" alt="" />
+                    <img src={bgTopImage} className="poster-scene__bg-top" alt="" />
+                    <img src={bgBottomImage} className="poster-scene__bg-bottom" alt="" />
+                </div>
+
                 <div className="poster-doors">
                     <img src={doorsTopImage} className="poster-doors__top" alt="" />
                     <img src={doorsBottomImage} className="poster-doors__bottom" alt="" />
