@@ -1,13 +1,20 @@
-// styles
 import "./window-two.scss";
 
 // images
-import windowImage from "./window2.webp";
+import windowSceneImage from "./window2-scene.webp";
+import windowHandImage from "./window2-hand.webp";
+import windowFrameImage from "./window2-frame.webp";
 
 const WindowTwo = () => {
     return (
-        <div className="window-two">
-            <img src={windowImage} alt="" />
+        <div className="window window-two">
+            <img src={windowSceneImage} alt="" className="window-scene" />
+
+            <div className="window-hand-mask">
+                <img src={windowHandImage} alt="" className="window-hand" />
+            </div>
+
+            <img src={windowFrameImage} alt="" className="window-frame" />
         </div>
     );
 };
