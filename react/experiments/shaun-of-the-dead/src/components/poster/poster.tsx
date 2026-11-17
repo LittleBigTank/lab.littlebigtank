@@ -12,6 +12,7 @@ import bgTopImage from "./images/bg-top.webp";
 import bgBottomImage from "./images/bg-bottom.webp";
 
 import doorsTopImage from "./images/doors-top.webp";
+import doorsWindowBottomImage from "./images/doors-window-bottom.webp";
 import doorsBottomImage from "./images/doors-bottom.webp";
 
 const Poster = () => {
@@ -26,6 +27,8 @@ const Poster = () => {
 
                 <div className="poster-doors">
                     <img src={doorsTopImage} className="poster-doors__top" alt="" />
+                    <div className="poster-doors__doors-top-repeat"></div>
+                    <img src={doorsWindowBottomImage} className="poster-doors__window-bottom" alt="" />
                     <img src={doorsBottomImage} className="poster-doors__bottom" alt="" />
                 </div>
 

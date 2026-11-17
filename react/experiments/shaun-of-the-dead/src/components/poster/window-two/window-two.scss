@@ -1,6 +1,10 @@
-.window-two .window-hand {
-    animation: hand-slide2 18s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    will-change: transform;
+.window-two {
+    margin-left: 8.5%;
+
+    .window-hand {
+        animation: hand-slide2 18s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        will-change: transform;
+    }
 }
 
 @keyframes hand-slide2 {
