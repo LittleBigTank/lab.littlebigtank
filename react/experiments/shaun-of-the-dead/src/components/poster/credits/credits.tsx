@@ -2,6 +2,10 @@
 import "./credits.scss";
 
 // images
+import StudioCanalLogo from "./studio-canal.svg?react";
+import UniversalLogo from "./universal.svg?react";
+import WorkingTitleLogo from "./working-title.svg?react";
+import UnitedInternationalPicturesLogo from "./united-international-pictures.svg?react";
 
 const Credits = () => {
     return (
@@ -80,6 +84,18 @@ const Credits = () => {
                         <span className="large">Edgar Wright</span>
                     </span>
                 </span>
+            </p>
+
+            <p className="icon-row">
+                <UnitedInternationalPicturesLogo className="icon" aria-label="United International Pictures" />
+                <WorkingTitleLogo className="icon" aria-label="Working Title" />
+                <span>
+                    <a href="https://www.workingtitlefilms.com/" target="_blank">
+                        www.workingtitlefilms.com
+                    </a>
+                </span>
+                <StudioCanalLogo className="icon studio-canal" aria-label="Studio Canal" />
+                <UniversalLogo className="icon" aria-label="Universal" />
             </p>
         </div>
     );
