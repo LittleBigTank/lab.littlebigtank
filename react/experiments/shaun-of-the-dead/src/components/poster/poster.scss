@@ -251,7 +251,8 @@
 .poster-title-credits {
     position: absolute;
     bottom: 20px;
-    left: 0;
+    left: 50%;
+    transform: translateX(-50%);
 
     display: flex;
     flex-flow: column;

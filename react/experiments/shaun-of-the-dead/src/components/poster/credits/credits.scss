@@ -1,18 +1,18 @@
 @import "../../../styles/mixins.scss";
 
 .credits {
-  display: none;
   font-family: "Stint Ultra Condensed", serif;
   font-size: 18px;
   line-height: 26px;
   color: #666;
   text-transform: uppercase;
   padding: 0 40px; //40px 40px 0 40px;
-  transform-origin: bottom left;
+  transform-origin: bottom center;
   @include fluid(scale, 0.4, 0.75, var(--screen-width-lg), 1800px);
-  @include fluid(width, 250%, 100%, var(--screen-width-lg), 1800px);
-  //scale: clamp(0.4, calc(0.4 + (100vw - var(--screen-width-lg)) / (1800px - var(--screen-width-lg)) * 0.35), 0.75);
-  //width: clamp(250%, calc(250% - (100vw - var(--screen-width-lg)) / (1800px - var(--screen-width-lg)) * 100%), 100%);
+
+  width: 300%;
+  //@include fluid(width, 250%, 100%, var(--screen-width-lg), 1800px);
+  //margin-top: calc(100vw * -0.7);
 
   p {
     padding: 0;
