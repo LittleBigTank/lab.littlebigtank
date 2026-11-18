@@ -2,8 +2,7 @@
 @import "../../styles/mixins.scss";
 
 .poster {
-    --stage-min: 600px;
-
+    --stage-min: 460px;
     --stage-height-min: 800px;
     --stage-height-max: 1200px;
 
@@ -59,7 +58,7 @@
     }
 
     // Short-screen positioning
-    @include fluid(top, 0px, -180px, 700px, 550px, vh);
+    @include fluid(top, 0px, -100px, 700px, 550px, vh);
 }
 
 // ==========================================
@@ -127,35 +126,34 @@
 
     z-index: 2;
 
-    &__top {
+    &-windows {
         position: absolute;
         top: 0;
         left: 0;
-
-        display: block;
-
         width: 100%;
-        height: auto;
-        z-index: 4;
-    }
-
-    &__doors-top-repeat {
-        position: absolute;
-        top: 0;
-        left: 50%;
-        width: var(--doors-width);
-        height: 50%;
-        transform: translateX(-50%);
+        height: clamp(424px, 586px, 80vw);
         background-image: url("./images/doors-top-repeat.webp");
         background-repeat: repeat-y;
         background-position: top center;
-        background-size: 100% auto;
+        background-size: var(--doors-width) auto;
         z-index: 3;
+
+        &__bottom {
+            position: absolute;
+            bottom: calc(100% * -0.21);
+            left: 50%;
+            transform: translateX(-50%);
+
+            display: block;
+
+            width: var(--doors-width);
+            height: auto;
+        }
     }
 
-    &__window-bottom {
+    &__top {
         position: absolute;
-        top: 40%;
+        top: 0;
         left: 0;
 
         display: block;
@@ -183,6 +181,7 @@
 // ==========================================
 
 .poster-windows {
+    //display: none;
     position: absolute;
     top: clamp(72px, 120px, 10cqw);
     left: 50%;
@@ -192,18 +191,16 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    width: clamp(600px, 774px, 110%);
-    //min-width: 600px;
-    //max-width: 774px;
+    width: clamp(600px, 780px, 120%);
     gap: 40px; //clamp(16px, 4cqw, 40px);
-    margin: 0 -10px;
 
-    z-index: 4;
+    z-index: 2;
 
     .window {
         position: relative;
         width: 100%;
         aspect-ratio: 537 / 677;
+        z-index: 2;
 
         img {
             display: block;

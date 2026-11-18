@@ -26,9 +26,11 @@ const Poster = () => {
                 </div>
 
                 <div className="poster-doors">
+                    <div className="poster-doors-windows">
+                        <img src={doorsWindowBottomImage} className="poster-doors-windows__bottom" alt="" />
+                    </div>
+
                     <img src={doorsTopImage} className="poster-doors__top" alt="" />
-                    <div className="poster-doors__doors-top-repeat"></div>
-                    <img src={doorsWindowBottomImage} className="poster-doors__window-bottom" alt="" />
                     <img src={doorsBottomImage} className="poster-doors__bottom" alt="" />
                 </div>
 
