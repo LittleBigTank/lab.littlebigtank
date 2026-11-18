@@ -1,16 +1,17 @@
 @import "../../../styles/mixins.scss";
 
 .credits {
-  font-family: "Stint Ultra Condensed", serif;
-  font-size: 18px;
+  //font-family: "Stint Ultra Condensed", serif;
+  font-family: "UltraCondensed", sans-serif;
+  font-size: 24px;
   line-height: 26px;
   color: #666;
   text-transform: uppercase;
-  padding: 0 40px; //40px 40px 0 40px;
+  padding: 0 1rem;
   transform-origin: bottom center;
-  @include fluid(scale, 0.4, 0.75, var(--screen-width-lg), 1800px);
+  //@include fluid(scale, 0.4, 0.75, var(--screen-width-lg), 1800px);
 
-  width: 300%;
+  width: 100%;
   //@include fluid(width, 250%, 100%, var(--screen-width-lg), 1800px);
   //margin-top: calc(100vw * -0.7);
 
@@ -18,8 +19,13 @@
     padding: 0;
     margin: 0;
 
+    .no-wrap {
+      white-space: nowrap;
+    }
+
     &.icon-row {
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       text-transform: lowercase;
@@ -27,13 +33,24 @@
       gap: 1rem;
       margin-top: 0.25rem;
 
+      @media (screen(md)) {
+        flex-direction: row;
+      }
+
+      div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+      }
+
       .icon {
         display: inline-block;
-        height: 32px;
+        height: 28px;
         width: auto;
 
         &.studio-canal {
-          height: 16px;
+          height: 14px;
         }
       }
 
@@ -48,33 +65,29 @@
     }
   }
 
-  @media (screen(lg)) {
-    .line {
-      display: block;
-    }
-  }
-
   .chunk {
     display: inline-block;
-    margin-right: 20px;
-  }
-
-  .person {
-    white-space: nowrap;
-
-    .double-line {
-      display: inline-block;
-      text-align: right;
-      line-height: 1em;
-      padding-right: 3px;
-
-      span {
-        display: block;
-      }
-    }
+    margin-right: 6px;
   }
 
   .large {
     font-size: 32px;
+  }
+
+  .sub-wrap {
+    position: relative;
+    margin-right: 2px;
+
+    sub {
+      position: absolute;
+      top: 10px;
+      font-size: 12px;
+    }
+  }
+
+  @media (screen(lg)) {
+    .line {
+      display: block;
+    }
   }
 }

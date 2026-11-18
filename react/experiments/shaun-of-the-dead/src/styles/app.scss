@@ -12,6 +12,14 @@
   --screen-width-xl3: 1599px;
 }
 
+@font-face {
+  font-family: 'UltraCondensed';
+  src: url('../assets/ultra-condensed.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   height: 100dvh;
   min-width: 320px;
