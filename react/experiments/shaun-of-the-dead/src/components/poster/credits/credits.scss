@@ -1,19 +1,18 @@
 @import "../../../styles/mixins.scss";
 
 .credits {
-  //font-family: "Stint Ultra Condensed", serif;
   font-family: "UltraCondensed", sans-serif;
   font-size: 24px;
-  line-height: 26px;
+  line-height: 28px;
   color: #666;
   text-transform: uppercase;
   padding: 0 1rem;
-  transform-origin: bottom center;
-  //@include fluid(scale, 0.4, 0.75, var(--screen-width-lg), 1800px);
 
-  width: 100%;
-  //@include fluid(width, 250%, 100%, var(--screen-width-lg), 1800px);
-  //margin-top: calc(100vw * -0.7);
+  @include fluid(zoom, 0.45, 0.7, 320px, 768px);
+
+  @media (min-width: 768px) {
+    @include fluid(zoom, 0.7, 1, 768px, 1200px);
+  }
 
   p {
     padding: 0;
@@ -25,17 +24,13 @@
 
     &.icon-row {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       justify-content: center;
       align-items: center;
       text-transform: lowercase;
       font-size: 24px;
       gap: 1rem;
       margin-top: 0.25rem;
-
-      @media (screen(md)) {
-        flex-direction: row;
-      }
 
       div {
         display: flex;
