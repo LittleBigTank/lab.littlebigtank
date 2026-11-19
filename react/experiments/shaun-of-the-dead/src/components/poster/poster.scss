@@ -44,6 +44,35 @@
     @include fluid(top, 0px, -90px, 700px, 550px, vh);
 }
 
+
+
+/*
+.poster-stage {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: var(--poster-stage-width);
+    height: 100%;
+
+    container-type: inline-size;
+    z-index: 1;
+}
+.poster {
+    --doors-width: clamp(170px, 23.58cqw, 283px);
+
+    --windows-top: clamp(72px, 10cqw, 120px);
+    --windows-width: clamp(600px, 120cqw, 840px);
+
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+}
+*/
+
+
+
 // background
 .poster-scene {
     position: absolute;

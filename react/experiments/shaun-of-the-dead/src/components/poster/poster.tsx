@@ -6,6 +6,9 @@ import WindowOne from "./window-one/window-one";
 import WindowTwo from "./window-two/window-two";
 import Credits from "./credits/credits";
 
+// hooks
+import usePosterDimensions from "../../hooks/usePosterDimensions";
+
 // images
 import bgImage from "./images/bg.webp";
 import bgTopImage from "./images/bg-top.webp";
@@ -15,9 +18,17 @@ import doorsTopImage from "./images/doors-top.webp";
 import doorsWindowBottomImage from "./images/doors-window-bottom.webp";
 import doorsBottomImage from "./images/doors-bottom.webp";
 
+const posterConfig = {
+    maxWidth: 1200,
+    minWidth: 460,
+    fitRatio: 1,
+};
+
 const Poster = () => {
+    const posterStyles = usePosterDimensions(posterConfig);
+
     return (
-        <div className="poster">
+        <div className="poster" style={posterStyles}>
             <div className="poster-stage">
                 <div className="poster-scene">
                     <img src={bgImage} className="poster-scene__bg" alt="" />
