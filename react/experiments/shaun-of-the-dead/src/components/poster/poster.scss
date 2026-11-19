@@ -3,18 +3,18 @@
 
 .poster {
     --stage-min: 460px;
-    --stage-height-min: 800px;
-    --stage-height-max: 1200px;
+    //--stage-height-min: 800px;
+    //--stage-height-max: 1200px;
 
-    // Door dimensions relative to the stage
-    --doors-width: clamp(
-        169.776px,
-        23.58cqw,
-        282.96px
-    );
-
+    // door dimensions
+    --doors-width: clamp(169.776px, 23.58cqw, 282.96px);
     --doors-top-height: calc(var(--doors-width) * 2.522);
     --doors-bottom-height: calc(var(--doors-width) * 0.932204);
+
+    // window dimensions
+    --windows-top: clamp(72px, 120px, 10cqw);
+    --windows-width: clamp(600px, 840px, 120%);
+    --windows-height: clamp(424px, 586px, 80vw);
 
     position: relative;
     width: 100%;
@@ -23,50 +23,31 @@
     overflow-x: hidden;
     //background-color: #bc2428;
 
-    // Shared container for cqw sizing
+    // shared container for cqw sizing
     container-type: inline-size;
 }
 
-// ==========================================
-// Main artwork stage
-// ==========================================
-
+// stage
 .poster-stage {
     position: absolute;
     top: 0;
     left: 0;
     height: calc(100% - 20px);
-    //min-height: 1200px;
-
-    // Fill the viewport width, retaining a minimum width
     width: max(var(--stage-min), 100vw);
-
-    /*height: clamp(
-        var(--stage-height-min),
-        min(100vw, var(--stage-height-max)),
-        var(--stage-height-max)
-    );*/
-
-    //min-height: 100%;
-
     container-type: inline-size;
     z-index: 3;
 
-    // Centre the stage when the viewport is wider
-    // than the minimum stage width
-    @media (min-width: 720px) {
+    // centre the stage
+    @media (min-width: 460px) {
         left: 50%;
         transform: translateX(-50%);
     }
 
-    // Short-screen positioning
+    // short screen negative margin
     @include fluid(top, 0px, -100px, 700px, 550px, vh);
 }
 
-// ==========================================
-// Background
-// ==========================================
-
+// background
 .poster-scene {
     position: absolute;
     inset: 0;
@@ -75,129 +56,102 @@
     &__bg {
         position: absolute;
         inset: 0;
-
         width: 100%;
         height: 100%;
-
         object-fit: fill;
+    }
+
+    &__bg-top,
+    &__bg-bottom {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        object-fit: fill;
+        z-index: 2;
     }
 
     &__bg-top {
-        position: absolute;
         top: 0;
-        left: 0;
-
-        width: 100%;
         height: var(--doors-top-height);
-
-        object-fit: fill;
-        z-index: 2;
     }
 
     &__bg-bottom {
-        position: absolute;
         bottom: 0;
-        left: 0;
-
-        width: 100%;
         height: var(--doors-bottom-height);
-
-        object-fit: fill;
-        z-index: 2;
     }
 }
 
-// ==========================================
-// Doors
-// ==========================================
-
+// doors
 .poster-doors {
     position: absolute;
     top: 0;
     left: 50%;
-
     transform: translateX(-50%);
-
     width: var(--doors-width);
     height: 100%;
+    z-index: 2;
 
     background-image: url("./images/doors-repeat.webp");
     background-repeat: repeat-y;
     background-position: top center;
     background-size: 100% auto;
 
-    z-index: 2;
-
     &-windows {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
-        height: clamp(424px, 586px, 80vw);
+        height: var(--windows-height);
+        z-index: 3;
+
         background-image: url("./images/doors-top-repeat.webp");
         background-repeat: repeat-y;
         background-position: top center;
         background-size: var(--doors-width) auto;
-        z-index: 3;
 
         &__bottom {
+            display: block;
             position: absolute;
             bottom: calc(100% * -0.21);
             left: 50%;
             transform: translateX(-50%);
-
-            display: block;
-
             width: var(--doors-width);
             height: auto;
         }
     }
 
-    &__top {
-        position: absolute;
-        top: 0;
-        left: 0;
-
+    &__top,
+    &__bottom {
         display: block;
-
+        position: absolute;
+        left: 0;
         width: 100%;
         height: auto;
         z-index: 4;
+    }
+
+    &__top {
+        top: 0;
     }
 
     &__bottom {
-        position: absolute;
         bottom: 0;
-        left: 0;
-
-        display: block;
-
-        width: 100%;
-        height: auto;
-        z-index: 4;
     }
 }
 
-// ==========================================
-// Windows
-// ==========================================
-
+// windows
 .poster-windows {
-    //display: none;
     position: absolute;
-    top: clamp(72px, 120px, 10cqw);
+    top: var(--windows-top);
     left: 50%;
-
     transform: translateX(-50%);
+    width: var(--windows-width);
+    z-index: 2;
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    width: clamp(600px, 840px, 120%);
     gap: calc(var(--doors-width) * 0.32);
-
-    z-index: 2;
-
+    
     .window {
         position: relative;
         width: 100%;
@@ -226,7 +180,7 @@
         .window-hand-mask {
             position: absolute;
             inset: 0;
-            width: 92%;
+            width: 100%;
             height: 100%;
             z-index: 2;
             overflow: hidden;
@@ -236,7 +190,6 @@
         .window-hand {
             position: absolute;
             bottom: 0;
-            right: -7%;
             width: 100%;
         }
 
@@ -246,22 +199,18 @@
     }
 }
 
-// ==========================================
-// Title and credits
-// ==========================================
-
+// title and credits
 .poster-title-credits {
+    display: none;
     position: absolute;
     bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
 
-    display: flex;
+    //display: flex;
     flex-flow: column;
     align-items: center;
-
     text-align: center;
-
     z-index: 20;
 }

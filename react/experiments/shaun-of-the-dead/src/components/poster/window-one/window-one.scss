@@ -1,7 +1,15 @@
-.window-one {
+.poster-windows .window-one {
+    .window-hand-mask {
+        width: 92%;
+    }
+
     .window-hand {
         animation: hand-slide1 18s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         will-change: transform;
+    }
+
+    .window-hand {
+        right: -7%;
     }
 }
 
