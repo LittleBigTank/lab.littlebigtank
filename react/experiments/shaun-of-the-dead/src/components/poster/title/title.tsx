@@ -7,7 +7,7 @@ import titleImage from "./title.webp";
 const Title = () => {
     return (
         <div className="title">
-            <img src={titleImage} alt="" />
+            <img src={titleImage} alt="Shaun of the Dead" />
         </div>
     );
 };
