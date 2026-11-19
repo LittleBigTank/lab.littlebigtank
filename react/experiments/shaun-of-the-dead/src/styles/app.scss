@@ -22,12 +22,15 @@
 
 body {
   height: 100dvh;
-  min-width: 320px;
+  min-width: 300px;
   font-family: sans-serif;
   font-optical-sizing: auto;
   color: #F0E0F0;
   background: #000;
   margin: 0;
   padding: 0;
-  //overflow: hidden;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: #000 #fff;
 }

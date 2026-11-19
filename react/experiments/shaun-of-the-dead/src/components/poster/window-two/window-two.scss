@@ -1,8 +1,6 @@
 .poster-windows .window-two {
-    margin-left: 4%;
-
     .window-hand {
-        animation: hand-slide2 22s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        animation: hand-slide2 24s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         will-change: transform;
     }
 }
@@ -12,7 +10,7 @@
         transform: translate(0, 0);
     }
 
-    55% {
+    50% {
         transform: translate(-1%, 8%);
     }
 

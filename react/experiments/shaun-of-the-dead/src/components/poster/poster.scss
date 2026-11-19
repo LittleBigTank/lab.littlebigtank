@@ -3,29 +3,24 @@
 
 .poster {
     --stage-min: 460px;
-    //--stage-height-min: 800px;
-    //--stage-height-max: 1200px;
 
     // door dimensions
-    --doors-width: clamp(169.776px, 23.58cqw, 282.96px);
+    --doors-width: clamp(170px, 23.58cqw, 283px);
     --doors-top-height: calc(var(--doors-width) * 2.522);
     --doors-bottom-height: calc(var(--doors-width) * 0.932204);
 
     // window dimensions
-    --windows-top: clamp(72px, 120px, 10cqw);
-    --windows-width: clamp(600px, 840px, 120%);
-    --windows-height: clamp(424px, 586px, 80vw);
-    --windows-gap: calc(var(--doors-width) * 0.32);
-    --window-top-height: 44px; //68px; 
-    --window-height: 310px; //424px;
-    //--window1-ratio: 537 / 609;
-    //--window2-ratio: 513 / 609;
+    --windows-top: clamp(72px, 10cqw, 120px);
+    --windows-width: clamp(600px, 120cqw, 840px);
+    --windows-height: calc(var(--windows-top) + (var(--windows-width) / 1.8));
+    --windows-gap: calc(var(--doors-width) / 2.9);
+    --window-top-height: clamp(30px, 4cqw, 48px);
+    --window-two-pad-left: 5%;
     
     position: relative;
     width: 100%;
     height: 100dvh;
-    min-height: 1000px;
-    overflow-x: hidden;
+    min-height: 620px;
     container-type: inline-size; // for cqw sizing
 }
 
@@ -46,7 +41,7 @@
     }
 
     // short screen negative margin
-    @include fluid(top, 0px, -100px, 700px, 550px, vh);
+    @include fluid(top, 0px, -90px, 700px, 550px, vh);
 }
 
 // background
@@ -114,7 +109,7 @@
         &__bottom {
             display: block;
             position: absolute;
-            bottom: calc(100% * -0.21);
+            bottom: calc((var(--doors-width) * 0.43) * -1); // not perfect
             left: 50%;
             transform: translateX(-50%);
             width: var(--doors-width);
@@ -172,7 +167,20 @@
 
         .window-inner {
             position: relative;
-            height: var(--window-height);
+        }
+
+        &.window-one {
+            .window-inner {
+                aspect-ratio: 537 / 609;
+            }
+        }
+
+        &.window-two {
+            padding-left: var(--window-two-pad-left);
+
+            .window-inner {
+                aspect-ratio: 513 / 609;
+            }
         }
 
         .window-scene,
@@ -181,7 +189,6 @@
             inset: 0;
             top: 0;
             width: 100%;
-            height: var(--window-height);
             object-fit: contain;
         }
 
@@ -213,16 +220,15 @@
 
 // title and credits
 .poster-title-credits {
-    display: none;
     position: absolute;
     bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
+    z-index: 10;
 
-    //display: flex;
+    display: flex;
     flex-flow: column;
     align-items: center;
     text-align: center;
-    z-index: 10;
 }
