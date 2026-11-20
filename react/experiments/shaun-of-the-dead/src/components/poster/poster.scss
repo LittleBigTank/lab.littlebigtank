@@ -2,7 +2,7 @@
 
 .poster {
     // door dimensions
-    --doors-width: clamp(170px, var(--stage-width) * 0.2358, 283px); //clamp(170px, var(--poster-stage-max-width) * 23.58, 283px);
+    --doors-width: clamp(170px, var(--stage-width) * 0.2358, 283px);
     --doors-top-height: calc(var(--doors-width) * 2.522);
     --doors-bottom-height: calc(var(--doors-width) * 0.932204);
 
@@ -16,8 +16,9 @@
     
     position: relative;
     width: 100%;
-    height: calc(100dvh - 20px);
+    height: calc(100dvh - var(--credits-offset));
     min-height: 620px;
+    max-height: var(--poster-max-height);
 }
 
 // background
@@ -70,6 +71,8 @@
 
 // title and credits
 .poster-title-credits {
+    bottom: calc(var(--credits-offset) * -1);
+
     .title {
         max-width: calc(var(--windows-width) * 0.715);
     }

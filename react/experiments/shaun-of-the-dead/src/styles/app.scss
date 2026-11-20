@@ -34,3 +34,10 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #000 #fff;
 }
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}

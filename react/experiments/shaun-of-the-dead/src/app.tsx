@@ -1,10 +1,10 @@
 import "./styles/app.scss";
 
 // components
-import Poster from "./components/poster/poster";
+import Page from "./components/page/page";
 
 function App() {
-    return <Poster />;
+    return <Page />;
 }
 
 export default App;

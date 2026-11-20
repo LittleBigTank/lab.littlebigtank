@@ -43,7 +43,9 @@ const usePosterDimensions = (): PosterStyles => {
     }, []);
 
     return {
-        "--stage-width": `${dimensions.stageWidth}px`
+        "--poster-max-height": '1000px',
+        "--stage-width": `${dimensions.stageWidth}px`,
+        "--credits-offset": '40px'
     };
 };
 
