@@ -37,11 +37,14 @@ const Page = () => {
                     img.src = src;
                     return img.decode();
                 }),
+
+                // load font
+                document.fonts.load('400 16px "UltraCondensed"'),
             ]);
 
             // log failures
             results.forEach((result) => {
-                if (result.status === "rejected") console.error("Image failed to load:", result.reason);
+                if (result.status === "rejected") console.error("Asset failed to load:", result.reason);
             });
 
             if (!cancelled) setLoaded(true);
