@@ -1,0 +1,32 @@
+.poster-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+    }
+
+    &__bg-top,
+    &__bg-bottom {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        object-fit: fill;
+        z-index: 2;
+    }
+
+    &__bg-top {
+        top: 0;
+        //height: var(--doors-top-height);
+    }
+
+    &__bg-bottom {
+        bottom: 0;
+        //height: var(--doors-bottom-height);
+    }
+}

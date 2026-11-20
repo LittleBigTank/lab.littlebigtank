@@ -1,11 +1,8 @@
-
 @import "../../styles/mixins.scss";
 
 .poster {
-    --stage-min: 460px;
-
     // door dimensions
-    --doors-width: clamp(170px, 23.58cqw, 283px);
+    --doors-width: clamp(170px, var(--stage-width) * 0.2358, 283px); //clamp(170px, var(--poster-stage-max-width) * 23.58, 283px);
     --doors-top-height: calc(var(--doors-width) * 2.522);
     --doors-bottom-height: calc(var(--doors-width) * 0.932204);
 
@@ -19,245 +16,61 @@
     
     position: relative;
     width: 100%;
-    height: 100dvh;
+    height: calc(100dvh - 20px);
     min-height: 620px;
-    container-type: inline-size; // for cqw sizing
 }
-
-// stage
-.poster-stage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: calc(100% - 20px);
-    width: max(var(--stage-min), 100vw);
-    container-type: inline-size;
-    z-index: 1;
-
-    // centre the stage
-    @media (min-width: var(--stage-min)) {
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    // short screen negative margin
-    @include fluid(top, 0px, -90px, 700px, 550px, vh);
-}
-
-
-
-/*
-.poster-stage {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: var(--poster-stage-width);
-    height: 100%;
-
-    container-type: inline-size;
-    z-index: 1;
-}
-.poster {
-    --doors-width: clamp(170px, 23.58cqw, 283px);
-
-    --windows-top: clamp(72px, 10cqw, 120px);
-    --windows-width: clamp(600px, 120cqw, 840px);
-
-    position: relative;
-    width: 100%;
-    height: 100dvh;
-}
-*/
-
-
 
 // background
 .poster-scene {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-
-    &__bg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: fill;
-    }
-
-    &__bg-top,
-    &__bg-bottom {
-        position: absolute;
-        left: 0;
-        width: 100%;
-        object-fit: fill;
-        z-index: 2;
-    }
-
     &__bg-top {
-        top: 0;
         height: var(--doors-top-height);
     }
 
     &__bg-bottom {
-        bottom: 0;
         height: var(--doors-bottom-height);
     }
 }
 
+// stage
+.poster-stage {
+    width: var(--stage-width);
+}
+
 // doors
 .poster-doors {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
     width: var(--doors-width);
-    height: 100%;
-    z-index: 2;
-
-    background-image: url("./images/doors-repeat.webp");
-    background-repeat: repeat-y;
-    background-position: top center;
-    background-size: 100% auto;
 
     &-windows {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
         height: var(--windows-height);
-        z-index: 3;
-
-        background-image: url("./images/doors-top-repeat.webp");
-        background-repeat: repeat-y;
-        background-position: top center;
         background-size: var(--doors-width) auto;
 
         &__bottom {
-            display: block;
-            position: absolute;
             bottom: calc((var(--doors-width) * 0.43) * -1); // not perfect
-            left: 50%;
-            transform: translateX(-50%);
             width: var(--doors-width);
-            height: auto;
         }
-    }
-
-    &__top,
-    &__bottom {
-        display: block;
-        position: absolute;
-        left: 0;
-        width: 100%;
-        height: auto;
-        z-index: 4;
-    }
-
-    &__top {
-        top: 0;
-    }
-
-    &__bottom {
-        bottom: 0;
     }
 }
 
 // windows
 .poster-windows {
-    position: absolute;
     top: var(--windows-top);
-    left: 50%;
-    transform: translateX(-50%);
     width: var(--windows-width);
-    z-index: 3;
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--windows-gap);
     
     .window {
-        position: relative;
-        width: 100%;
-        z-index: 2;
-
-        img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
         .window-top {
-            width: 100%;
             height: var(--window-top-height);
-        }
-
-        .window-inner {
-            position: relative;
-        }
-
-        &.window-one {
-            .window-inner {
-                aspect-ratio: 537 / 609;
-            }
         }
 
         &.window-two {
             padding-left: var(--window-two-pad-left);
-
-            .window-inner {
-                aspect-ratio: 513 / 609;
-            }
-        }
-
-        .window-scene,
-        .window-frame {
-            position: absolute;
-            inset: 0;
-            top: 0;
-            width: 100%;
-            object-fit: contain;
-        }
-
-        .window-scene {
-            z-index: 1;
-        }
-
-        .window-hand-mask {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: calc(100% - 3px);
-            z-index: 2;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .window-hand {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-        }
-
-        .window-frame {
-            z-index: 3;
         }
     }
 }
 
 // title and credits
 .poster-title-credits {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    z-index: 10;
-
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    text-align: center;
+    .title {
+        max-width: calc(var(--windows-width) * 0.715);
+    }
 }

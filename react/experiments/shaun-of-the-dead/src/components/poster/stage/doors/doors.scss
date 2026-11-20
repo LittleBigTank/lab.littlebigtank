@@ -1,0 +1,56 @@
+.poster-doors {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    //width: var(--doors-width);
+    height: 100%;
+    z-index: 1;
+
+    background-image: url("./doors-repeat.webp");
+    background-repeat: repeat-y;
+    background-position: top center;
+    background-size: 100% auto;
+
+    &-windows {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        //height: var(--windows-height);
+        z-index: 3;
+
+        background-image: url("./doors-top-repeat.webp");
+        background-repeat: repeat-y;
+        background-position: top center;
+        //background-size: var(--doors-width) auto;
+
+        &__bottom {
+            display: block;
+            position: absolute;
+            //bottom: calc((var(--doors-width) * 0.43) * -1); // not perfect
+            left: 50%;
+            transform: translateX(-50%);
+            //width: var(--doors-width);
+            height: auto;
+        }
+    }
+
+    &__top,
+    &__bottom {
+        display: block;
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: auto;
+        z-index: 4;
+    }
+
+    &__top {
+        top: 0;
+    }
+
+    &__bottom {
+        bottom: 0;
+    }
+}

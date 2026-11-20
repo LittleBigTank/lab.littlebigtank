@@ -1,0 +1,17 @@
+.poster-title-credits {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    z-index: 10;
+
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    text-align: center;
+
+    .title {
+        max-width: calc(var(--windows-width) * 0.715);
+    }
+}

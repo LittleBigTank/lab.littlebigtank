@@ -1,0 +1,100 @@
+.poster-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    //width: var(--stage-width);
+    container-type: inline-size; // for cqw sizing
+    z-index: 2;
+
+    // centre the stage
+    @media (min-width: 460px) {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    // short screen negative margin
+    //@include fluid(top, 0px, -90px, 700px, 550px, vh);
+}
+
+// windows
+.poster-windows {
+    position: absolute;
+    //top: var(--windows-top);
+    left: 50%;
+    transform: translateX(-50%);
+    //width: var(--windows-width);
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    //gap: var(--windows-gap);
+    
+    .window {
+        position: relative;
+        width: 100%;
+        z-index: 2;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .window-top {
+            width: 100%;
+            //height: var(--window-top-height);
+        }
+
+        .window-inner {
+            position: relative;
+        }
+
+        &.window-one {
+            .window-inner {
+                aspect-ratio: 537 / 609;
+            }
+        }
+
+        &.window-two {
+            //padding-left: var(--window-two-pad-left);
+
+            .window-inner {
+                aspect-ratio: 513 / 609;
+            }
+        }
+
+        .window-scene,
+        .window-frame {
+            position: absolute;
+            inset: 0;
+            top: 0;
+            width: 100%;
+            object-fit: contain;
+        }
+
+        .window-scene {
+            z-index: 1;
+        }
+
+        .window-hand-mask {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: calc(100% - 3px);
+            z-index: 2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .window-hand {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .window-frame {
+            z-index: 3;
+        }
+    }
+}
