@@ -1,13 +1,15 @@
 @import "../../../../styles/mixins.scss";
 
 .credits {
+  display: none;
   font-family: "UltraCondensed", sans-serif;
   font-size: 24px;
   line-height: 28px;
   color: #666;
   text-transform: uppercase;
-  padding: 0 1rem;
+  padding: 0 1rem 0.5rem;
 
+  // zoom needs to be controlled by stage width
   @include fluid(zoom, 0.45, 0.7, 320px, 768px);
 
   @media (min-width: 768px) {

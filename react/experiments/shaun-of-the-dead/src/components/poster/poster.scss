@@ -17,8 +17,9 @@
     position: relative;
     width: 100%;
     height: calc(100dvh - var(--credits-offset));
-    min-height: 620px;
+    min-height: var(--poster-min-height);
     max-height: var(--poster-max-height);
+    margin-top: var(--poster-margin-top);
 }
 
 // background

@@ -11,20 +11,46 @@ const usePosterDimensions = (): PosterStyles => {
 
         const width = window.innerWidth;
         const height = window.innerHeight;
-        const availableHeight = height - 20;
-        const aspect = width / availableHeight;
+        const aspect = width / height;
 
-        //console.log(aspect);
-        /*if (aspect > 1) {
-            return {
-                stageWidth: availableHeight / 2
-            };
-        }*/
+        // stage width
+        let stageWidth = width;
+        if (aspect > 0.7)
+            stageWidth = height * 0.7;
+        if (stageWidth < minWidth)
+            stageWidth = minWidth;
+        if (stageWidth > maxWidth)
+            stageWidth = maxWidth;
 
-        const stageWidth = width < minWidth ? minWidth : width > maxWidth ? maxWidth: width;
+        // min height
+        let posterMinHeight = 620;
+        if (width > minWidth) {
+            posterMinHeight = width * (620 / minWidth);
+            if (posterMinHeight > 800)
+                posterMinHeight = 800;
+        }
+
+        // max height
+        let posterMaxHeight = height;
+        if (aspect < 0.5) {
+            if (width < minWidth)
+                posterMaxHeight = minWidth * 2;
+            else {
+                posterMaxHeight = width * 2;
+                if (posterMaxHeight < posterMinHeight)
+                    posterMaxHeight = posterMinHeight;
+            }
+        }
+
+        const posterMarginTop = -20;
+        const creditsOffset = 20;
 
         return {
-            stageWidth
+            posterMaxHeight,
+            posterMinHeight,
+            posterMarginTop,
+            stageWidth,
+            creditsOffset
         };
     };
 
@@ -43,9 +69,11 @@ const usePosterDimensions = (): PosterStyles => {
     }, []);
 
     return {
-        "--poster-max-height": '1000px',
+        "--poster-max-height": `${dimensions.posterMaxHeight}px`,
+        "--poster-min-height": `${dimensions.posterMinHeight}px`,
+        "--poster-margin-top": `${dimensions.posterMarginTop}px`,
         "--stage-width": `${dimensions.stageWidth}px`,
-        "--credits-offset": '40px'
+        "--credits-offset": `${dimensions.creditsOffset}px`,
     };
 };
 
