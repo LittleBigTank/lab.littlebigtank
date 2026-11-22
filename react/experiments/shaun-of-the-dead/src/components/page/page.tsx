@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 // components
 import Loader from "../loader/loader";
 import Poster from "../poster/poster";
+import AudioPlayer from "../audio-player/audio-player";
 
 // CSS background images
 import doorsRepeat from "../poster/stage/doors/doors-repeat.webp";
@@ -60,6 +61,7 @@ const Page = () => {
     return (
         <div className="page-wrapper">
             {!loaded && <Loader />}
+            {loaded && <AudioPlayer />}
 
             <div ref={posterRef} className={`poster-wrapper ${loaded ? "poster-wrapper--loaded" : ""}`}>
                 <Poster />

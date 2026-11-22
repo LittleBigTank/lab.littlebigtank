@@ -1,0 +1,19 @@
+.audio-player {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 99;
+
+    button {
+        display: block;
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+        opacity: 0.4;
+        transition: opacity 0.2s linear;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+}
