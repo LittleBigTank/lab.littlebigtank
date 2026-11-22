@@ -4,7 +4,8 @@
     }
 
     .window-hand {
-        animation: hand-slide1 20s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        //animation: hand-slide1 20s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        animation: hand-slide1 12s linear infinite;
         will-change: transform;
     }
 

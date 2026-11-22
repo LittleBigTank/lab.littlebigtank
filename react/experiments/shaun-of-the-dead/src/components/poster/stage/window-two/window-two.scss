@@ -1,6 +1,7 @@
 .poster-windows .window-two {
     .window-hand {
-        animation: hand-slide2 24s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        //animation: hand-slide2 24s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        animation: hand-slide2 15s linear infinite;
         will-change: transform;
     }
 }

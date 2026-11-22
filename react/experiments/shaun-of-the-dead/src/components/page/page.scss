@@ -2,7 +2,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: 100%; //100vh; // TODO: centralize without causing mobile to have a scroller, somehow
+    overflow-x: hidden;
 }
 
 .poster-wrapper {

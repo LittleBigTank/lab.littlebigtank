@@ -1,3 +1,4 @@
+
 import { useState, useEffect, CSSProperties } from "react";
 
 type PosterStyles = CSSProperties & {
@@ -42,19 +43,27 @@ const usePosterDimensions = (): PosterStyles => {
             }
         }
 
-        const posterMarginTop = -20;
-        const creditsOffset = 20;
+        const posterMarginTop = 0;
+        const creditsOffset = 0;
+
+        const creditsZoom = Math.min(1,
+            Math.max(0.45,
+                0.45 + ((stageWidth - 320) / (1200 - 320)) * 0.55
+            )
+        );
 
         return {
             posterMaxHeight,
             posterMinHeight,
             posterMarginTop,
             stageWidth,
-            creditsOffset
+            creditsOffset,
+            creditsZoom
         };
     };
 
     const [dimensions, setDimensions] = useState(getDimensions);
+
 
     useEffect(() => {
         const handleResize = () => {
@@ -68,72 +77,64 @@ const usePosterDimensions = (): PosterStyles => {
         };
     }, []);
 
-    return {
-        "--poster-max-height": `${dimensions.posterMaxHeight}px`,
-        "--poster-min-height": `${dimensions.posterMinHeight}px`,
-        "--poster-margin-top": `${dimensions.posterMarginTop}px`,
-        "--stage-width": `${dimensions.stageWidth}px`,
-        "--credits-offset": `${dimensions.creditsOffset}px`,
-    };
-};
-
-export default usePosterDimensions;
-
-/*
-import { useState, useEffect, CSSProperties } from "react";
-
-type PosterStyles = CSSProperties & {
-    [key: `--${string}`]: string | number;
-};
-
-const usePosterDimensions = ({
-    maxWidth = 1200,
-    minWidth = 460,
-    fitRatio = 1,
-    margin = 0,
-} = {}): PosterStyles => {
-    const getDimensions = () => {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const availableHeight = height - margin;
-
-        const maxAvailableWidth = Math.min(
-            maxWidth,
-            availableHeight * fitRatio
-        );
-
-        const stageWidth = Math.max(
-            minWidth,
-            Math.min(width, maxAvailableWidth)
-        );
-
-        return {
-            stageWidth,
-            scale: stageWidth / maxWidth,
-            aspectRatio: width / height,
-        };
-    };
-
-    const [dimensions, setDimensions] = useState(getDimensions);
-
+    /*
     useEffect(() => {
+        let animationFrame: number | null = null;
+
         const handleResize = () => {
-            setDimensions(getDimensions());
+            if (animationFrame !== null)
+                return;
+
+            animationFrame = window.requestAnimationFrame(() => {
+                setDimensions(getDimensions());
+                animationFrame = null;
+            });
         };
 
         window.addEventListener("resize", handleResize);
 
         return () => {
             window.removeEventListener("resize", handleResize);
+
+            if (animationFrame !== null)
+                window.cancelAnimationFrame(animationFrame);
         };
-    }, [maxWidth, minWidth, fitRatio, margin]);
+    }, []);
+    */
+
+    /*
+    useEffect(() => {
+        let timeout: ReturnType<typeof setTimeout> | null = null;
+
+        const handleResize = () => {
+            if (timeout !== null)
+                return;
+
+            timeout = setTimeout(() => {
+                setDimensions(getDimensions());
+                timeout = null;
+            }, 50);
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+
+            if (timeout !== null)
+                clearTimeout(timeout);
+        };
+    }, []);
+    */
 
     return {
-        "--poster-stage-width": `${dimensions.stageWidth}px`,
-        "--poster-scale": dimensions.scale,
-        "--poster-aspect-ratio": dimensions.aspectRatio,
+        "--poster-max-height": `${dimensions.posterMaxHeight}px`,
+        "--poster-min-height": `${dimensions.posterMinHeight}px`,
+        "--poster-margin-top": `${dimensions.posterMarginTop}px`,
+        "--stage-width": `${dimensions.stageWidth}px`,
+        "--credits-offset": `${dimensions.creditsOffset}px`,
+        "--credits-zoom": `${dimensions.creditsZoom}`
     };
 };
 
 export default usePosterDimensions;
-*/

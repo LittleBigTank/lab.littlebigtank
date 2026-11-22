@@ -20,7 +20,6 @@
     min-height: var(--poster-min-height);
     max-height: var(--poster-max-height);
     margin-top: var(--poster-margin-top);
-    overflow-x: hidden;
 }
 
 // background
@@ -77,5 +76,9 @@
 
     .title {
         max-width: calc(var(--windows-width) * 0.715);
+    }
+
+    .credits {
+        zoom: var(--credits-zoom);
     }
 }
