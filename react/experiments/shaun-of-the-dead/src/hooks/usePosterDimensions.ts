@@ -24,12 +24,12 @@ const usePosterDimensions = (): PosterStyles => {
             stageWidth = maxWidth;
 
         // min height
-        let posterMinHeight = 620;
-        if (width > minWidth) {
-            posterMinHeight = width * (620 / minWidth);
-            if (posterMinHeight > 800)
-                posterMinHeight = 800;
-        }
+        let posterMinHeight = 600;
+        //if (width > minWidth) {
+            //posterMinHeight = stageWidth * 2.5;
+           //if (posterMinHeight > 800)
+           //     posterMinHeight = 800;
+        //}
 
         // max height
         let posterMaxHeight = height;
@@ -46,11 +46,24 @@ const usePosterDimensions = (): PosterStyles => {
         const posterMarginTop = 0;
         const creditsOffset = 0;
 
-        const creditsZoom = Math.min(1,
-            Math.max(0.45,
-                0.45 + ((stageWidth - 320) / (1200 - 320)) * 0.55
-            )
-        );
+        // credits zoom
+        let creditsZoom = Math.min(1,
+                Math.max(0.15,
+                    0.15 + ((stageWidth - 320) / (1200 - 320)) * 0.85
+                )
+            );
+        if (width >= 440)
+            creditsZoom = Math.min(1,
+                Math.max(0.3,
+                    0.3 + ((stageWidth - 320) / (1200 - 320)) * 0.7
+                )
+            );
+        if (width >= 660)
+            creditsZoom = Math.min(1,
+                Math.max(0.4,
+                    0.4 + ((stageWidth - 320) / (1200 - 320)) * 0.6
+                )
+            );
 
         return {
             posterMaxHeight,

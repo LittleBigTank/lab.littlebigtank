@@ -75,7 +75,7 @@
     bottom: calc(var(--credits-offset) * -1);
 
     .title {
-        max-width: calc(var(--windows-width) * 0.715);
+        width: calc(var(--stage-width) * 0.68);
     }
 
     .credits {

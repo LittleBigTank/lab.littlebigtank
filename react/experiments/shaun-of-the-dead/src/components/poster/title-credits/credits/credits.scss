@@ -54,6 +54,10 @@
     }
   }
 
+  .line {
+    display: block;
+  }
+  
   .chunk {
     display: inline-block;
     margin-right: 6px;
@@ -71,12 +75,6 @@
       position: absolute;
       top: 10px;
       font-size: 12px;
-    }
-  }
-
-  @media (screen(lg)) {
-    .line {
-      display: block;
     }
   }
 }
