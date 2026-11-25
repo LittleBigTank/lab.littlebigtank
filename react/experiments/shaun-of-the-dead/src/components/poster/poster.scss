@@ -16,7 +16,7 @@
     
     position: relative;
     width: 100%;
-    height: calc(100dvh - var(--credits-offset));
+    height: 100dvh; //calc(100dvh - var(--credits-offset));
     min-height: var(--poster-min-height);
     max-height: var(--poster-max-height);
     margin-top: var(--poster-margin-top);
@@ -24,11 +24,16 @@
 
 // background
 .poster-scene {
+    &__bg {
+        height: calc(100% - var(--credits-offset));
+    }
+
     &__bg-top {
         height: var(--doors-top-height);
     }
 
     &__bg-bottom {
+        bottom: var(--credits-offset);
         height: var(--doors-bottom-height);
     }
 }
@@ -39,8 +44,9 @@
 }
 
 // doors
-.poster-doors {
+.poster-doors {    
     width: var(--doors-width);
+    height: calc(100% - var(--credits-offset));
 
     &-windows {
         height: var(--windows-height);
@@ -72,7 +78,7 @@
 
 // title and credits
 .poster-title-credits {
-    bottom: calc(var(--credits-offset) * -1);
+    bottom: 0; //calc(var(--credits-offset) * -1);
 
     .title {
         width: calc(var(--stage-width) * 0.68);

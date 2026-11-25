@@ -24,7 +24,7 @@ const usePosterDimensions = (): PosterStyles => {
             stageWidth = maxWidth;
 
         // min height
-        let posterMinHeight = 600;
+        let posterMinHeight = 660;
         //if (width > minWidth) {
             //posterMinHeight = stageWidth * 2.5;
            //if (posterMinHeight > 800)
@@ -43,8 +43,8 @@ const usePosterDimensions = (): PosterStyles => {
             }
         }
 
-        const posterMarginTop = 0;
-        const creditsOffset = 0;
+        const posterMarginTop = height < posterMinHeight ? posterMinHeight * -0.14 : 0;
+        const creditsOffset = 40; //height > posterMaxHeight ? 100 : 20;
 
         // credits zoom
         let creditsZoom = Math.min(1,
