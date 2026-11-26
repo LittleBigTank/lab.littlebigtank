@@ -12,58 +12,24 @@ const usePosterDimensions = (): PosterStyles => {
 
         const width = window.innerWidth;
         const height = window.innerHeight;
-        const aspect = width / height;
-
+        
         // stage width
-        let stageWidth = width;
-        if (aspect > 0.7)
-            stageWidth = height * 0.7;
-        if (stageWidth < minWidth)
-            stageWidth = minWidth;
-        if (stageWidth > maxWidth)
-            stageWidth = maxWidth;
+        const stageWidth = getStageWith(width, height, minWidth, maxWidth);
 
         // min height
-        let posterMinHeight = 660;
-        //if (width > minWidth) {
-            //posterMinHeight = stageWidth * 2.5;
-           //if (posterMinHeight > 800)
-           //     posterMinHeight = 800;
-        //}
+        let posterMinHeight = 700;
 
         // max height
-        let posterMaxHeight = height;
-        if (aspect < 0.5) {
-            if (width < minWidth)
-                posterMaxHeight = minWidth * 2;
-            else {
-                posterMaxHeight = width * 2;
-                if (posterMaxHeight < posterMinHeight)
-                    posterMaxHeight = posterMinHeight;
-            }
-        }
+        const tempPosterMaxHeight = getPosterMaxHeight(width, height, minWidth, posterMinHeight);
 
-        const posterMarginTop = height < posterMinHeight ? posterMinHeight * -0.14 : 0;
-        const creditsOffset = 40; //height > posterMaxHeight ? 100 : 20;
+        // margin top
+        const { posterMarginTop, posterMaxHeight } = getPosterMarginTop(height, tempPosterMaxHeight);
+
+        // credits offset
+        const creditsOffset = getCreditsOffset(width, height, posterMaxHeight);
 
         // credits zoom
-        let creditsZoom = Math.min(1,
-                Math.max(0.15,
-                    0.15 + ((stageWidth - 320) / (1200 - 320)) * 0.85
-                )
-            );
-        if (width >= 440)
-            creditsZoom = Math.min(1,
-                Math.max(0.3,
-                    0.3 + ((stageWidth - 320) / (1200 - 320)) * 0.7
-                )
-            );
-        if (width >= 660)
-            creditsZoom = Math.min(1,
-                Math.max(0.4,
-                    0.4 + ((stageWidth - 320) / (1200 - 320)) * 0.6
-                )
-            );
+        let creditsZoom = getCreditsZoom(width, stageWidth);
 
         return {
             posterMaxHeight,
@@ -77,7 +43,6 @@ const usePosterDimensions = (): PosterStyles => {
 
     const [dimensions, setDimensions] = useState(getDimensions);
 
-
     useEffect(() => {
         const handleResize = () => {
             setDimensions(getDimensions());
@@ -90,6 +55,105 @@ const usePosterDimensions = (): PosterStyles => {
         };
     }, []);
 
+    return {
+        "--poster-max-height": `${dimensions.posterMaxHeight}px`,
+        "--poster-min-height": `${dimensions.posterMinHeight}px`,
+        "--poster-margin-top": `${dimensions.posterMarginTop}px`,
+        "--stage-width": `${dimensions.stageWidth}px`,
+        "--credits-offset": `${dimensions.creditsOffset}px`,
+        "--credits-zoom": `${dimensions.creditsZoom}`
+    };
+};
+
+const getStageWith = (width: number, height: number, minWidth: number, maxWidth: number): number => {
+    const aspect = width / height;
+
+    let stageWidth = width;
+    if (aspect > 0.7)
+        stageWidth = height * 0.7;
+    if (stageWidth < minWidth)
+        stageWidth = minWidth;
+    if (stageWidth > maxWidth)
+        stageWidth = maxWidth;
+
+    return stageWidth;
+}
+
+const getPosterMaxHeight = (width: number, height: number, minWidth: number, posterMinHeight: number): number => {
+    const aspect = width / height;
+
+    let posterMaxHeight = height;
+    if (aspect < 0.47619) {
+        if (width < minWidth)
+            posterMaxHeight = minWidth * 2.1;
+        else {
+            posterMaxHeight = width * 2.1;
+            if (posterMaxHeight < posterMinHeight)
+                posterMaxHeight = posterMinHeight;
+        }
+    }
+
+    return posterMaxHeight;
+}
+
+const getPosterMarginTop = (height: number, posterMaxHeight: number): {
+    posterMarginTop: number;
+    posterMaxHeight: number;
+} => {
+    const maxMarginTop = 90;
+    const optimalMinHeight = 1200;
+    let posterMarginTop = 0;
+
+    if (height < optimalMinHeight) {
+        posterMarginTop = (optimalMinHeight - height) / 3;
+
+        if (posterMarginTop > maxMarginTop)
+            posterMarginTop = maxMarginTop;
+
+        posterMaxHeight += posterMarginTop;
+        posterMarginTop *= -1;
+    }
+
+    return {
+        posterMarginTop,
+        posterMaxHeight
+    };
+}
+
+const getCreditsOffset = (width: number, height: number, posterMaxHeight: number): number => {
+    const maxCreditsOffset = width >= 440 ? 40 : 20;
+
+    return Math.min(
+        Math.max(height - posterMaxHeight, 0) + 20,
+        maxCreditsOffset
+    );
+}
+
+const getCreditsZoom = (width: number, stageWidth: number): number => {
+    let creditsZoom = Math.min(1,
+        Math.max(0.15,
+             0.15 + ((stageWidth - 320) / (1200 - 320)) * 0.85)
+    );
+
+    if (width >= 440)
+        creditsZoom = Math.min(1,
+            Math.max(0.3,
+                0.3 + ((stageWidth - 320) / (1200 - 320)) * 0.7)
+        );
+
+    if (width >= 660)
+        creditsZoom = Math.min(1,
+            Math.max(0.4,
+                0.4 + ((stageWidth - 320) / (1200 - 320)) * 0.6)
+        );
+
+    return creditsZoom;
+}
+
+export default usePosterDimensions;
+
+
+/* throttles */
     /*
     useEffect(() => {
         let animationFrame: number | null = null;
@@ -139,15 +203,3 @@ const usePosterDimensions = (): PosterStyles => {
         };
     }, []);
     */
-
-    return {
-        "--poster-max-height": `${dimensions.posterMaxHeight}px`,
-        "--poster-min-height": `${dimensions.posterMinHeight}px`,
-        "--poster-margin-top": `${dimensions.posterMarginTop}px`,
-        "--stage-width": `${dimensions.stageWidth}px`,
-        "--credits-offset": `${dimensions.creditsOffset}px`,
-        "--credits-zoom": `${dimensions.creditsZoom}`
-    };
-};
-
-export default usePosterDimensions;

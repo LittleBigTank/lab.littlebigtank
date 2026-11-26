@@ -3,7 +3,6 @@
     top: 0;
     left: 0;
     height: 100%;
-    //width: var(--stage-width);
     container-type: inline-size; // for cqw sizing
     z-index: 2;
 
@@ -12,23 +11,17 @@
         left: 50%;
         transform: translateX(-50%);
     }
-
-    // short screen negative margin
-    //@include fluid(top, 0px, -90px, 700px, 550px, vh);
 }
 
 // windows
 .poster-windows {
     position: absolute;
-    //top: var(--windows-top);
     left: 50%;
     transform: translateX(-50%);
-    //width: var(--windows-width);
     z-index: 2;
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    //gap: var(--windows-gap);
     
     .window {
         position: relative;
@@ -43,7 +36,6 @@
 
         .window-top {
             width: 100%;
-            //height: var(--window-top-height);
         }
 
         .window-inner {
@@ -57,8 +49,6 @@
         }
 
         &.window-two {
-            //padding-left: var(--window-two-pad-left);
-
             .window-inner {
                 aspect-ratio: 513 / 609;
             }

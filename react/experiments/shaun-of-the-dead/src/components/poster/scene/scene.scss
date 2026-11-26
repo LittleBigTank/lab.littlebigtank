@@ -7,7 +7,6 @@
         position: absolute;
         inset: 0;
         width: 100%;
-        //height: calc(100% - 20px);
         object-fit: fill;
     }
 
@@ -22,11 +21,5 @@
 
     &__bg-top {
         top: 0;
-        //height: var(--doors-top-height);
     }
-
-    //&__bg-bottom {
-    //    bottom: 20px;
-        //height: var(--doors-bottom-height);
-    //}
 }
