@@ -1,3 +1,36 @@
 .loader {
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #a0a0a0;
+
+    letter-spacing: 2px;
+    animation: pulse-loader 3s linear infinite;
+
+    img {
+        width: 60px;
+        height: 97px;
+        display: block;
+        object-fit: contain;
+    }
+
+    span {
+        line-height: 1rem;
+    }
+}
+
+@keyframes pulse-loader {
+    0% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0.6
+    }
+
+    100% {
+        opacity: 1
+    }
 }

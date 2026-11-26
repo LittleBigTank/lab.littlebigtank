@@ -48,7 +48,7 @@ const Page = () => {
                 if (result.status === "rejected") console.error("Asset failed to load:", result.reason);
             });
 
-            if (!cancelled) setLoaded(true);
+            //if (!cancelled) setLoaded(true);
         };
 
         loadImages();
