@@ -9,7 +9,7 @@
     // window dimensions
     --windows-top: clamp(72px, 10cqw, 120px);
     --windows-width: clamp(600px, 120cqw, 840px);
-    --windows-height: calc(var(--windows-top) + (var(--windows-width) / 1.8));
+    --windows-height: calc(var(--windows-top) + (var(--windows-width) / 1.795));
     --windows-gap: calc(var(--doors-width) / 2.9);
     --window-top-height: clamp(30px, 4cqw, 48px);
     --window-two-pad-left: 5%;
