@@ -23,7 +23,7 @@ const usePosterDimensions = (): PosterStyles => {
         const tempPosterMaxHeight = getPosterMaxHeight(width, height, minWidth, posterMinHeight);
 
         // margin top
-        const { posterMarginTop, posterMaxHeight } = getPosterMarginTop(height, tempPosterMaxHeight);
+        const { posterMarginTop, posterMaxHeight } = getPosterMarginTop(height, stageWidth, tempPosterMaxHeight);
 
         // credits offset
         const creditsOffset = getCreditsOffset(width, height, posterMaxHeight);
@@ -96,16 +96,22 @@ const getPosterMaxHeight = (width: number, height: number, minWidth: number, pos
     return posterMaxHeight;
 }
 
-const getPosterMarginTop = (height: number, posterMaxHeight: number): {
+const getPosterMarginTop = (
+    height: number,
+    stageWidth: number,
+    posterMaxHeight: number
+): {
     posterMarginTop: number;
     posterMaxHeight: number;
 } => {
     const maxMarginTop = 90;
-    const optimalMinHeight = 1200;
+    // 890/1200 is 1.3483.. 460/800 is 1.73
+    //const optimalMinHeight = stageWidth === 460 ? 800 : Math.min(1200, stageWidth * 1.6);
+    const optimalMinHeight = Math.min(1200, stageWidth * 1.6);
     let posterMarginTop = 0;
 
     if (height < optimalMinHeight) {
-        posterMarginTop = (optimalMinHeight - height) / 3;
+        posterMarginTop = (optimalMinHeight - height) * 0.5;
 
         if (posterMarginTop > maxMarginTop)
             posterMarginTop = maxMarginTop;
@@ -118,7 +124,9 @@ const getPosterMarginTop = (height: number, posterMaxHeight: number): {
         posterMarginTop,
         posterMaxHeight
     };
-}
+};
+
+
 
 const getCreditsOffset = (width: number, height: number, posterMaxHeight: number): number => {
     const maxCreditsOffset = width >= 440 ? 40 : 20;
