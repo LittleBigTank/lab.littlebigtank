@@ -1,0 +1,23 @@
+{
+  "paths": {
+    "input": {
+      "root": "experiments-flat-html/src",
+      "static": [
+        "experiments-flat-html/src/**/*",
+        "!experiments-flat-html/src/**/*.scss",
+        "!experiments-flat-html/src/**/*.psd",
+        "!experiments-flat-html/src/**/no-deploy/**/*",
+        "!experiments-flat-html/src/_no-deploy/**/*"
+      ],
+      "labStyles": [
+        "experiments-flat-html/src/**/*.scss"
+      ]
+    },
+    "output": {
+      "buildRoot": "./public",
+      "buildLab": "./public",
+      "devRoot": "./dist",
+      "devLab": "./dist"
+    }
+  }
+}

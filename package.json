@@ -2,10 +2,16 @@
   "name": "lab-littlebigtank",
   "version": "1.0.0",
   "scripts": {
-    "dev": "gulp develop",
-    "build:site": "gulp build",
-    "build:react": "npm --prefix react run build",
-    "build": "npm run build:site && npm run build:react"
+    "dev": "gulp --gulpfile experiments-flat-html/gulpfile.js develop",
+
+    "dev:lab": "npm --prefix the-lab run dev",
+    "dev:react-experiments": "npm --prefix experiments-react run dev",
+
+    "build:site": "gulp --gulpfile experiments-flat-html/gulpfile.js build",
+    "build:lab": "npm --prefix the-lab run build",
+    "build:react-experiments": "npm --prefix experiments-react run build",
+
+    "build": "npm run build:site && npm run build:lab && npm run build:react-experiments"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.20",

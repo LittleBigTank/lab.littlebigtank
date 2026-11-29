@@ -67,6 +67,7 @@ export default defineConfig({
   build: {
     outDir: '../public',
     emptyOutDir: false,
+    assetsDir: 'experiments-react-assets',
 
     rollupOptions: {
       input: experiments

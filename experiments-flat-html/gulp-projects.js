@@ -2,13 +2,6 @@ const LAB_GOOGLE_MEASUREMENT_ID = 'G-MW69HMH269';
 
 module.exports = [
     {
-        name: 'main',
-        path: './public',
-        html: 'index.html',
-        css: 'index',
-        analytics: LAB_GOOGLE_MEASUREMENT_ID
-    },
-    {
         name: 'atom',
         path: './public/atom',
         html: 'index.html',
