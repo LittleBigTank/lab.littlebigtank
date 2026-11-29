@@ -1,10 +1,9 @@
+import Page from "./components/page/page";
+
+import "./styles/app.scss";
+
 function App() {
-  return (
-    <main>
-      <h1>The Lab</h1>
-      <p>Experiments, ideas and things I've made.</p>
-    </main>
-  )
+    return <Page />;
 }
 
 export default App

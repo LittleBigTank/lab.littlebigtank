@@ -1,0 +1,76 @@
+@use './reset';
+@use './button';
+@use './typography';
+@use '../components/header/header';
+@use '../components/footer/footer';
+@use '../components/lab/lab';
+@use '../components/loader/loader';
+@use './spacing';
+
+:root {
+  --col-panel-bg: #f9f9f9;
+  --col-header-text: #111;
+  --col-text: #666;
+  --col-border: #e0e0e0;
+  --col-accent: #0E8C95;
+  --size-radius: 16px;
+}
+
+body {
+
+  position: relative;
+  background: linear-gradient(135deg, #F6F6F6, #f0f0f0);
+  color: var(--col-text);
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  
+  margin: 0;
+
+  &:after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      135deg,
+    rgba(255,255,255,0.2) 0px,
+    rgba(255,255,255,0.2) 2px,
+      transparent 2px,
+      transparent 12px
+    );
+  }
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.site {
+  min-width: 300px;
+}
+
+.no-wrap {
+  white-space: nowrap;
+}
+
+.sr-only {
+  clip: rect(0 0 0 0); 
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap; 
+  width: 1px;
+}
+
+.section {
+  position: relative;
+  margin: 0 auto;
+  z-index: 2;
+}
