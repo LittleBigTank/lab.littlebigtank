@@ -1,3 +1,4 @@
 **/node_modules/
 **/dist/
-**/public/
+experiments-flat-html/public/
+/public/
