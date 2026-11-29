@@ -19,6 +19,6 @@ export default defineConfig({
   build: {
     outDir: resolve(root, '../public'),
     emptyOutDir: false,
-    assetsDir: 'lab-app-assets'
+    assetsDir: 'the-lab-assets'
   }
 })

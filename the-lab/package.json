@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@types/react": "^19.2.7",
-    "lab-littlebigtank": "file:..",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
