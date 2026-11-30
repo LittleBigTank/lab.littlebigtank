@@ -1,36 +1,36 @@
 .loader-wrapper {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-  .loader {
-    position: relative;
-    width: 160px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 20px solid #0000;
-    border-right-color: rgba(51, 51, 51, 0.7);
-    animation: loaderFrames 1.5s infinite linear;
+    .loader {
+        position: relative;
+        width: 160px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 20px solid #0000;
+        border-right-color: rgba(51, 51, 51, 0.7);
+        animation: loaderFrames 1.5s infinite linear;
 
-    &:before,
-    &:after {
-      content: "";
-      position: absolute;
-      inset: -20px;
-      border-radius: inherit;
-      border: inherit;
-      animation: inherit;
-      animation-duration: 3s;
+        &:before,
+        &:after {
+            content: "";
+            position: absolute;
+            inset: -20px;
+            border-radius: inherit;
+            border: inherit;
+            animation: inherit;
+            animation-duration: 3s;
+        }
+
+        &:after {
+            animation-duration: 6s;
+        }
     }
-
-    &:after {
-      animation-duration: 6s;
-    }
-  }
 }
 
 @keyframes loaderFrames {
-  100% { rotate: 360deg }
+    100% { rotate: 360deg }
 }

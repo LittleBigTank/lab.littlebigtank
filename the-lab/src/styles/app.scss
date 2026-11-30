@@ -8,37 +8,43 @@
 @use './spacing';
 
 :root {
-  --col-panel-bg: #f9f9f9;
-  --col-header-text: #111;
-  --col-text: #666;
-  --col-border: #e0e0e0;
-  --col-accent: #0E8C95;
-  --size-radius: 16px;
+    --col-panel-bg: #f9f9f9;
+    --col-header-text: #111;
+    --col-text: #666;
+    --col-border: #e0e0e0;
+    --col-accent: #0E8C95;
+    --size-radius: 16px;
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #666 #f0f0f0;
+    scrollbar-gutter: stable both-edges;
+    background: #f0f0f0;
 }
 
 body {
+    position: relative;
+    background: linear-gradient(135deg, #F6F6F6, #f0f0f0);
+    color: var(--col-text);
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+    
+    margin: 0;
 
-  position: relative;
-  background: linear-gradient(135deg, #F6F6F6, #f0f0f0);
-  color: var(--col-text);
-  text-align: center;
-  -webkit-font-smoothing: antialiased;
-  
-  margin: 0;
-
-  &:after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      135deg,
-    rgba(255,255,255,0.2) 0px,
-    rgba(255,255,255,0.2) 2px,
-      transparent 2px,
-      transparent 12px
-    );
-  }
+    &:after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+            135deg,
+          rgba(255,255,255,0.2) 0px,
+          rgba(255,255,255,0.2) 2px,
+            transparent 2px,
+            transparent 12px
+        );
+    }
 }
 
 #root {
@@ -52,25 +58,25 @@ main {
 }
 
 .site {
-  min-width: 300px;
+    min-width: 300px;
 }
 
 .no-wrap {
-  white-space: nowrap;
+    white-space: nowrap;
 }
 
 .sr-only {
-  clip: rect(0 0 0 0); 
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap; 
-  width: 1px;
+    clip: rect(0 0 0 0); 
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap; 
+    width: 1px;
 }
 
 .section {
-  position: relative;
-  margin: 0 auto;
-  z-index: 2;
+    position: relative;
+    margin: 0 auto;
+    z-index: 2;
 }

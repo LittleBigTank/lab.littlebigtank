@@ -1,209 +1,72 @@
 @use "../../styles/variables";
 @use "../../styles/mixins";
 
-/*
-.lab-section.animate-in {
-  @include mixins.animate-in;
-}
-*/
-
 .lab-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(229px, 1fr));
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(229px, 1fr));
 
-  @media (min-width: variables.$breakpoint-md) {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  }
-
-  @media (min-width: 900px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  @media (min-width: 1400px) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  @media (min-width: 1800px) {
-    grid-template-columns: repeat(5, 1fr);
-  }
-
-    .icons {
-      display: none;
+    @media (min-width: variables.$breakpoint-md) {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     }
-    
-  /*
-  .experiment-content {
-    position: relative;
-    transition: 0.5s;
-    border: solid 1px #ccc;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-    overflow: hidden;
-    cursor: pointer;
 
-    .thumb {
-      position: relative;
-      min-width: 100%;
-      max-height: 180px;
-      aspect-ratio: 16 / 9;
-      z-index: 1;
-      transition: 0.5s;
-      background: #ccc;
+    @media (min-width: 900px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
 
-      &.thumb-loading {
-        .loader {
-          width: 40px;
-          border: 4px solid #0000;
-          border-right-color: rgba(51, 51, 51, 0.7);
+    @media (min-width: 1400px) {
+        grid-template-columns: repeat(4, 1fr);
+    }
 
-          &:before,
-          &:after {
-            inset: -4px;
-          }
-        }
-
-        .thumb-bg {
-          opacity: 0;
-        }
-      }
-
-      @media (min-width: variables.$breakpoint-lg) {
-        max-height: 270px;
-      }
-
-      .thumb-bg {
-        display: block;
-        width: 100%;
-        height: 100%;
-        transition: 0.4s;
-
-        &.thumb-bg-card,
-        &.thumb-bg-buttons,
-        &.thumb-bg-maze,
-        &.thumb-bg-atom,
-        &.thumb-bg-loaders,
-        &.thumb-bg-charts,
-        &.thumb-bg-components,
-        &.thumb-bg-manipulation,
-        &.thumb-bg-quick-change,
-        &.thumb-bg-tree { background: #fff; }      
-
-        &.thumb-bg-3d-viewer { background: #ccc; }
-        &.thumb-bg-autumn { background: linear-gradient(#163678, #335e9a); }
-        &.thumb-bg-competition-poc { background: #000 url(/images/lab/competition-poc-bg.webp) no-repeat center center; background-size: cover; }
-        &.thumb-bg-dandelion { background: linear-gradient(#244A88, #2D5794); }
-        &.thumb-bg-dice { background: linear-gradient(to bottom, #19311B, #142914) left / 50% 100% no-repeat,
-                                linear-gradient(to bottom, #102010, #0B160B) right / 50% 100% no-repeat; }
-        &.thumb-bg-disco-ball { background: #000; }
-        &.thumb-bg-disco-light { background: linear-gradient(#161616, #1E1E1E); }
-        &.thumb-bg-flip-board { background: #1F1F1F; }
-        &.thumb-bg-groundhog-day-radio { background: #000 url(/images/lab/groundhog-day-radio-bg.webp) no-repeat center center; background-size: cover; }
-        &.thumb-bg-jukebox { background: #f9f9f9; }
-        &.thumb-bg-rain { background: url(/images/lab/rain-bg.webp) repeat center center; } 
-        &.thumb-bg-snow { background: url(/images/lab/snow.webp) repeat center center; }
-        &.thumb-bg-space-invaders { background: url(/images/lab/space-invaders-bg.gif) repeat center center; }
-        &.thumb-bg-swingers { background: #FFA831; }
-        &.thumb-bg-tnkii { background: #101010; }
-
-        img {
-          display: block;
-          aspect-ratio: 16 / 9;
-          max-width: 100%;
-          max-height: 180px;
-          margin: 0 auto;
-
-          @media (min-width: variables.$breakpoint-lg) {
-            max-height: 270px;
-          }
-        }
-      }
+    @media (min-width: 1800px) {
+       grid-template-columns: repeat(5, 1fr);
     }
 
     .icons {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      display: flex;
-      gap: 0.25rem;
-      background: rgba(14, 140, 149, 0.4);
-      border-top-left-radius: 4px;
-      padding: 4px;
-      z-index: 2;
-
-      svg {
-        display: block;
-        color: #fff;
-        width: 1.2em;
-        height: 1.2em;
-        flex-shrink: 0;
-      }
-    }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-
-      //--mask: url('/images/mask-lava.svg') center -100px / 100% 100px no-repeat;
-      //mask: var(--mask);
-      //-webkit-mask: var(--mask);
-      //transition: mask-position 0.6s ease-out, mask-size 0.6s ease-out;
-
-      .overlay-title {
         position: absolute;
-        inset: 0;
-
+        bottom: 0;
+        right: 0;
         display: flex;
-        align-items: center;
-        justify-content: center;
-
-        color: #fff;
-        font-weight: 600;
-        font-size: 1.25rem;
-
+        gap: 0.25rem;
+        background: rgba(14, 140, 149, 0.4);
+        border-top-left-radius: 4px;
+        padding: 4px;
         z-index: 2;
-      }
 
-      .overlay-panel {
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.6);
-      }
-    }
-
-    //&:hover .overlay {
-    //  mask-position: center 0;
-    //  mask-size: 100% 200%;
-    //}
-  }
-*/
-  .experiment {
-    &:hover,
-    &:focus-visible {
-      outline: 0;
-
-      .experiment-content {
-        transform: scale(1.05);
-
-        .thumb {
-          transform: scale(1.15);
+        svg {
+            display: block;
+            color: #fff;
+            width: 1.2em;
+            height: 1.2em;
+            flex-shrink: 0;
         }
-      }
     }
-  }
+
+    .experiment {
+        &:hover,
+        &:focus-visible {
+            outline: 0;
+
+            .experiment-content {
+                transform: scale(1.05);
+
+                .thumb {
+                    transform: scale(1.15);
+                }
+            }
+        }
+    }
 }
 
 @mixin blurred-background {
-  &:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: inherit;
-    filter: blur(0.625rem);
-    z-index: -1;
-    border-radius: inherit;
-  }
+    &:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: inherit;
+        filter: blur(0.625rem);
+        z-index: -1;
+        border-radius: inherit;
+    }
 }
 
 ul {
@@ -246,14 +109,47 @@ ul {
         position: relative;
         display: block;
         aspect-ratio: 16 / 9;
+        max-height: 180px;
+        min-width: 100%;
         color: #666;
         text-decoration: none;
-        background: var(--bg) center / cover;
+        background: var(--bg) no-repeat center / contain;
         border: var(--brd);
         border-radius: 0.5rem;
         transition: all 0.2s linear;
         //z-index: 1;
         @include blurred-background;
+
+        &.cover { background-size: cover; }
+        &.repeat { background-repeat: repeat-x; }
+
+        &.black { background-color: #000; }
+        &.grey-border { background-color: #fff; border: solid 1px #d0d0d0; }
+
+        &.bg-3d-viewer { background-color: #ccc; }
+        &.dandelion { background: var(--bg) no-repeat center / contain, linear-gradient(#244A88, #2D5794); }
+        &.dice {
+            background: var(--bg) no-repeat center / contain,
+                        linear-gradient(to bottom, #19311B, #142914) left / 50% 100% no-repeat,
+                        linear-gradient(to bottom, #102010, #0B160B) right / 50% 100% no-repeat;
+        }
+        &.disco-light { background: var(--bg) no-repeat center / contain, linear-gradient(#161616, #1E1E1E); }
+        &.flip-board { background-color: #1F1F1F; }
+        &.jukebox { background-color: #f9f9f9; border: solid 1px #d0d0d0; }
+        &.rain { background-size: cover; border: solid 1px #d0d0d0; }
+        &.space-invaders {
+            background-image: var(--bg), url(/images/experiments/space-invaders-bg.gif);
+            background-position: center center, center center;
+            background-size: contain, auto;
+            background-repeat: no-repeat, repeat;
+        }
+        &.shaun-of-the-dead { 
+            background-image: var(--bg), url(/images/experiments/shaun-of-the-dead-bg.webp);
+            background-position: center center, center center;
+            background-size: contain, 100% contain;
+            background-repeat: no-repeat, repeat;
+        }
+        &.swingers { background-color: #FFA831; }
 
         span {
             position: relative;

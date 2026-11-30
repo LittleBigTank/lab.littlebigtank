@@ -3,41 +3,41 @@
 @use "./variables";
 
 $breakpoints: (
-  default: 320px,
-  xs: variables.$breakpoint-xs,
-  sm: variables.$breakpoint-sm,
-  md: variables.$breakpoint-md,
-  lg: variables.$breakpoint-lg,
-  xl: variables.$breakpoint-xl,
-  xl2: variables.$breakpoint-2xl,
-  xl3: variables.$breakpoint-3xl,
-  xl4: variables.$breakpoint-4xl
+    default: 320px,
+    xs: variables.$breakpoint-xs,
+    sm: variables.$breakpoint-sm,
+    md: variables.$breakpoint-md,
+    lg: variables.$breakpoint-lg,
+    xl: variables.$breakpoint-xl,
+    xl2: variables.$breakpoint-2xl,
+    xl3: variables.$breakpoint-3xl,
+    xl4: variables.$breakpoint-4xl
 );
 
 @function bp($name) {
-  @return map.get($breakpoints, $name);
+    @return map.get($breakpoints, $name);
 }
 
 @function fluid(
-  $from,
-  $to,
-  $bp-min,
-  $bp-max,
-  $unit: vw
+    $from,
+    $to,
+    $bp-min,
+    $bp-max,
+    $unit: vw
 ) {
-  $min: min($from, $to);
-  $max: max($from, $to);
+    $min: min($from, $to);
+    $max: max($from, $to);
 
-  @return clamp(
-    #{$min},
-    calc(
-      #{$from} +
-      (#{'100' + $unit} - #{bp($bp-min)}) *
-      (
-        (#{$to} - #{$from}) /
-        (#{bp($bp-max)} - #{bp($bp-min)})
-      )
-    ),
-    #{$max}
-  );
+    @return clamp(
+        #{$min},
+        calc(
+            #{$from} +
+            (#{'100' + $unit} - #{bp($bp-min)}) *
+            (
+                (#{$to} - #{$from}) /
+                (#{bp($bp-max)} - #{bp($bp-min)})
+            )
+        ),
+        #{$max}
+    );
 }

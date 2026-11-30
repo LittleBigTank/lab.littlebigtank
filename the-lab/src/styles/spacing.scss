@@ -132,12 +132,12 @@ h3 {
 
 .lab-grid {
   gap: 1rem;
-  margin-bottom: -0.5rem;
-  margin-bottom: mixins.fluid(-0.5rem, 0px, 'default', 'xs');
+  //margin-bottom: -0.5rem;
+  //margin-bottom: mixins.fluid(-0.5rem, 0px, 'default', 'xs');
 
-  @media (min-width: variables.$breakpoint-xs) {
-    margin-bottom: 0rem;
-  }
+  //@media (min-width: variables.$breakpoint-xs) {
+  //  margin-bottom: 0rem;
+  //}
 
   @media (min-width: variables.$breakpoint-xl) {
     gap: mixins.fluid(1rem, 1.5rem, 'xl', 'xl2');

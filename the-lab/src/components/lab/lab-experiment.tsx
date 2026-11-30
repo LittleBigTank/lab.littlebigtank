@@ -22,11 +22,10 @@ const LabExperiment = ({ experiment, visible }: LabExperimentProps) => {
         >
             <a
                 href={experiment.url}
+                className={experiment.bgStyle}
                 style={
                     {
                         "--bg": `url("${experiment.image}")`,
-                        "--brd": "solid 1px #e9e9e9",
-                        "--brd-hov": "solid 1px #666",
                     } as React.CSSProperties
                 }
             >
