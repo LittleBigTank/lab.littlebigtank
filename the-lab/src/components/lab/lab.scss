@@ -1,62 +1,6 @@
 @use "../../styles/variables";
 @use "../../styles/mixins";
 
-.lab-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(229px, 1fr));
-
-    @media (min-width: variables.$breakpoint-md) {
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    }
-
-    @media (min-width: 900px) {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    @media (min-width: 1400px) {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-    @media (min-width: 1800px) {
-       grid-template-columns: repeat(5, 1fr);
-    }
-
-    .icons {
-        position: absolute;
-        bottom: 0;
-        right: 0;
-        display: flex;
-        gap: 0.25rem;
-        background: rgba(14, 140, 149, 0.4);
-        border-top-left-radius: 4px;
-        padding: 4px;
-        z-index: 2;
-
-        svg {
-            display: block;
-            color: #fff;
-            width: 1.2em;
-            height: 1.2em;
-            flex-shrink: 0;
-        }
-    }
-
-    .experiment {
-        &:hover,
-        &:focus-visible {
-            outline: 0;
-
-            .experiment-content {
-                transform: scale(1.05);
-
-                .thumb {
-                    transform: scale(1.15);
-                }
-            }
-        }
-    }
-}
-
 @mixin blurred-background {
     &:before {
         content: "";
@@ -69,40 +13,50 @@
     }
 }
 
-ul {
+.lab-filters {
+    min-width: 280px;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: variables.$breakpoint-md) {
+        margin-bottom: mixins.fluid(1.5rem, 2rem, 'md', 'lg');
+    }
+
+    @media (min-width: variables.$breakpoint-lg) {
+        margin-bottom: 2rem;
+    }
+}
+
+.lab-grid {
     display: grid;
+    min-width: 280px;
+    max-width: 2000px;
     grid-template-columns: 1fr;
     list-style-type: none;
-    gap: mixins.fluid(1rem, 1.5rem, 'xs', 'sm');
+    gap: 1rem;
     padding: 0;
-    margin: 0;
+    margin: 0 auto;
 
-    @media (min-width: 460px) {
-        gap: 1.5rem;
-    }
-
-    @media (min-width: 600px) {
+    @media (min-width: variables.$breakpoint-sm) {
         grid-template-columns: repeat(2, 1fr);
-        gap: mixins.fluid(1rem, 1.5rem, 600px, 760px);
+        gap: mixins.fluid(1rem, 1.25rem, 'sm', 'md2');
+        padding: 0 mixins.fluid(0rem, 0.25rem, 'sm', 'md2');
     }
 
-    @media (min-width: 760px) {
+    @media (min-width: variables.$breakpoint-md2) {
         grid-template-columns: repeat(3, 1fr);
-        gap: mixins.fluid(1rem, 1.5rem, 760px, 1100px);
+        gap: 1.25rem;
+        gap: mixins.fluid(1.25rem, 1.5rem, 'md2', 'xl2');
+        padding: 0 mixins.fluid(0.25rem, 0.5rem, 'sm', 'md2');
     }
 
-    @media (min-width: 1280px) {
+    @media (min-width: variables.$breakpoint-xl2) {
         grid-template-columns: repeat(4, 1fr);
         gap: 1.5rem;
+        padding: 0 0.5rem;
     }
 
-    @media (min-width: 1500px) {
+    @media (min-width: variables.$breakpoint-xl4) {
         grid-template-columns: repeat(5, 1fr);
-        gap: mixins.fluid(1rem, 1.5rem, 1500px, 1800px);
-    }
-
-    @media (min-width: 1800px) {
-        gap: 1.5rem;
     }
 
     li a {
@@ -114,10 +68,8 @@ ul {
         color: #666;
         text-decoration: none;
         background: var(--bg) no-repeat center / contain;
-        border: var(--brd);
         border-radius: 0.5rem;
         transition: all 0.2s linear;
-        //z-index: 1;
         @include blurred-background;
 
         &.cover { background-size: cover; }
@@ -130,8 +82,8 @@ ul {
         &.dandelion { background: var(--bg) no-repeat center / contain, linear-gradient(#244A88, #2D5794); }
         &.dice {
             background: var(--bg) no-repeat center / contain,
-                        linear-gradient(to bottom, #19311B, #142914) left / 50% 100% no-repeat,
-                        linear-gradient(to bottom, #102010, #0B160B) right / 50% 100% no-repeat;
+                linear-gradient(to bottom, #19311B, #142914) left / 50% 100% no-repeat,
+                linear-gradient(to bottom, #102010, #0B160B) right / 50% 100% no-repeat;
         }
         &.disco-light { background: var(--bg) no-repeat center / contain, linear-gradient(#161616, #1E1E1E); }
         &.flip-board { background-color: #1F1F1F; }
@@ -169,7 +121,6 @@ ul {
 
         &:hover,
         &:focus-visible {
-            border: var(--brd-hov);
             transform: scale(1.05);
             outline: 0;
 
@@ -180,6 +131,27 @@ ul {
             span {
                 opacity: 1;
             }
+        }
+    }
+
+    .icons {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        display: flex;
+        gap: 0.25rem;
+        background: rgba(14, 140, 149, 0.7);
+        border-top-left-radius: 0.25rem;
+        border-bottom-right-radius: 0.5rem;
+        padding: 0.25rem;
+        z-index: 2;
+
+        svg {
+            display: block;
+            color: #fff;
+            width: 1.2em;
+            height: 1.2em;
+            flex-shrink: 0;
         }
     }
 }

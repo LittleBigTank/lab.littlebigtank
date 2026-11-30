@@ -1,3 +1,6 @@
+@use "./variables";
+@use "./mixins";
+
 @use './reset';
 @use './button';
 @use './typography';
@@ -5,22 +8,21 @@
 @use '../components/footer/footer';
 @use '../components/lab/lab';
 @use '../components/loader/loader';
-@use './spacing';
 
 :root {
     --col-panel-bg: #f9f9f9;
-    --col-header-text: #111;
     --col-text: #666;
-    --col-border: #e0e0e0;
     --col-accent: #0E8C95;
-    --size-radius: 16px;
 }
 
 html {
     scrollbar-width: thin;
     scrollbar-color: #666 #f0f0f0;
-    scrollbar-gutter: stable both-edges;
     background: #f0f0f0;
+
+    @media (min-width: 1024px) {
+        scrollbar-gutter: stable both-edges;
+    }
 }
 
 body {
@@ -57,26 +59,24 @@ main {
     flex: 1;
 }
 
-.site {
-    min-width: 300px;
-}
-
-.no-wrap {
-    white-space: nowrap;
-}
-
-.sr-only {
-    clip: rect(0 0 0 0); 
-    clip-path: inset(50%);
-    height: 1px;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap; 
-    width: 1px;
-}
-
 .section {
     position: relative;
     margin: 0 auto;
     z-index: 2;
+
+    padding: 0 0.5rem 1.5rem;
+    padding-left: mixins.fluid(0.5rem, 1rem, 'default', 'xs');
+    padding-right: mixins.fluid(0.5rem, 1rem, 'default', 'xs');
+
+    @media (min-width: variables.$breakpoint-xs) {
+        padding: 0 1rem 1.5rem;
+    }
+}
+
+.button-list {
+    gap: 0.5rem;
+}
+
+.no-wrap {
+    white-space: nowrap;
 }

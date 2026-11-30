@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { gsap, Flip } from "../../utils/gsap-flip";
 
 // models
@@ -13,24 +13,6 @@ import { experimentsData, filtersData } from "./experiment-data";
 const Lab = () => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [activeFilter, setActiveFilter] = useState("All");
-    //const [loadThumbails, setLoadThumbnails] = useState(false);
-    //const [animateIn, setAnimateIn] = useState(true);
-
-    useEffect(() => {
-        const element = containerRef.current;
-        if (!element) return;
-
-        const observer = new IntersectionObserver(([entry], obs) => {
-            if (entry.isIntersecting) {
-                //setLoadThumbnails(true);
-                obs.disconnect();
-            }
-        });
-
-        observer.observe(element);
-
-        return () => observer.disconnect();
-    }, []);
 
     const handleFilter = (type: string) => {
         if (type === activeFilter) return;
@@ -40,10 +22,6 @@ const Lab = () => {
         const prevHeight = container.offsetHeight;
         const state = Flip.getState(".experiment");
         setActiveFilter(type);
-
-        // remove wobble
-        //const rect = container.getBoundingClientRect();
-        //if (rect.top < window.innerHeight * 0.6) setAnimateIn(false);
 
         requestAnimationFrame(() => {
             const newHeight = container.scrollHeight;
@@ -55,13 +33,6 @@ const Lab = () => {
                 ease: "power2.inOut",
                 onComplete: () => {
                     container.style.height = "auto";
-
-                    // restore animation
-                    //requestAnimationFrame(() => {
-                    //    requestAnimationFrame(() => {
-                    //        setAnimateIn(true);
-                    //    });
-                    //});
                 },
             });
 
@@ -89,19 +60,19 @@ const Lab = () => {
     };
 
     return (
-        <section className="section lab-section">
-            <div className="xs-panel sm-panel" ref={containerRef}>
-                <div className="lab-filters">
-                    <div className="button-list">
-                        {filtersData.map((x) => (
-                            <button key={x.key} onClick={() => handleFilter(x.key)} className={activeFilter === x.key ? "button active" : "button"}>
-                                {x.icon ? <x.icon /> : null}
-                                {x.text}
-                            </button>
-                        ))}
-                    </div>
+        <section className="section">
+            <div className="lab-filters">
+                <div className="button-list">
+                    {filtersData.map((x) => (
+                        <button key={x.key} onClick={() => handleFilter(x.key)} className={activeFilter === x.key ? "button active" : "button"}>
+                            {x.icon ? <x.icon /> : null}
+                            {x.text}
+                        </button>
+                    ))}
                 </div>
+            </div>
 
+            <div ref={containerRef}>
                 <ul className="lab-grid">
                     {experimentsData.map((x) => (
                         <LabExperiment key={x.title} experiment={x} visible={isVisible(x)} />
