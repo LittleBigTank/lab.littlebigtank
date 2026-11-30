@@ -22,6 +22,8 @@ const LabExperiment = ({ experiment, visible }: LabExperimentProps) => {
         >
             <a
                 href={experiment.url}
+                target={experiment.url.startsWith("http") ? "_blank" : "_self"}
+                rel="noopener noreferrer"
                 className={experiment.bgStyle}
                 style={
                     {
