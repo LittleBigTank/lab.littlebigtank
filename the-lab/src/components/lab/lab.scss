@@ -26,6 +26,31 @@
     }
 }
 
+.section-collection {
+    max-width: 900px;
+
+    .lab-grid {
+        border-top: solid 1px var(--col-text);
+        padding-top: 2rem;
+    }
+}
+
+.collection-introduction {
+    max-width: 660px;
+    text-align: left;
+    padding: 0 0.5rem 1rem;
+
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    p {
+        line-height: 1.65rem;
+        margin-bottom: 1rem;
+    }
+}
+
 .lab-grid {
     display: grid;
     min-width: 280px;

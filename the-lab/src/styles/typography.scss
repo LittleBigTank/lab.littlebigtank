@@ -21,13 +21,17 @@ body {
     font-family: "Inter", sans-serif;
 }
 
-h1 {
+h1,
+h2 {
     font-family: "Comfortaa", sans-serif;
     font-optical-sizing: auto;
     font-weight: 700;
     font-style: normal;
-    font-size: clamp(2.8rem, 10vw, 6rem);
     line-height: 1.125;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 10vw, 6rem);
     margin: 0;
 
     span {

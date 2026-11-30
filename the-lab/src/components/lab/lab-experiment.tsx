@@ -4,12 +4,13 @@ import type { Experiment } from "../../models/experiment";
 // data
 import { filterIconMap } from "./experiment-data";
 
-interface LabExperimentProps {
+interface Props {
     experiment: Experiment;
     visible: boolean;
+    showIcons: boolean;
 }
 
-const LabExperiment = ({ experiment, visible }: LabExperimentProps) => {
+const LabExperiment = ({ experiment, visible, showIcons }: Props) => {
     return (
         <li
             className="experiment"
@@ -33,12 +34,14 @@ const LabExperiment = ({ experiment, visible }: LabExperimentProps) => {
             >
                 <span>{experiment.title}</span>
 
-                <div className="icons">
-                    {experiment.types.map((type) => {
-                        const Icon = filterIconMap[type];
-                        return Icon ? <Icon key={type} /> : null;
-                    })}
-                </div>
+                {showIcons && (
+                    <div className="icons">
+                        {experiment.types.map((type) => {
+                            const Icon = filterIconMap[type];
+                            return Icon ? <Icon key={type} /> : null;
+                        })}
+                    </div>
+                )}
             </a>
         </li>
     );
