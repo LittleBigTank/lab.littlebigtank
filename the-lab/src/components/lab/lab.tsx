@@ -73,7 +73,7 @@ const Lab = () => {
             </div>
 
             <div ref={containerRef}>
-                <ul className="lab-grid">
+                <ul className="lab-grid lab-grid__full-list">
                     {experimentsData.map((x) => (
                         <LabExperiment key={x.id} experiment={x} visible={isVisible(x)} showIcons={true} />
                     ))}

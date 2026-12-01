@@ -73,6 +73,29 @@ main {
     }
 }
 
+.section__collection {
+    max-width: 900px;
+
+    hr {
+        margin: 1rem 0 1.5rem;
+        margin: mixins.fluid(1rem, 1.5rem, 'default', 'xs') 0 mixins.fluid(1.5rem, 2rem, 'default', 'xs');
+
+        @media (min-width: variables.$breakpoint-sm) {
+            margin: mixins.fluid(1.5rem, 2rem, 'sm', 'md') 0 mixins.fluid(2rem, 2.5rem, 'sm', 'md');
+        }
+
+        @media (min-width: variables.$breakpoint-md) {
+            margin: 2rem 0 2.5rem;
+        }
+    }
+}
+
+hr {
+    height: 1px;
+    background: #d0d0d0;
+    border: none;
+}
+
 .button-list {
     gap: 0.5rem;
 }

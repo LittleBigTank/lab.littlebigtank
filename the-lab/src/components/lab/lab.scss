@@ -26,19 +26,26 @@
     }
 }
 
-.section-collection {
-    max-width: 900px;
-
-    .lab-grid {
-        border-top: solid 1px var(--col-text);
-        padding-top: 2rem;
-    }
-}
-
 .collection-introduction {
-    max-width: 660px;
+    min-width: 300px;
     text-align: left;
-    padding: 0 0.5rem 1rem;
+    padding: 1rem 0 0;
+
+    @media (min-width: variables.$breakpoint-md2) {
+        padding: 1rem mixins.fluid(0rem, 1rem, 'md2', 'lg') 0;
+    }
+
+    @media (min-width: variables.$breakpoint-lg) {
+        padding: 1rem 1rem 0;
+    }
+
+    div {
+        max-width: 500px; //660px;
+
+        @media (min-width: variables.$breakpoint-sm) {
+            max-width: mixins.fluid(500px, 660px, 'sm', 'md');
+        }
+    }
 
     h2 {
         font-size: 1.5rem;
@@ -48,6 +55,7 @@
     p {
         line-height: 1.65rem;
         margin-bottom: 1rem;
+        text-wrap: pretty;
     }
 }
 
@@ -60,29 +68,6 @@
     gap: 1rem;
     padding: 0;
     margin: 0 auto;
-
-    @media (min-width: variables.$breakpoint-sm) {
-        grid-template-columns: repeat(2, 1fr);
-        gap: mixins.fluid(1rem, 1.25rem, 'sm', 'md2');
-        padding: 0 mixins.fluid(0rem, 0.25rem, 'sm', 'md2');
-    }
-
-    @media (min-width: variables.$breakpoint-md2) {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
-        gap: mixins.fluid(1.25rem, 1.5rem, 'md2', 'xl2');
-        padding: 0 mixins.fluid(0.25rem, 0.5rem, 'sm', 'md2');
-    }
-
-    @media (min-width: variables.$breakpoint-xl2) {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.5rem;
-        padding: 0 0.5rem;
-    }
-
-    @media (min-width: variables.$breakpoint-xl4) {
-        grid-template-columns: repeat(5, 1fr);
-    }
 
     li a {
         position: relative;
@@ -178,5 +163,45 @@
             height: 1.2em;
             flex-shrink: 0;
         }
+    }
+}
+
+.lab-grid__full-list {
+    @media (min-width: variables.$breakpoint-sm) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: mixins.fluid(1rem, 1.25rem, 'sm', 'md2');
+        padding: 0 mixins.fluid(0rem, 0.25rem, 'sm', 'md2');
+    }
+
+    @media (min-width: variables.$breakpoint-md2) {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        gap: mixins.fluid(1.25rem, 1.5rem, 'md2', 'xl2');
+        padding: 0 mixins.fluid(0.25rem, 0.5rem, 'sm', 'md2');
+    }
+
+    @media (min-width: variables.$breakpoint-xl2) {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        padding: 0 0.5rem;
+    }
+
+    @media (min-width: variables.$breakpoint-xl4) {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.lab-grid__collection {
+    @media (min-width: variables.$breakpoint-md) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (min-width: variables.$breakpoint-md2) {
+        padding: 0 mixins.fluid(0rem, 1rem, 'md2', 'lg');
+    }
+
+    @media (min-width: variables.$breakpoint-lg) {
+        padding: 0 1rem;
     }
 }
