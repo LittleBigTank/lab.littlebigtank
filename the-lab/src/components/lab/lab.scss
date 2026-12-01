@@ -28,22 +28,24 @@
 
 .collection-introduction {
     min-width: 300px;
-    text-align: left;
-    padding: 1rem 0 0;
+    padding: 0;
 
-    @media (min-width: variables.$breakpoint-md2) {
-        padding: 1rem mixins.fluid(0rem, 1rem, 'md2', 'lg') 0;
+    @media (min-width: variables.$breakpoint-xs) {
+        padding: mixins.fluid(0rem, 1rem, 'xs', 'sm') mixins.fluid(0rem, 1rem, 'xs', 'sm') 0;
     }
 
-    @media (min-width: variables.$breakpoint-lg) {
+    @media (min-width: variables.$breakpoint-sm) {
+        text-align: left;
         padding: 1rem 1rem 0;
     }
 
     div {
-        max-width: 500px; //660px;
+        margin: 0 auto;
 
         @media (min-width: variables.$breakpoint-sm) {
+            max-width: 500px;
             max-width: mixins.fluid(500px, 660px, 'sm', 'md');
+            margin: 0;
         }
     }
 
@@ -192,16 +194,13 @@
 }
 
 .lab-grid__collection {
-    @media (min-width: variables.$breakpoint-md) {
+    @media (min-width: variables.$breakpoint-xs) {
+        padding: 0 mixins.fluid(0rem, 1rem, 'xs', 'sm');
+    }
+
+    @media (min-width: variables.$breakpoint-sm) {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
-    }
-
-    @media (min-width: variables.$breakpoint-md2) {
-        padding: 0 mixins.fluid(0rem, 1rem, 'md2', 'lg');
-    }
-
-    @media (min-width: variables.$breakpoint-lg) {
         padding: 0 1rem;
     }
 }
