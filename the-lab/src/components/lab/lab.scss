@@ -89,13 +89,12 @@
         transition: all 0.2s linear;
         @include blurred-background;
 
-        &.cover { background-size: cover; }
-        &.repeat { background-repeat: repeat-x; }
-
         &.black { background-color: #000; }
         &.grey-border { background-color: #fff; border: solid 1px #d0d0d0; }
 
         &.bg-3d-viewer { background-color: #ccc; }
+        &.autumn { background-color: #204886; background-repeat: repeat-x; }
+        &.competition-poc { background-color: #4488EA; background-size: cover; }
         &.dandelion { background: var(--bg) no-repeat center / contain, linear-gradient(#244A88, #2D5794); }
         &.dice {
             background: var(--bg) no-repeat center / contain,
@@ -104,20 +103,24 @@
         }
         &.disco-light { background: var(--bg) no-repeat center / contain, linear-gradient(#161616, #1E1E1E); }
         &.flip-board { background-color: #1F1F1F; }
+        &.groundhog-day-radio { background-color: #010208; background-size: cover; }
         &.jukebox { background-color: #f9f9f9; border: solid 1px #d0d0d0; }
-        &.rain { background-size: cover; border: solid 1px #d0d0d0; }
+        &.rain { background-color: #f0f0f0; background-size: cover; border: solid 1px #d0d0d0; }
         &.space-invaders {
+            background-color: #F90000;
             background-image: var(--bg), url(/images/experiments/space-invaders-bg.gif);
             background-position: center center, center center;
             background-size: contain, auto;
             background-repeat: no-repeat, repeat;
         }
-        &.shaun-of-the-dead { 
+        &.shaun-of-the-dead {
+            background-color: #941D1E;
             background-image: var(--bg), url(/images/experiments/shaun-of-the-dead-bg.webp);
             background-position: center center, center center;
             background-size: contain, 100% contain;
             background-repeat: no-repeat, repeat;
         }
+        &.snow { background-color: #080B1A; background-repeat: repeat-x; }
         &.swingers { background-color: #FFA831; }
 
         span {
