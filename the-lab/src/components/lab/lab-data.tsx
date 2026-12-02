@@ -87,7 +87,8 @@ const collectionsData: Collection[] = [
         description: `<p>Movies used to have elaborate promotional websites, built to capture the atmosphere of a film and invite you into its world.</p>
             <p>Over time trailers, descriptions, cast lists and promotional snippets scattered across larger platforms. Creativity was lost for convenience.</p>
             <p>A movie poster is more than an advertisement. It's a carefully considered piece of artwork, often capturing the entire spirit of a film in a single image.</p>
-            <p>This collection explores what happens when the artwork and ideas behind cinema become the starting point for something digital: responsive compositions and interactive experiences that give familiar worlds room to breathe, move and live beyond the printed page.</p>`,
+            <p>This collection explores what happens when the artwork and ideas behind cinema become the starting point for something digital: responsive compositions and interactive experiences that give familiar worlds room to breathe, move and live beyond the printed page.</p>
+            <p class='text-small'>Note: For the best experience, resize your viewport to see how each piece responds at different sizes.</p>`,
         experiments: ["shaun-of-the-dead", "swingers", "groundhog-day-radio"],
     },
 ];

@@ -8,7 +8,7 @@ import type { Experiment } from "../../models/experiment";
 import LabExperiment from "./lab-experiment";
 
 // data
-import { experimentsData, filtersData } from "./experiment-data";
+import { experimentsData, filtersData } from "./lab-data";
 
 const Lab = () => {
     const containerRef = useRef<HTMLDivElement>(null);

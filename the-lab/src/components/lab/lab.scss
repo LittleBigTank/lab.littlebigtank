@@ -55,9 +55,14 @@
     }
 
     p {
-        line-height: 1.65rem;
+        line-height: 1.65em;
         margin-bottom: 1rem;
         text-wrap: pretty;
+
+        &.text-small {
+            font-size: 0.75rem;
+            line-height: 1.5em;
+        }
     }
 }
 

@@ -1,5 +1,5 @@
 // data
-import { collectionsData } from "../lab/experiment-data";
+import { collectionsData } from "../lab/lab-data";
 
 // components
 import Lab from "../lab/lab";

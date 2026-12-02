@@ -2,7 +2,7 @@
 import type { Experiment } from "../../models/experiment";
 
 // data
-import { filterIconMap } from "./experiment-data";
+import { filterIconMap } from "./lab-data";
 
 interface Props {
     experiment: Experiment;

@@ -1,6 +1,6 @@
 // models
 import { Collection } from "../../models/collection";
-import { experimentsData } from "./experiment-data";
+import { experimentsData } from "./lab-data";
 
 // components
 import LabExperiment from "./lab-experiment";
