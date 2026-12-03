@@ -6,10 +6,11 @@ import { useFontsReady } from "../../hooks/useFontsReady";
 import { usePageReady } from "../../hooks/usePageReady";
 
 // components
-import Lab from "../lab/lab";
 import Header from "../header/header";
 import Footer from "../footer/footer";
+import Lab from "../lab/lab";
 import LabCollection from "../lab/lab-collection";
+import Loader from "../loader/loader";
 
 const Page = () => {
     const params = new URLSearchParams(window.location.search);
@@ -17,14 +18,15 @@ const Page = () => {
     const collection = collectionId ? collectionsData.find((x) => x.id.toLowerCase() === collectionId.toLowerCase()) : null;
     const fontsReady = useFontsReady();
     const pageReady = usePageReady();
-    const loadLabImages = fontsReady && pageReady;
+    const isPageReady = fontsReady && pageReady;
 
     return (
-        <div className={`site ${fontsReady ? "fonts-loaded" : ""}`.trim()}>
+        <div className={`site ${isPageReady ? "page-ready" : ""}`.trim()}>
+            <Loader />
             <Header />
             <main>
-                {collection && <LabCollection collection={collection} loadLabImages={loadLabImages} />}
-                {!collection && <Lab loadLabImages={loadLabImages} />}
+                {collection && <LabCollection collection={collection} loadLabImages={isPageReady} />}
+                {!collection && <Lab loadLabImages={isPageReady} />}
             </main>
             <Footer />
         </div>

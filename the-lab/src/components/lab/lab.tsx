@@ -64,7 +64,7 @@ const Lab = ({ loadLabImages }: Props) => {
     };
 
     return (
-        <section className="section">
+        <section className="section section-lab">
             <div className="lab-filters button-list">
                 {filtersData.map((x) => (
                     <button key={x.key} onClick={() => handleFilter(x.key)} className={activeFilter === x.key ? "button active" : "button"}>

@@ -1,0 +1,66 @@
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+header,
+.lab-filters,
+.collection-introduction,
+.section__collection hr,
+.lab-grid {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.page-ready {
+    .loader-wrapper {
+        animation: fadeOut 200ms ease 0ms forwards;
+    }
+
+    header,
+    .lab-filters,
+    .collection-introduction,
+    .section__collection hr,
+    .lab-grid {
+        animation: fadeUp 400ms ease 100ms forwards;
+    }
+    
+    .lab-filters,
+    .collection-introduction {
+        animation-delay: 300ms;
+    }
+
+    .section__collection hr {
+        animation-delay: 400ms;
+    }
+
+    .lab-grid {
+        animation-delay: 500ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header,
+    .lab-filters,
+    .collection-introduction,
+    .section__collection hr,
+    .lab-grid {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .page-ready .loader-wrapper {
+        animation: none;
+        visibility: hidden;
+    }
+}
