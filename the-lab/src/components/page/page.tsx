@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 // data
 import { collectionsData } from "../lab/lab-data";
 
@@ -19,6 +21,14 @@ const Page = () => {
     const fontsReady = useFontsReady();
     const pageReady = usePageReady();
     const isPageReady = fontsReady && pageReady;
+
+    useEffect(() => {
+        window.gtag?.("event", "page_view", {
+            page_title: document.title,
+            page_location: window.location.href,
+            page_path: window.location.pathname + window.location.search,
+        });
+    }, [collection]);
 
     return (
         <div className={`site ${isPageReady ? "page-ready" : ""}`.trim()}>
