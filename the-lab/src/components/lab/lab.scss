@@ -1,20 +1,7 @@
 @use "../../styles/variables";
 @use "../../styles/mixins";
 
-@mixin blurred-background {
-    &:before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: inherit;
-        filter: blur(0.625rem);
-        z-index: -1;
-        border-radius: inherit;
-    }
-}
-
 .lab-filters {
-    min-width: 280px;
     margin-bottom: 1.5rem;
 
     @media (min-width: variables.$breakpoint-md) {
@@ -27,7 +14,6 @@
 }
 
 .collection-introduction {
-    min-width: 300px;
     padding: 0;
 
     @media (min-width: variables.$breakpoint-xs) {
@@ -68,13 +54,21 @@
 
 .lab-grid {
     display: grid;
-    min-width: 280px;
     max-width: 2000px;
     grid-template-columns: 1fr;
     list-style-type: none;
     gap: 1rem;
     padding: 0;
     margin: 0 auto;
+
+    .experiment {
+        opacity: 0;
+        transition: opacity 2s linear;
+
+        &.is-visible {
+            opacity: 1;
+        }
+    }
 
     li a {
         position: relative;
@@ -84,44 +78,125 @@
         min-width: 100%;
         color: #666;
         text-decoration: none;
-        background: var(--bg) no-repeat center / contain;
         border-radius: 0.5rem;
         transition: all 0.2s linear;
-        @include blurred-background;
 
-        &.black { background-color: #000; }
-        &.grey-border { background-color: #fff; border: solid 1px #d0d0d0; }
-
-        &.bg-3d-viewer { background-color: #ccc; }
-        &.autumn { background-color: #204886; background-repeat: repeat-x; }
-        &.competition-poc { background-color: #4488EA; background-size: cover; }
-        &.dandelion { background: var(--bg) no-repeat center / contain, linear-gradient(#244A88, #2D5794); }
-        &.dice {
-            background: var(--bg) no-repeat center / contain,
-                linear-gradient(to bottom, #19311B, #142914) left / 50% 100% no-repeat,
-                linear-gradient(to bottom, #102010, #0B160B) right / 50% 100% no-repeat;
+        &:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            filter: blur(0.625rem);
+            z-index: -1;
+            border-radius: inherit;
         }
-        &.disco-light { background: var(--bg) no-repeat center / contain, linear-gradient(#161616, #1E1E1E); }
-        &.flip-board { background-color: #1F1F1F; }
-        &.groundhog-day-radio { background-color: #010208; background-size: cover; }
-        &.jukebox { background-color: #f9f9f9; border: solid 1px #d0d0d0; }
-        &.rain { background-color: #f0f0f0; background-size: cover; border: solid 1px #d0d0d0; }
+
+        &.black {
+            background: #000;
+            .experiment-bg { background-color: #000; }
+        }
+        &.grey-border {
+            background: #fff;
+            .experiment-bg { background-color: #fff; border: solid 1px #d0d0d0; }
+        }
+
+        &.bg-3d-viewer {
+            background: #ccc;
+            .experiment-bg { background-color: #ccc; }
+        }
+        &.autumn {
+            background: #204886;
+            .experiment-bg { background-color: #204886; background-repeat: repeat-x; }
+        }
+        &.competition-poc {
+            background: radial-gradient(at 0% 0%, #0A4DD3 0%, transparent 55%),
+                radial-gradient(at 0% 100%, #D6F0E9 0%, transparent 55%),
+                radial-gradient(at 100% 0%, #A7C3FE 0%, transparent 55%),
+                radial-gradient(at 100% 50%, #9BE258 0%, transparent 55%),
+                radial-gradient(at 100% 100%, #E9E5D9 0%, transparent 55%),
+                #ECFFFD;
+            .experiment-bg { background-size: cover; }
+        }
+        &.dandelion {
+            background: linear-gradient(#244A88, #2D5794);
+            .experiment-bg { background: var(--bg) no-repeat center / contain, linear-gradient(#244A88, #2D5794); }
+        }
+        &.dice {
+            background: linear-gradient(to right, #19311B 0%, #142914 35%, #102010 65%, #0B160B 100%);
+            .experiment-bg {
+                background: var(--bg) no-repeat center / contain,
+                    linear-gradient(to bottom, #19311B, #142914) left / 50% 100% no-repeat,
+                    linear-gradient(to bottom, #102010, #0B160B) right / 50% 100% no-repeat;
+            }
+        }
+        &.disco-light {
+            background: linear-gradient(#161616, #1E1E1E);
+            .experiment-bg { background: var(--bg) no-repeat center / contain, linear-gradient(#161616, #1E1E1E); }
+        }
+        &.flip-board {
+            background: #1F1F1F;
+            .experiment-bg { background-color: #1F1F1F; }
+        }
+        &.groundhog-day-radio {
+            background: #010208;
+            .experiment-bg { background-color: #010208; background-size: cover; }
+        }
+        &.jukebox {
+            background: #f9f9f9;
+            .experiment-bg { background-color: #f9f9f9; border: solid 1px #d0d0d0; }
+        }
+        &.rain {
+            background: #f0f0f0;
+            .experiment-bg { background-color: #f0f0f0; background-size: cover; border: solid 1px #d0d0d0; }
+        }
         &.space-invaders {
             background-color: #F90000;
-            background-image: var(--bg), url(/images/experiments/space-invaders-bg.gif);
-            background-position: center center, center center;
-            background-size: contain, auto;
-            background-repeat: no-repeat, repeat;
+            background-image: url(/images/experiments/space-invaders-bg.gif);
+            background-position: center center;
+            background-size: auto;
+            background-repeat: repeat;
+
+            .experiment-bg {
+                background-color: #F90000;
+                background-image: var(--bg), url(/images/experiments/space-invaders-bg.gif);
+                background-position: center center, center center;
+                background-size: contain, auto;
+                background-repeat: no-repeat, repeat;
+            }
         }
         &.shaun-of-the-dead {
-            background-color: #941D1E;
-            background-image: var(--bg), url(/images/experiments/shaun-of-the-dead-bg.webp);
-            background-position: center center, center center;
-            background-size: contain, 100% contain;
-            background-repeat: no-repeat, repeat;
+            background: linear-gradient(to bottom, #C1262B 0%, #691717 100%);
+
+            .experiment-bg {
+                background-color: #941D1E;
+                background-image: var(--bg), url(/images/experiments/shaun-of-the-dead-bg.webp);
+                background-position: center center, center center;
+                background-size: contain, contain;
+                background-repeat: no-repeat, repeat;
+            }
         }
-        &.snow { background-color: #080B1A; background-repeat: repeat-x; }
-        &.swingers { background-color: #FFA831; }
+        &.snow {
+            background: #080B1A;
+            .experiment-bg { background-color: #080B1A; background-repeat: repeat-x; }
+        }
+        &.swingers {
+            background-color: #FFA831;
+            .experiment-bg { background-color: #FFA831; }
+        }
+
+        .experiment-bg {
+            position: absolute;
+            inset: 0;
+            background: var(--bg) no-repeat center / contain;
+            z-index: 1;
+            border-radius: inherit;
+            transition: opacity 500ms ease, filter 300ms ease;
+            opacity: 0;
+
+            &.loaded {
+                opacity: 1;
+            }
+        }
 
         span {
             position: relative;
@@ -144,8 +219,8 @@
             transform: scale(1.05);
             outline: 0;
 
-            &:before {
-                z-index: 2;
+            .experiment-bg {
+                filter: blur(0.625rem);
             }
 
             span {

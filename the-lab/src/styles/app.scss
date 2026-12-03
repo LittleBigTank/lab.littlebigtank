@@ -50,8 +50,13 @@ body {
 }
 
 #root {
+    min-height: 100vh;
+}
+
+.site {
     display: flex;
     flex-direction: column;
+    min-width: 300px;
     min-height: 100vh;
 }
 
@@ -94,10 +99,6 @@ hr {
     height: 1px;
     background: #d0d0d0;
     border: none;
-}
-
-.button-list {
-    gap: 0.5rem;
 }
 
 .no-wrap {

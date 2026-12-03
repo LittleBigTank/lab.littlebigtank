@@ -10,7 +10,11 @@ import LabExperiment from "./lab-experiment";
 // data
 import { experimentsData, filtersData } from "./lab-data";
 
-const Lab = () => {
+interface Props {
+    loadLabImages: boolean;
+}
+
+const Lab = ({ loadLabImages }: Props) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [activeFilter, setActiveFilter] = useState("All");
 
@@ -61,21 +65,19 @@ const Lab = () => {
 
     return (
         <section className="section">
-            <div className="lab-filters">
-                <div className="button-list">
-                    {filtersData.map((x) => (
-                        <button key={x.key} onClick={() => handleFilter(x.key)} className={activeFilter === x.key ? "button active" : "button"}>
-                            {x.icon ? <x.icon /> : null}
-                            {x.text}
-                        </button>
-                    ))}
-                </div>
+            <div className="lab-filters button-list">
+                {filtersData.map((x) => (
+                    <button key={x.key} onClick={() => handleFilter(x.key)} className={activeFilter === x.key ? "button active" : "button"}>
+                        {x.icon ? <x.icon /> : null}
+                        {x.text}
+                    </button>
+                ))}
             </div>
 
             <div ref={containerRef}>
                 <ul className="lab-grid lab-grid__full-list">
                     {experimentsData.map((x) => (
-                        <LabExperiment key={x.id} experiment={x} visible={isVisible(x)} showIcons={true} />
+                        <LabExperiment key={x.id} experiment={x} visible={isVisible(x)} showIcons={true} loadLabImages={loadLabImages} />
                     ))}
                 </ul>
             </div>
