@@ -80,7 +80,6 @@ const LabExperiment = ({ experiment, visible, showIcons, loadLabImages }: Props)
             style={{
                 display: visible ? "block" : "none",
             }}
-            tabIndex={0}
         >
             <a href={experiment.url} target={experiment.url.startsWith("http") ? "_blank" : "_self"} rel="noopener noreferrer" className={experiment.bgStyle}>
                 <div
