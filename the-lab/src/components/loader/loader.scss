@@ -9,30 +9,60 @@
 
     .loader {
         position: relative;
-        width: 160px;
+        width: 140px;
         aspect-ratio: 1;
-        border-radius: 50%;
-        border: 20px solid #0000;
-        border-right-color: rgba(51, 51, 51, 0.7);
-        animation: loaderFrames 1.5s infinite linear;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: growIn 500ms ease-out forwards;
 
-        &:before,
-        &:after {
-            content: "";
+        .loader-logo {
             position: absolute;
-            inset: -20px;
-            border-radius: inherit;
-            border: inherit;
-            animation: inherit;
-            animation-duration: 3s;
+            top: 50%;
+            left: 50%;
+            transform: translate3d(-50%, -50%, 0);
+            width: 116px;
+            height: 116px;
+            object-fit: contain;
+            color: var(--col-accent);
+            margin-top: -9px;
+            margin-left: 5px;
         }
 
-        &:after {
-            animation-duration: 6s;
+        .loader-ring {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            color: #999;
+            overflow: visible;
+
+            transform-origin: center;
+            animation: loaderFrames linear infinite;
+            animation-delay: 500ms;
+
+            &.stopped {
+                animation: none;
+                transform: rotate(0deg);
+            }
         }
     }
 }
 
+@keyframes growIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1.5);
+  }
+}
+
 @keyframes loaderFrames {
-    100% { rotate: 360deg }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 // data
 import { collectionsData } from "../lab/lab-data";
@@ -20,7 +20,9 @@ const Page = () => {
     const collection = collectionId ? collectionsData.find((x) => x.id.toLowerCase() === collectionId.toLowerCase()) : null;
     const fontsReady = useFontsReady();
     const pageReady = usePageReady();
-    const isPageReady = fontsReady && pageReady;
+    const isPageReady = false; //fontsReady && pageReady;
+
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         window.gtag?.("event", "page_view", {
@@ -32,7 +34,7 @@ const Page = () => {
 
     return (
         <div className={`site ${isPageReady ? "page-ready" : ""}`.trim()}>
-            <Loader />
+            <Loader active={isLoading} />
             <Header />
             <main>
                 {collection && <LabCollection collection={collection} loadLabImages={isPageReady} />}
