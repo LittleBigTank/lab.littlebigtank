@@ -14,7 +14,6 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        animation: growIn 500ms ease-out forwards;
 
         .loader-logo {
             position: absolute;
@@ -46,15 +45,6 @@
             }
         }
     }
-}
-
-@keyframes growIn {
-  from {
-    transform: scale(0);
-  }
-  to {
-    transform: scale(1.5);
-  }
 }
 
 @keyframes loaderFrames {

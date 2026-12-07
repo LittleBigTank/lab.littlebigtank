@@ -18,11 +18,11 @@ const Page = () => {
     const params = new URLSearchParams(window.location.search);
     const collectionId = params.get("collection");
     const collection = collectionId ? collectionsData.find((x) => x.id.toLowerCase() === collectionId.toLowerCase()) : null;
+
     const fontsReady = useFontsReady();
     const pageReady = usePageReady();
-    const isPageReady = false; //fontsReady && pageReady;
-
-    const [isLoading, setIsLoading] = useState(true);
+    const isPageReady = fontsReady && pageReady;
+    const [showPage, setShowPage] = useState(false);
 
     useEffect(() => {
         window.gtag?.("event", "page_view", {
@@ -33,8 +33,8 @@ const Page = () => {
     }, [collection]);
 
     return (
-        <div className={`site ${isPageReady ? "page-ready" : ""}`.trim()}>
-            <Loader active={isLoading} />
+        <div className={`site ${showPage ? "page-ready" : ""}`}>
+            <Loader active={!isPageReady} onComplete={() => setShowPage(true)} />
             <Header />
             <main>
                 {collection && <LabCollection collection={collection} loadLabImages={isPageReady} />}

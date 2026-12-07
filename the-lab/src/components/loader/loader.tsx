@@ -5,6 +5,7 @@ import TankLogoIcon from "../../assets/tank-logo.svg?react";
 
 interface Props {
     active: boolean;
+    onComplete: () => void;
 }
 
 const rings = [
@@ -13,27 +14,46 @@ const rings = [
     { radius: 75, duration: 2.1, gapStart: 35, gapEnd: 59, taper1X: 131.5, taper1Y: 31, taper2X: 133, taper2Y: 25, taper3X: 136, taper3Y: 28 },
 ];
 
-const Loader = ({ active }: Props) => {
+const Loader = ({ active, onComplete }: Props) => {
     const [stopped, setStopped] = useState<boolean[]>(Array(rings.length).fill(false));
+    const [exiting, setExiting] = useState(false);
 
     useEffect(() => {
         if (active) {
             setStopped(Array(rings.length).fill(false));
+            setExiting(false);
         }
     }, [active]);
 
+    // delay on exit
+    useEffect(() => {
+        if (active || !stopped.every(Boolean) || exiting) return;
+
+        const timeout = window.setTimeout(() => {
+            setExiting(true);
+        }, 500);
+
+        return () => window.clearTimeout(timeout);
+    }, [active, stopped, exiting]);
+
+    // ring completes a rotation
     const handleIteration = (index: number) => {
-        if (!active) {
-            setStopped((prev) => {
-                const next = [...prev];
-                next[index] = true;
-                return next;
-            });
-        }
+        if (active || stopped[index]) return;
+
+        setStopped((prev) => {
+            const next = [...prev];
+            next[index] = true;
+            return next;
+        });
+    };
+
+    // once animated off
+    const handleAnimationEnd = (event: React.AnimationEvent<HTMLDivElement>) => {
+        if (event.target === event.currentTarget && event.animationName === "loaderExit") onComplete();
     };
 
     return (
-        <div className="loader-wrapper">
+        <div className={`loader-wrapper ${exiting ? "exiting" : ""}`} onAnimationEnd={handleAnimationEnd}>
             <div className="loader">
                 <TankLogoIcon className="loader-logo" />
 
@@ -43,7 +63,7 @@ const Loader = ({ active }: Props) => {
 
                     const gapLength = circumference * (gapAngle / 360);
                     const visibleLength = circumference - gapLength;
-                    const rotation = ring.gapStart - 90 - (360 - gapAngle); // logo position
+                    const rotation = ring.gapStart - 90 - (360 - gapAngle);
 
                     return (
                         <svg
