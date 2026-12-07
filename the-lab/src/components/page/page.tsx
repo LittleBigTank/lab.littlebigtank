@@ -35,7 +35,7 @@ const Page = () => {
     return (
         <div className={`site ${showPage ? "page-ready" : ""}`}>
             <Loader active={!isPageReady} onComplete={() => setShowPage(true)} />
-            <Header />
+            <Header includeLink={!!collection} />
             <main>
                 {collection && <LabCollection collection={collection} loadLabImages={isPageReady} />}
                 {!collection && <Lab loadLabImages={isPageReady} />}

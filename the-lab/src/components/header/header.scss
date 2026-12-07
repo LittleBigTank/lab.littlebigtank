@@ -11,20 +11,27 @@ header {
     margin: 0 auto;
     z-index: 2;
 
-    a {
+    .logo-link {
         display: flex;
         align-items: center;
         justify-content: center;
         border: solid 2px transparent;
         border-radius: 50%;
         padding: 2px;
+        transition: border 0.2s linear;
 
         &:hover,
         &:focus-visible {
             border: solid 2px var(--col-accent);
             outline: 0;
-            transition: border 0.2s linear;
         }
+    }
+
+    .no-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
     }
 
     img {
@@ -32,15 +39,39 @@ header {
         object-fit: contain;
     }
 
+    div {
+        text-align: left;
+    }
+
     h1 {
         font-family: "Comfortaa", sans-serif;
-        font-size: 2.5rem;
+        font-size: 2rem;
         font-weight: 700;
         letter-spacing: -0.04em;
         line-height: 1em;
-        padding: 0 2px;
         margin: 0.125em 0 0;
     }
+
+    p {
+        font-size: 0.5rem;
+        padding-left: 1.25em;
+        line-height: 1em;
+        margin-top: -2px;
+
+        a {
+            color: var(--col-text);
+            text-decoration: none;
+            transition: color 0.2s linear;
+
+            &:hover,
+            &:focus-visible {
+                outline: none;
+                color: var(--col-accent);
+                text-decoration: underline;
+            }
+        }
+    }
+
 
     @media (min-width: variables.$breakpoint-md) {
         img {
@@ -48,7 +79,7 @@ header {
         }
 
         h1 {
-            font-size: mixins.fluid(2.5rem, 3rem, 'md', 'lg');
+            font-size: mixins.fluid(2rem, 2.5rem, 'md', 'lg');
         }
     }
 
@@ -58,7 +89,7 @@ header {
         }
 
         h1 {
-            font-size: 3rem;
+            font-size: 2.5rem;
         }
     } 
 }

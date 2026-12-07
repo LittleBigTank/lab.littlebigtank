@@ -1,10 +1,31 @@
-const Header = () => {
+interface Props {
+    includeLink: boolean;
+}
+
+const Header = ({ includeLink }: Props) => {
     return (
         <header>
-            <a href="https://littlebigtank.com/" target="_blank" rel="noopener noreferrer">
-                <img src="/logo.png" alt="Little Big Tank" width="56" height="56" />
-            </a>
-            <h1>The Lab</h1>
+            {includeLink && (
+                <a href="https://lab.littlebigtank.com/" className="logo-link">
+                    <img src="/logo.png" alt="Little Big Tank" width="56" height="56" />
+                </a>
+            )}
+
+            {!includeLink && (
+                <span className="no-link">
+                    <img src="/logo.png" alt="Little Big Tank" width="56" height="56" />
+                </span>
+            )}
+
+            <div>
+                <h1>The Lab</h1>
+                <p>
+                    by{" "}
+                    <a href="https://littlebigtank.com/" target="_blank" rel="noopener noreferrer">
+                        Little Big Tank
+                    </a>
+                </p>
+            </div>
         </header>
     );
 };
