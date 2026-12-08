@@ -14,16 +14,19 @@ import Lab from "../lab/lab";
 import LabCollection from "../lab/lab-collection";
 import Loader from "../loader/loader";
 
-const Page = () => {
-    const params = new URLSearchParams(window.location.search);
-    const collectionId = params.get("collection");
-    const collection = collectionId ? collectionsData.find((x) => x.id.toLowerCase() === collectionId.toLowerCase()) : null;
+const getCollectionId = () => new URLSearchParams(window.location.search).get("collection");
 
+const Page = () => {
+    const [collectionId, setCollectionId] = useState(getCollectionId);
+    const [showPage, setShowPage] = useState(false);
+    const [isFadingOut, setIsFadingOut] = useState(false);
+
+    const collection = collectionId ? collectionsData.find((x) => x.id.toLowerCase() === collectionId.toLowerCase()) : null;
     const fontsReady = useFontsReady();
     const pageReady = usePageReady();
     const isPageReady = fontsReady && pageReady;
-    const [showPage, setShowPage] = useState(false);
 
+    // analytics
     useEffect(() => {
         window.gtag?.("event", "page_view", {
             page_title: document.title,
@@ -32,13 +35,29 @@ const Page = () => {
         });
     }, [collection]);
 
+    // to full list
+    const handleLogoClick = () => {
+        setIsFadingOut(true);
+    };
+
+    // change the URL and content
+    const handleMainTransitionEnd = (e: React.TransitionEvent<HTMLElement>) => {
+        if (e.target !== e.currentTarget || e.propertyName !== "opacity") return;
+        if (!isFadingOut) return;
+
+        window.history.replaceState({}, "", "/");
+
+        setCollectionId(null);
+        setIsFadingOut(false);
+    };
+
     return (
         <div className={`site ${showPage ? "page-ready" : ""}`}>
             <Loader active={!isPageReady} onComplete={() => setShowPage(true)} />
-            <Header includeLink={!!collection} />
-            <main>
-                {collection && <LabCollection collection={collection} loadLabImages={isPageReady} />}
-                {!collection && <Lab loadLabImages={isPageReady} />}
+
+            <Header includeLink={!!collection} onLogoClick={handleLogoClick} />
+            <main className={isFadingOut ? "main-fading-out" : ""} onTransitionEnd={handleMainTransitionEnd}>
+                {collection ? <LabCollection collection={collection} loadLabImages={isPageReady} /> : <Lab loadLabImages={isPageReady} />}
             </main>
             <Footer />
         </div>

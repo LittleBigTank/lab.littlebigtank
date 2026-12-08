@@ -64,6 +64,13 @@ body {
 
 main {
     flex: 1;
+    opacity: 1;
+    transition: opacity 50ms ease-in-out;
+    
+    &.main-fading-out {
+        opacity: 0;
+        transition: opacity 300ms ease-in-out;
+    }
 }
 
 .section {
