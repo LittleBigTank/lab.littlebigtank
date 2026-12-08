@@ -81,7 +81,7 @@ const LabExperiment = ({ experiment, visible, showIcons, loadLabImages }: Props)
                 display: visible ? "block" : "none",
             }}
         >
-            <a href={experiment.url} target={experiment.url.startsWith("http") ? "_blank" : "_self"} rel="noopener noreferrer" className={experiment.bgStyle}>
+            <a href={experiment.url} target="_blank" rel="noopener noreferrer" className={experiment.bgStyle}>
                 <div
                     ref={bgRef}
                     className={`experiment-bg ${loaded ? "loaded" : ""}`}
