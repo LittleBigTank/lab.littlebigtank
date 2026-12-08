@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // data
 import { collectionsData } from "../lab/lab-data";
@@ -21,10 +21,38 @@ const Page = () => {
     const [showPage, setShowPage] = useState(false);
     const [isFadingOut, setIsFadingOut] = useState(false);
 
+    // Store the pending URL update
+    const pendingCollectionId = useRef<string | null>(null);
+
     const collection = collectionId ? collectionsData.find((x) => x.id.toLowerCase() === collectionId.toLowerCase()) : null;
+
     const fontsReady = useFontsReady();
     const pageReady = usePageReady();
     const isPageReady = fontsReady && pageReady;
+
+    // navigation transition
+    const navigate = (collectionId: string | null, pushHistory = false) => {
+        pendingCollectionId.current = collectionId;
+
+        if (pushHistory) {
+            window.history.pushState({}, "", "/");
+        }
+
+        setIsFadingOut(true);
+    };
+
+    // browser forward/back buttons
+    useEffect(() => {
+        const handlePopState = () => {
+            navigate(getCollectionId());
+        };
+
+        window.addEventListener("popstate", handlePopState);
+
+        return () => {
+            window.removeEventListener("popstate", handlePopState);
+        };
+    }, []);
 
     // analytics
     useEffect(() => {
@@ -35,19 +63,17 @@ const Page = () => {
         });
     }, [collection]);
 
-    // to full list
+    // return to full list
     const handleLogoClick = () => {
-        setIsFadingOut(true);
+        navigate(null, true);
     };
 
-    // change the URL and content
+    // update content
     const handleMainTransitionEnd = (e: React.TransitionEvent<HTMLElement>) => {
         if (e.target !== e.currentTarget || e.propertyName !== "opacity") return;
         if (!isFadingOut) return;
 
-        window.history.replaceState({}, "", "/");
-
-        setCollectionId(null);
+        setCollectionId(pendingCollectionId.current);
         setIsFadingOut(false);
     };
 
@@ -56,9 +82,11 @@ const Page = () => {
             <Loader active={!isPageReady} onComplete={() => setShowPage(true)} />
 
             <Header includeLink={!!collection} onLogoClick={handleLogoClick} />
+
             <main className={isFadingOut ? "main-fading-out" : ""} onTransitionEnd={handleMainTransitionEnd}>
                 {collection ? <LabCollection collection={collection} loadLabImages={isPageReady} /> : <Lab loadLabImages={isPageReady} />}
             </main>
+
             <Footer />
         </div>
     );
