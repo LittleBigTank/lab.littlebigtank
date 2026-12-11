@@ -2,10 +2,11 @@
 @use "../../styles/mixins";
 
 @mixin experiment-hover {
-  transform: scale(1.03);
+  transform: scale(1.02);
 
-  .experiment-bg {
-    filter: blur(0.625rem);
+  .experiment-bg,
+  .icons {
+    filter: blur(0.75rem);
   }
  
   span {
@@ -15,12 +16,12 @@
   @media (prefers-reduced-motion: reduce) {
     transform: none;
 
-    .experiment-bg {
-        filter: none;
+    .experiment-bg,
+    .icons {
+      filter: none;
     }
   }
 }
-
 
 .lab-filters {
   margin-bottom: 1.5rem;
@@ -108,7 +109,7 @@
       position: absolute;
       inset: 0;
       background: inherit;
-      filter: blur(0.625rem);
+      filter: blur(0.5rem);
       z-index: -1;
       border-radius: inherit;
     }

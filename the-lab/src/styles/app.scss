@@ -17,10 +17,10 @@
   --col-text: #666;
   --col-accent: #0E8C95;
 
-  --html-bg: #f1f1f1;
+  --html-bg: #ececec;
   --body-bg: linear-gradient(135deg, #f6f6f6, #e0e0e0);
   --body-after-bg: repeating-linear-gradient(135deg, rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 2px, transparent 2px, transparent 12px);
-  --scroll-bg: #f0f0f0;
+  --scroll-bg: #ececec;
   --scroll-bar: #ccc;
   --loader-rings: #909090;
 
@@ -34,14 +34,14 @@
   @media (prefers-color-scheme: dark) {
     --col-header-text: #f0f0f0;
     --col-subheader-text: #ccc;
-    --col-text: #b0b0b0;
+    --col-text: #c0c0c0;
     --col-accent: #0E8C95;
 
-    --html-bg: #1C1C1C;
+    --html-bg: #262626;
     --body-bg: linear-gradient(135deg, #202020, #303030);
-    --body-after-bg: repeating-linear-gradient(135deg, rgba(16,16,16,0.2) 0px, rgba(16,16,16,0.2) 2px, transparent 2px, transparent 12px);
-    --scroll-bg: #101010;
-    --scroll-bar: #333;
+    --body-after-bg: repeating-linear-gradient(135deg, rgba(24,24,24,0.2) 0px, rgba(24,24,24,0.2) 2px, transparent 2px, transparent 12px);
+    --scroll-bg: #262626;
+    --scroll-bar: #464646;
     --loader-rings: #e0e0e0;
 
     --button-text: var(--col-header-text);

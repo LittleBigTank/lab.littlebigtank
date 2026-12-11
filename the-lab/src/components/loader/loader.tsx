@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 // svgs
-import TankLogoIcon from "../../assets/tank-logo.svg?react";
+import LogoTankIcon from "../../assets/logo-tank.svg?react";
 
 interface Props {
     active: boolean;
@@ -66,7 +66,7 @@ const Loader = ({ active, onExiting, onComplete }: Props) => {
         <div className={`loader-wrapper ${exiting ? "exiting" : ""}`} onAnimationEnd={handleAnimationEnd}>
             <div className="loader-scale">
                 <div className="loader">
-                    <TankLogoIcon className="loader-logo" />
+                    <LogoTankIcon className="loader-logo" />
 
                     {rings.map((ring, index) => {
                         const circumference = 2 * Math.PI * ring.radius;

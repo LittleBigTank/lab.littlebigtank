@@ -1,3 +1,6 @@
+// components
+import Logo from "./logo";
+
 interface Props {
     includeLink: boolean;
     onLogoClick: () => void;
@@ -15,11 +18,11 @@ const Header = ({ includeLink, onLogoClick }: Props) => {
                         onLogoClick();
                     }}
                 >
-                    <img src="/logo.png" alt="Little Big Tank" width="56" height="56" />
+                    <Logo />
                 </a>
             ) : (
                 <span className="no-link">
-                    <img src="/logo.png" alt="Little Big Tank" width="56" height="56" />
+                    <Logo />
                 </span>
             )}
 
