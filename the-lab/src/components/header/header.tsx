@@ -1,5 +1,5 @@
-// components
-import Logo from "./logo";
+// svgs
+import LogoIcon from "../../assets/logo.svg?react";
 
 interface Props {
     includeLink: boolean;
@@ -18,11 +18,11 @@ const Header = ({ includeLink, onLogoClick }: Props) => {
                         onLogoClick();
                     }}
                 >
-                    <Logo />
+                    <LogoIcon className="logo" />
                 </a>
             ) : (
                 <span className="no-link">
-                    <Logo />
+                    <LogoIcon className="logo" />
                 </span>
             )}
 

@@ -22,28 +22,15 @@ header {
 
   .logo {
     display: inline-block;
-    position: relative;
     width: 56px;
     height: 56px;
 
-    svg {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .ring {
+      fill: var(--col-header-text);
+    }
 
-      &.logo-tank {
-        width: 43px;
-        height: 43px;
-        top: 3.5px;
-        left: 8.5px;
-        color: var(--col-accent)
-      }
-
-      &.logo-rings {
-        width: 56px;
-        height: 56px;
-        color: var(--col-header-text);
-      }
+    .tank {
+      fill: var(--col-accent);
     }
   }
 
