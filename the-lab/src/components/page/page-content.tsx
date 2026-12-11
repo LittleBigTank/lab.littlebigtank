@@ -45,7 +45,8 @@ const PageContent = ({ onMounted, loadImages }: Props) => {
         pendingCollectionId.current = collectionId;
 
         if (pushHistory) {
-            window.history.pushState({}, "", "/");
+            const url = collectionId ? `/?collection=${encodeURIComponent(collectionId)}` : "/";
+            window.history.pushState({}, "", url);
         }
 
         setIsFadingOut(true);
@@ -67,10 +68,11 @@ const PageContent = ({ onMounted, loadImages }: Props) => {
 
     // analytics
     useEffect(() => {
+        document.title = collection ? `${collection} - The Lab by Little Big Tank` : "The Lab by Little Big Tank";
+
         window.gtag?.("event", "page_view", {
             page_title: document.title,
             page_location: window.location.href,
-            page_path: window.location.pathname + window.location.search,
         });
     }, [collection]);
 
