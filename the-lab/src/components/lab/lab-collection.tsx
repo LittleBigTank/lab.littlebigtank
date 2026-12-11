@@ -7,10 +7,10 @@ import LabExperiment from "./lab-experiment";
 
 interface Props {
     collection: Collection;
-    loadLabImages: boolean;
+    loadImages: boolean;
 }
 
-const LabCollection = ({ collection, loadLabImages }: Props) => {
+const LabCollection = ({ collection, loadImages }: Props) => {
     const experiments = experimentsData.filter((experiment) => collection.experiments.includes(experiment.id));
 
     return (
@@ -24,7 +24,7 @@ const LabCollection = ({ collection, loadLabImages }: Props) => {
 
             <ul className="lab-grid lab-grid__collection">
                 {experiments.map((x) => (
-                    <LabExperiment key={x.id} experiment={x} visible={true} showIcons={false} loadLabImages={loadLabImages} />
+                    <LabExperiment key={x.id} experiment={x} visible={true} showIcons={false} loadImages={loadImages} />
                 ))}
             </ul>
         </section>

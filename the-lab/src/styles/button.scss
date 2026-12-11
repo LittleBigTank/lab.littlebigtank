@@ -1,36 +1,48 @@
 @use "./variables";
 
+@mixin button-hover {
+  color: var(--button-text-hover);
+  background: var(--button-bg-hover);
+  border-color: var(--button-border-hover);
+}
+
 .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 
-    font-size: 1rem;
-    color: var(--col-accent);
-    background: var(--col-panel-bg);
-    border: 1px solid var(--col-accent);
-    border-radius: 999px;
-    padding: 0.5rem 1rem;  
-    cursor: pointer;
-    transition: 0.3s;
+  font-size: 1rem;
+  color: var(--button-text);
+  background: var(--button-bg);
+  border: 1px solid var(--button-border);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;  
+  cursor: pointer;
+  transition: 0.2s ease-out;
 
-    &.active,
+  &.active,
+  &:focus-visible {
+    outline: none;
+    @include button-hover;
+  }
+
+  @media (hover: hover) {
     &:hover {
-        background: var(--col-accent);
-        color: var(--col-panel-bg);
+      @include button-hover;
     }
+  }
 
-    svg {
-        width: 1.2em;
-        height: 1.2em;
-        flex-shrink: 0;
-    }
+  svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex-shrink: 0;
+  }
 }
 
 .button-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
 }

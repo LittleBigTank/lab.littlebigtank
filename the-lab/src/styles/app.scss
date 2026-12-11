@@ -12,54 +12,86 @@
 @use '../components/loader/loader';
 
 :root {
-    --col-panel-bg: #f9f9f9;
-    --col-text: #666;
+  --col-header-text: #666;
+  --col-subheader-text: #999;
+  --col-text: #666;
+  --col-accent: #0E8C95;
+
+  --html-bg: #f1f1f1;
+  --body-bg: linear-gradient(135deg, #f6f6f6, #e0e0e0);
+  --body-after-bg: repeating-linear-gradient(135deg, rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 2px, transparent 2px, transparent 12px);
+  --scroll-bg: #f0f0f0;
+  --scroll-bar: #ccc;
+  --loader-rings: #909090;
+
+  --button-text: var(--col-accent);
+  --button-text-hover: var(--html-bg);
+  --button-bg: var(--html-bg);
+  --button-bg-hover: var(--col-accent);
+  --button-border: var(--col-accent);
+  --button-border-hover: var(--col-accent);
+
+  @media (prefers-color-scheme: dark) {
+    --col-header-text: #f0f0f0;
+    --col-subheader-text: #ccc;
+    --col-text: #b0b0b0;
     --col-accent: #0E8C95;
+
+    --html-bg: #1C1C1C;
+    --body-bg: linear-gradient(135deg, #202020, #303030);
+    --body-after-bg: repeating-linear-gradient(135deg, rgba(16,16,16,0.2) 0px, rgba(16,16,16,0.2) 2px, transparent 2px, transparent 12px);
+    --scroll-bg: #101010;
+    --scroll-bar: #333;
+    --loader-rings: #e0e0e0;
+
+    --button-text: var(--col-header-text);
+    --button-text-hover: #f1f1f1;
+    --button-bg: var(--html-bg);
+    --button-bg-hover: var(--col-accent);
+    --button-border: var(--col-header-text);
+    --button-border-hover: var(--col-accent);
+  }
 }
 
 html {
-    scrollbar-width: thin;
-    scrollbar-color: #666 #f0f0f0;
-    background: #f0f0f0;
+  background: var(--html-bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-bar) var(--scroll-bg);
 
-    @media (min-width: 1024px) {
-        scrollbar-gutter: stable both-edges;
-    }
+  @media (min-width: 1024px) {
+    scrollbar-gutter: stable both-edges;
+  }
 }
 
 body {
-    position: relative;
-    background: linear-gradient(135deg, #F6F6F6, #f0f0f0);
-    color: var(--col-text);
-    text-align: center;
-    -webkit-font-smoothing: antialiased;
-    
-    margin: 0;
-
-    &:after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        background: repeating-linear-gradient(
-            135deg,
-          rgba(255,255,255,0.2) 0px,
-          rgba(255,255,255,0.2) 2px,
-            transparent 2px,
-            transparent 12px
-        );
-    }
+  position: relative;
+  color: var(--col-text);
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
 }
 
 #root {
-    min-height: 100vh;
+  min-height: 100vh;
 }
 
 .site {
-    display: flex;
-    flex-direction: column;
-    min-width: 300px;
-    min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+  min-height: 100vh;
+
+  &.page-ready {
+    background: var(--body-bg);
+
+    &:after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: var(--body-after-bg);
+    }
+  }
 }
 
 main {

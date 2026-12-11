@@ -1,289 +1,312 @@
 @use "../../styles/variables";
 @use "../../styles/mixins";
 
+@mixin experiment-hover {
+  transform: scale(1.03);
+
+  .experiment-bg {
+    filter: blur(0.625rem);
+  }
+ 
+  span {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+
+    .experiment-bg {
+        filter: none;
+    }
+  }
+}
+
+
 .lab-filters {
-    margin-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
 
-    @media (min-width: variables.$breakpoint-md) {
-        margin-bottom: mixins.fluid(1.5rem, 2rem, 'md', 'lg');
-    }
+  @media (min-width: variables.$breakpoint-md) {
+    margin-bottom: mixins.fluid(1.5rem, 2rem, 'md', 'lg');
+  }
 
-    @media (min-width: variables.$breakpoint-lg) {
-        margin-bottom: 2rem;
-    }
+  @media (min-width: variables.$breakpoint-lg) {
+    margin-bottom: 2rem;
+  }
 }
 
 .collection-introduction {
-    padding: 0;
+  padding: 0;
 
-    @media (min-width: variables.$breakpoint-xs) {
-        padding: mixins.fluid(0rem, 1rem, 'xs', 'sm') mixins.fluid(0rem, 1rem, 'xs', 'sm') 0;
-    }
+  @media (min-width: variables.$breakpoint-xs) {
+    padding: mixins.fluid(0rem, 1rem, 'xs', 'sm') mixins.fluid(0rem, 1rem, 'xs', 'sm') 0;
+  }
+
+  @media (min-width: variables.$breakpoint-sm) {
+    text-align: left;
+    padding: 1rem 1rem 0;
+  }
+
+  div {
+    margin: 0 auto;
 
     @media (min-width: variables.$breakpoint-sm) {
-        text-align: left;
-        padding: 1rem 1rem 0;
+      max-width: 500px;
+      max-width: mixins.fluid(500px, 660px, 'sm', 'md');
+      margin: 0;
     }
+  }
 
-    div {
-        margin: 0 auto;
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
 
-        @media (min-width: variables.$breakpoint-sm) {
-            max-width: 500px;
-            max-width: mixins.fluid(500px, 660px, 'sm', 'md');
-            margin: 0;
-        }
+  p {
+    line-height: 1.65em;
+    margin-bottom: 1rem;
+    text-wrap: pretty;
+
+    &.text-small {
+      font-size: 0.75rem;
+      line-height: 1.5em;
     }
-
-    h2 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-    }
-
-    p {
-        line-height: 1.65em;
-        margin-bottom: 1rem;
-        text-wrap: pretty;
-
-        &.text-small {
-            font-size: 0.75rem;
-            line-height: 1.5em;
-        }
-    }
+  }
 }
 
 .lab-grid {
-    display: grid;
-    max-width: 2000px;
-    grid-template-columns: 1fr;
-    list-style-type: none;
-    gap: 1rem;
-    padding: 0;
-    margin: 0 auto;
+  display: grid;
+  max-width: 2000px;
+  grid-template-columns: 1fr;
+  list-style-type: none;
+  gap: 1rem;
+  padding: 0;
+  margin: 0 auto;
 
-    .experiment {
-        opacity: 0;
-        transition: opacity 2s linear;
+  .experiment {
+    opacity: 0;
+    transition: opacity 2s ease;
 
-        &.is-visible {
-            opacity: 1;
-        }
+    &.is-visible {
+      opacity: 1;
+    }
+  }
+
+  li a {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    max-height: 180px;
+    min-width: 100%;
+    color: #666;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-out;
+    will-change: transform;
+
+    &:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      filter: blur(0.625rem);
+      z-index: -1;
+      border-radius: inherit;
     }
 
-    li a {
-        position: relative;
-        display: block;
-        aspect-ratio: 16 / 9;
-        max-height: 180px;
-        min-width: 100%;
-        color: #666;
-        text-decoration: none;
-        border-radius: 0.5rem;
-        transition: all 0.2s linear;
-
-        &:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: inherit;
-            filter: blur(0.625rem);
-            z-index: -1;
-            border-radius: inherit;
-        }
-
-        &.black {
-            background: #000;
-            .experiment-bg { background-color: #000; }
-        }
-        &.grey-border {
-            background: #fff;
-            .experiment-bg { background-color: #fff; border: solid 1px #d0d0d0; }
-        }
-
-        &.bg-3d-viewer {
-            background: #ccc;
-            .experiment-bg { background-color: #ccc; }
-        }
-        &.autumn {
-            background: #204886;
-            .experiment-bg { background-color: #204886; background-repeat: repeat-x; }
-        }
-        &.competition-poc {
-            background: radial-gradient(at 0% 0%, #0A4DD3 0%, transparent 55%),
-                radial-gradient(at 0% 100%, #D6F0E9 0%, transparent 55%),
-                radial-gradient(at 100% 0%, #A7C3FE 0%, transparent 55%),
-                radial-gradient(at 100% 50%, #9BE258 0%, transparent 55%),
-                radial-gradient(at 100% 100%, #E9E5D9 0%, transparent 55%),
-                #ECFFFD;
-            .experiment-bg { background-size: cover; }
-        }
-        &.dandelion {
-            background: linear-gradient(#244A88, #2D5794);
-            .experiment-bg { background: var(--bg) no-repeat center / contain, linear-gradient(#244A88, #2D5794); }
-        }
-        &.dice {
-            background: linear-gradient(to right, #19311B 0%, #142914 35%, #102010 65%, #0B160B 100%);
-            .experiment-bg {
-                background: var(--bg) no-repeat center / contain,
-                    linear-gradient(to bottom, #19311B, #142914) left / 50% 100% no-repeat,
-                    linear-gradient(to bottom, #102010, #0B160B) right / 50% 100% no-repeat;
-            }
-        }
-        &.disco-light {
-            background: linear-gradient(#161616, #1E1E1E);
-            .experiment-bg { background: var(--bg) no-repeat center / contain, linear-gradient(#161616, #1E1E1E); }
-        }
-        &.flip-board {
-            background: #1F1F1F;
-            .experiment-bg { background-color: #1F1F1F; }
-        }
-        &.groundhog-day-radio {
-            background: #010208;
-            .experiment-bg { background-color: #010208; background-size: cover; }
-        }
-        &.jukebox {
-            background: #f9f9f9;
-            .experiment-bg { background-color: #f9f9f9; border: solid 1px #d0d0d0; }
-        }
-        &.rain {
-            background: #f0f0f0;
-            .experiment-bg { background-color: #f0f0f0; background-size: cover; border: solid 1px #d0d0d0; }
-        }
-        &.space-invaders {
-            background-color: #F90000;
-            background-image: url(/images/experiments/space-invaders-bg.gif);
-            background-position: center center;
-            background-size: auto;
-            background-repeat: repeat;
-
-            .experiment-bg {
-                background-color: #F90000;
-                background-image: var(--bg), url(/images/experiments/space-invaders-bg.gif);
-                background-position: center center, center center;
-                background-size: contain, auto;
-                background-repeat: no-repeat, repeat;
-            }
-        }
-        &.shaun-of-the-dead {
-            background: linear-gradient(to bottom, #C1262B 0%, #691717 100%);
-
-            .experiment-bg {
-                background-color: #941D1E;
-                background-image: var(--bg), url(/images/experiments/shaun-of-the-dead-bg.webp);
-                background-position: center center, center center;
-                background-size: contain, contain;
-                background-repeat: no-repeat, repeat;
-            }
-        }
-        &.snow {
-            background: #080B1A;
-            .experiment-bg { background-color: #080B1A; background-repeat: repeat-x; }
-        }
-        &.swingers {
-            background-color: #FFA831;
-            .experiment-bg { background-color: #FFA831; }
-        }
-
-        .experiment-bg {
-            position: absolute;
-            inset: 0;
-            background: var(--bg) no-repeat center / contain;
-            z-index: 1;
-            border-radius: inherit;
-            transition: opacity 500ms ease, filter 300ms ease;
-            opacity: 0;
-
-            &.loaded {
-                opacity: 1;
-            }
-        }
-
-        span {
-            position: relative;
-            display: flex;
-            height: 100%;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 1.25rem;
-            background: #00000099;
-            border-radius: 0.4375rem;
-            transition: opacity 0.2s linear;
-            opacity: 0;
-            box-shadow: 0 0 0.75rem 0 #000;
-            z-index: 3;
-        }
-
-        &:hover,
-        &:focus-visible {
-            transform: scale(1.05);
-            outline: 0;
-
-            .experiment-bg {
-                filter: blur(0.625rem);
-            }
-
-            span {
-                opacity: 1;
-            }
-        }
+    &.black {
+      background: #000;
+      .experiment-bg { background-color: #000; }
+    }
+    &.grey-border {
+      background: #fff;
+      .experiment-bg { background-color: #fff; border: solid 1px #d0d0d0; }
     }
 
-    .icons {
-        position: absolute;
-        bottom: 0;
-        right: 0;
-        display: flex;
-        gap: 0.25rem;
-        background: rgba(14, 140, 149, 0.7);
-        border-top-left-radius: 0.25rem;
-        border-bottom-right-radius: 0.5rem;
-        padding: 0.25rem;
-        z-index: 2;
-
-        svg {
-            display: block;
-            color: #fff;
-            width: 1.2em;
-            height: 1.2em;
-            flex-shrink: 0;
-        }
+    &.bg-3d-viewer {
+      background: #ccc;
+      .experiment-bg { background-color: #ccc; }
     }
+    &.autumn {
+      background: #204886;
+      .experiment-bg { background-color: #204886; background-repeat: repeat-x; }
+    }
+    &.competition-poc {
+      background: radial-gradient(at 0% 0%, #0A4DD3 0%, transparent 55%),
+        radial-gradient(at 0% 100%, #D6F0E9 0%, transparent 55%),
+        radial-gradient(at 100% 0%, #A7C3FE 0%, transparent 55%),
+        radial-gradient(at 100% 50%, #9BE258 0%, transparent 55%),
+        radial-gradient(at 100% 100%, #E9E5D9 0%, transparent 55%),
+        #ECFFFD;
+      .experiment-bg { background-size: cover; }
+    }
+    &.dandelion {
+      background: linear-gradient(#244A88, #2D5794);
+      .experiment-bg { background: var(--bg) no-repeat center / contain, linear-gradient(#244A88, #2D5794); }
+    }
+    &.dice {
+      background: linear-gradient(to right, #19311B 0%, #142914 35%, #102010 65%, #0B160B 100%);
+      .experiment-bg {
+        background: var(--bg) no-repeat center / contain,
+          linear-gradient(to bottom, #19311B, #142914) left / 50% 100% no-repeat,
+          linear-gradient(to bottom, #102010, #0B160B) right / 50% 100% no-repeat;
+      }
+    }
+    &.disco-light {
+       background: linear-gradient(#161616, #1E1E1E);
+      .experiment-bg { background: var(--bg) no-repeat center / contain, linear-gradient(#161616, #1E1E1E); }
+    }
+    &.flip-board {
+      background: #1F1F1F;
+      .experiment-bg { background-color: #1F1F1F; }
+    }
+    &.groundhog-day-radio {
+      background: #010208;
+      .experiment-bg { background-color: #010208; background-size: cover; }
+    }
+    &.jukebox {
+      background: #f9f9f9;
+      .experiment-bg { background-color: #f9f9f9; border: solid 1px #d0d0d0; }
+    }
+    &.rain {
+      background: #f0f0f0;
+      .experiment-bg { background-color: #f0f0f0; background-size: cover; border: solid 1px #d0d0d0; }
+    }
+    &.space-invaders {
+      background-color: #F90000;
+      background-image: url(/images/experiments/space-invaders-bg.gif);
+      background-position: center center;
+      background-size: auto;
+      background-repeat: repeat;
+
+      .experiment-bg {
+        background-color: #F90000;
+        background-image: var(--bg), url(/images/experiments/space-invaders-bg.gif);
+        background-position: center center, center center;
+        background-size: contain, auto;
+        background-repeat: no-repeat, repeat;
+      }
+    }
+    &.shaun-of-the-dead {
+      background: linear-gradient(to bottom, #C1262B 0%, #691717 100%);
+
+      .experiment-bg {
+        background-color: #941D1E;
+        background-image: var(--bg), url(/images/experiments/shaun-of-the-dead-bg.webp);
+        background-position: center center, center center;
+        background-size: contain, contain;
+        background-repeat: no-repeat, repeat;
+      }
+    }
+    &.snow {
+      background: #080B1A;
+      .experiment-bg { background-color: #080B1A; background-repeat: repeat-x; }
+    }
+    &.swingers {
+      background-color: #FFA831;
+      .experiment-bg { background-color: #FFA831; }
+    }
+
+    .experiment-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--bg) no-repeat center / contain;
+      z-index: 1;
+      border-radius: inherit;
+      transition: opacity 500ms ease, filter 300ms ease;
+      opacity: 0;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: opacity 200ms ease;
+      }
+
+      &.loaded {
+        opacity: 1;
+      }
+    }
+
+    span {
+      position: relative;
+      display: flex;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.25rem;
+      background: #00000099;
+      border-radius: 0.4375rem;
+      transition: opacity 0.2s ease;
+      opacity: 0;
+      box-shadow: 0 0 0.75rem 0 #000;
+      z-index: 3;
+    }
+
+    &:focus-visible {
+      outline: 0;
+      @include experiment-hover
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        @include experiment-hover
+      }
+    }
+  }
+
+  .icons {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    gap: 0.25rem;
+    background: rgba(14, 140, 149, 0.7);
+    border-top-left-radius: 0.25rem;
+    border-bottom-right-radius: 0.5rem;
+    padding: 0.25rem;
+    z-index: 2;
+
+    svg {
+      display: block;
+      color: #fff;
+      width: 1.2em;
+      height: 1.2em;
+      flex-shrink: 0;
+    }
+  }
 }
 
 .lab-grid__full-list {
-    @media (min-width: variables.$breakpoint-sm) {
-        grid-template-columns: repeat(2, 1fr);
-        gap: mixins.fluid(1rem, 1.25rem, 'sm', 'md2');
-        padding: 0 mixins.fluid(0rem, 0.25rem, 'sm', 'md2');
-    }
+  @media (min-width: variables.$breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: mixins.fluid(1rem, 1.25rem, 'sm', 'md2');
+    padding: 0 mixins.fluid(0rem, 0.25rem, 'sm', 'md2');
+  }
 
-    @media (min-width: variables.$breakpoint-md2) {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
-        gap: mixins.fluid(1.25rem, 1.5rem, 'md2', 'xl2');
-        padding: 0 mixins.fluid(0.25rem, 0.5rem, 'sm', 'md2');
-    }
+  @media (min-width: variables.$breakpoint-md2) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    gap: mixins.fluid(1.25rem, 1.5rem, 'md2', 'xl2');
+    padding: 0 mixins.fluid(0.25rem, 0.5rem, 'sm', 'md2');
+  }
 
-    @media (min-width: variables.$breakpoint-xl2) {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.5rem;
-        padding: 0 0.5rem;
-    }
+  @media (min-width: variables.$breakpoint-xl2) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding: 0 0.5rem;
+  }
 
-    @media (min-width: variables.$breakpoint-xl4) {
-        grid-template-columns: repeat(5, 1fr);
-    }
+  @media (min-width: variables.$breakpoint-xl4) {
+    grid-template-columns: repeat(5, 1fr);
+  }
 }
 
 .lab-grid__collection {
-    @media (min-width: variables.$breakpoint-xs) {
-        padding: 0 mixins.fluid(0rem, 1rem, 'xs', 'sm');
-    }
+  @media (min-width: variables.$breakpoint-xs) {
+    padding: 0 mixins.fluid(0rem, 1rem, 'xs', 'sm');
+  }
 
-    @media (min-width: variables.$breakpoint-sm) {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-        padding: 0 1rem;
-    }
+  @media (min-width: variables.$breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
 }

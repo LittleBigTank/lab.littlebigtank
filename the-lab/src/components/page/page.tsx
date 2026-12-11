@@ -1,93 +1,59 @@
-import { useEffect, useRef, useState } from "react";
-
-// data
-import { collectionsData } from "../lab/lab-data";
+import { useCallback, useEffect, useState } from "react";
 
 // hooks
 import { useFontsReady } from "../../hooks/useFontsReady";
 import { usePageReady } from "../../hooks/usePageReady";
 
 // components
-import Header from "../header/header";
-import Footer from "../footer/footer";
-import Lab from "../lab/lab";
-import LabCollection from "../lab/lab-collection";
 import Loader from "../loader/loader";
 
-const getCollectionId = () => new URLSearchParams(window.location.search).get("collection");
+interface PageContentProps {
+    onMounted: () => void;
+    loadImages: boolean;
+}
+
+type PageContentComponent = React.ComponentType<PageContentProps>;
 
 const Page = () => {
-    const [collectionId, setCollectionId] = useState(getCollectionId);
+    const [loaderExiting, setLoaderExiting] = useState(false);
     const [showPage, setShowPage] = useState(false);
-    const [isFadingOut, setIsFadingOut] = useState(false);
-
-    // Store the pending URL update
-    const pendingCollectionId = useRef<string | null>(null);
-
-    const collection = collectionId ? collectionsData.find((x) => x.id.toLowerCase() === collectionId.toLowerCase()) : null;
+    const [PageContent, setPageContent] = useState<PageContentComponent | null>(null);
+    const [componentsMounted, setComponentsMounted] = useState(false);
 
     const fontsReady = useFontsReady();
     const pageReady = usePageReady();
-    const isPageReady = fontsReady && pageReady;
+    const loadImages = fontsReady && pageReady;
+    const isPageReady = fontsReady && pageReady && componentsMounted;
 
-    // navigation transition
-    const navigate = (collectionId: string | null, pushHistory = false) => {
-        pendingCollectionId.current = collectionId;
-
-        if (pushHistory) {
-            window.history.pushState({}, "", "/");
-        }
-
-        setIsFadingOut(true);
-    };
-
-    // browser forward/back buttons
+    // load page content
     useEffect(() => {
-        const handlePopState = () => {
-            navigate(getCollectionId());
-        };
+        let mounted = true;
 
-        window.addEventListener("popstate", handlePopState);
+        const frame = requestAnimationFrame(() => {
+            import("./page-content")
+                .then(({ default: Content }) => {
+                    if (mounted) setPageContent(() => Content);
+                })
+                .catch((error) => {
+                    console.error("Failed to load page content:", error);
+                });
+        });
 
         return () => {
-            window.removeEventListener("popstate", handlePopState);
+            mounted = false;
+            cancelAnimationFrame(frame);
         };
     }, []);
 
-    // analytics
-    useEffect(() => {
-        window.gtag?.("event", "page_view", {
-            page_title: document.title,
-            page_location: window.location.href,
-            page_path: window.location.pathname + window.location.search,
-        });
-    }, [collection]);
-
-    // return to full list
-    const handleLogoClick = () => {
-        navigate(null, true);
-    };
-
-    // update content
-    const handleMainTransitionEnd = (e: React.TransitionEvent<HTMLElement>) => {
-        if (e.target !== e.currentTarget || e.propertyName !== "opacity") return;
-        if (!isFadingOut) return;
-
-        setCollectionId(pendingCollectionId.current);
-        setIsFadingOut(false);
-    };
+    const handleComponentsMounted = useCallback(() => {
+        setComponentsMounted(true);
+    }, []);
 
     return (
-        <div className={`site ${showPage ? "page-ready" : ""}`}>
-            <Loader active={!isPageReady} onComplete={() => setShowPage(true)} />
+        <div className={`site${loaderExiting && !showPage ? " loader-exiting" : ""}${showPage ? " page-ready" : ""}`.trim()}>
+            {!showPage && <Loader active={!isPageReady} onExiting={() => setLoaderExiting(true)} onComplete={() => setShowPage(true)} />}
 
-            <Header includeLink={!!collection} onLogoClick={handleLogoClick} />
-
-            <main className={isFadingOut ? "main-fading-out" : ""} onTransitionEnd={handleMainTransitionEnd}>
-                {collection ? <LabCollection collection={collection} loadLabImages={isPageReady} /> : <Lab loadLabImages={isPageReady} />}
-            </main>
-
-            <Footer />
+            {PageContent && <PageContent onMounted={handleComponentsMounted} loadImages={loadImages} />}
         </div>
     );
 };

@@ -1,59 +1,90 @@
+@use "../../styles/variables";
+@use "../../styles/mixins";
+
+@keyframes loaderFrames {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .loader-wrapper {
-    position: absolute;
-    height: 100vh;
-    width: 100%;
+  position: fixed;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--html-bg);
+  overflow: hidden;
+  z-index: 100;
+  cursor: default;
+
+  .loader-scale {
+    transform: scale(0.8);
+
+    @media (min-width: variables.$breakpoint-xs) {
+      transform: scale(mixins.fluid(0.8, 0.9, 'xs', 'sm'));
+    }
+    @media (min-width: variables.$breakpoint-sm) {
+      transform: scale(mixins.fluid(0.9, 1, 'sm', 'md'));
+    }
+    @media (min-width: variables.$breakpoint-md) {
+      transform: scale(mixins.fluid(1, 1.1, 'md', 'lg'));
+    }
+    @media (min-width: variables.$breakpoint-lg) {
+      transform: scale(1.1);
+    }
+    @media (min-width: variables.$breakpoint-xl2) {
+      transform: scale(mixins.fluid(1.1, 1.2, 'xl2', 'xl3'));
+    }
+    @media (min-width: variables.$breakpoint-xl3) {
+      transform: scale(1.2);
+    }
+  }
+
+  .loader {
+    position: relative;
+    width: 140px;
+    aspect-ratio: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    z-index: 2;
 
-    .loader {
-        position: relative;
-        width: 140px;
-        aspect-ratio: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        .loader-logo {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate3d(-50%, -50%, 0);
-            width: 116px;
-            height: 116px;
-            object-fit: contain;
-            color: var(--col-accent);
-            margin-top: -9px;
-            margin-left: 5px;
-        }
-
-        .loader-ring {
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            color: #999;
-            overflow: visible;
-
-            transform-origin: center;
-            animation: loaderFrames linear infinite;
-            animation-delay: 500ms;
-
-            &.stopped {
-                animation: none;
-                transform: rotate(0deg);
-            }
-        }
+    .loader-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      width: 116px;
+      height: 116px;
+      object-fit: contain;
+      color: var(--col-accent);
+      margin-top: -9px;
+      margin-left: 5px;
     }
-}
 
-@keyframes loaderFrames {
-    from {
+    .loader-ring {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      color: var(--loader-rings);
+      overflow: visible;
+      transform-origin: center;
+      animation: loaderFrames linear infinite;
+      animation-delay: 500ms;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+
+      &.stopped {
+        animation: none;
         transform: rotate(0deg);
+      }
     }
-
-    to {
-        transform: rotate(360deg);
-    }
+  }
 }

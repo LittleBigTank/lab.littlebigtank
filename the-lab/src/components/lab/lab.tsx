@@ -11,10 +11,10 @@ import LabExperiment from "./lab-experiment";
 import { experimentsData, filtersData } from "./lab-data";
 
 interface Props {
-    loadLabImages: boolean;
+    loadImages: boolean;
 }
 
-const Lab = ({ loadLabImages }: Props) => {
+const Lab = ({ loadImages }: Props) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [activeFilter, setActiveFilter] = useState("All");
 
@@ -77,7 +77,7 @@ const Lab = ({ loadLabImages }: Props) => {
             <div ref={containerRef}>
                 <ul className="lab-grid lab-grid__full-list">
                     {experimentsData.map((x) => (
-                        <LabExperiment key={x.id} experiment={x} visible={isVisible(x)} showIcons={true} loadLabImages={loadLabImages} />
+                        <LabExperiment key={x.id} experiment={x} visible={isVisible(x)} showIcons={true} loadImages={loadImages} />
                     ))}
                 </ul>
             </div>

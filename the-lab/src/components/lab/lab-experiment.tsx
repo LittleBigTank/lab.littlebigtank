@@ -8,17 +8,17 @@ interface Props {
     experiment: Experiment;
     visible: boolean;
     showIcons: boolean;
-    loadLabImages: boolean;
+    loadImages: boolean;
 }
 
-const LabExperiment = ({ experiment, visible, showIcons, loadLabImages }: Props) => {
+const LabExperiment = ({ experiment, visible, showIcons, loadImages }: Props) => {
     const bgRef = useRef<HTMLDivElement>(null);
     const [shouldLoad, setShouldLoad] = useState(false);
     const [loaded, setLoaded] = useState(false);
 
     // page loadd and experiment on screen + 300px
     useEffect(() => {
-        if (!loadLabImages) return;
+        if (!loadImages) return;
 
         const element = bgRef.current;
         if (!element) return;
@@ -43,7 +43,7 @@ const LabExperiment = ({ experiment, visible, showIcons, loadLabImages }: Props)
         observer.observe(element);
 
         return () => observer.disconnect();
-    }, [loadLabImages]);
+    }, [loadImages]);
 
     // load bg image
     useEffect(() => {
