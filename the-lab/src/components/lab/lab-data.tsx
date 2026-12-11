@@ -40,10 +40,10 @@ const experimentsData: Experiment[] = [
     { id: "dice", title: "Dice", image: "/images/experiments/dice.webp", types: ["C", "I", "V"], url: "/dice/", bgStyle: "dice" },
     { id: "autumn", title: "Autumn", image: "/images/experiments/autumn.webp", types: ["C", "V"], url: "/autumn/", bgStyle: "autumn" },
     { id: "snow", title: "Snow", image: "/images/experiments/snow.webp", types: ["C", "V"], url: "/snow/", bgStyle: "snow" },
-    { id: "buttons", title: "Buttons", image: "/images/experiments/buttons.webp", types: ["C"], url: "/buttons/", bgStyle: "grey-border" },
-    { id: "maze", title: "Maze", image: "/images/experiments/maze.webp", types: ["C", "V"], url: "/maze/", bgStyle: "grey-border" },
+    { id: "buttons", title: "Buttons", image: "/images/experiments/buttons.gif", types: ["C"], url: "/buttons/", bgStyle: "grey-border" },
+    { id: "maze", title: "Maze", image: "/images/experiments/maze.gif", types: ["C", "V"], url: "/maze/", bgStyle: "grey-border" },
     { id: "atom", title: "Atom", image: "/images/experiments/atom.webp", types: ["C", "V"], url: "/atom/", bgStyle: "grey-border" },
-    { id: "loaders", title: "Loaders", image: "/images/experiments/loaders.webp", types: ["C"], url: "/loaders/", bgStyle: "grey-border" },
+    { id: "loaders", title: "Loaders", image: "/images/experiments/loaders.gif", types: ["C"], url: "/loaders/", bgStyle: "grey-border" },
     { id: "charts", title: "Charts", image: "/images/experiments/charts.webp", types: ["I", "V"], url: "https://charts.littlebigtank.com", bgStyle: "grey-border" },
     {
         id: "competition-poc",
@@ -59,7 +59,7 @@ const experimentsData: Experiment[] = [
     {
         id: "space-invaders",
         title: "Space Invaders",
-        image: "/images/experiments/space-invaders.webp",
+        image: "/images/experiments/space-invaders.gif",
         types: ["G", "J"],
         url: "/space-invaders/",
         bgStyle: "space-invaders",
