@@ -2,48 +2,49 @@
 @use "./mixins";
 
 @font-face {
-    font-family: 'Comfortaa';
-    src: url('/fonts/comfortaa.woff2') format('woff2'),
-        url('/fonts/comfortaa.woff') format('woff');
-    font-weight: 700;
-    font-display: block;
+  font-family: 'Comfortaa';
+  src: url('/fonts/comfortaa.woff2') format('woff2'),
+    url('/fonts/comfortaa.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Inter';
-    src: url('/fonts/inter.woff2') format('woff2');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 body {
-    font-family: "Inter", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 h1,
 h2 {
-    font-family: "Comfortaa", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 700;
-    font-style: normal;
-    line-height: 1.125;
+  font-family: "Comfortaa", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.125;
 }
 
 h1 {
-    font-size: clamp(2.8rem, 10vw, 6rem);
-    margin: 0;
+  font-size: clamp(2.8rem, 10vw, 6rem);
+  margin: 0;
 
-    span {
-        display: block;
-        text-align: left;
-        font-size: clamp(2rem, calc(3vw + 1rem), 3rem);
-        line-height: 1em;
-        padding-left: 0.1em;
-        padding-left: mixins.fluid(0.1em, 0.2em, 'default', 'sm');
+  span {
+    display: block;
+    text-align: left;
+    font-size: clamp(2rem, calc(3vw + 1rem), 3rem);
+    line-height: 1em;
+    padding-left: 0.1em;
+    padding-left: mixins.fluid(0.1em, 0.2em, 'default', 'sm');
 
-        @media (min-width: variables.$breakpoint-sm) {
-            padding-left: 0.2em;
-        }
+    @media (min-width: variables.$breakpoint-sm) {
+      padding-left: 0.2em;
     }
+  }
 }
