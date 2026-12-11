@@ -4,6 +4,9 @@ import { gsap, Flip } from "../../utils/gsap-flip";
 // models
 import type { Experiment } from "../../models/experiment";
 
+// hooks
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+
 // components
 import LabExperiment from "./lab-experiment";
 
@@ -17,6 +20,7 @@ interface Props {
 const Lab = ({ loadImages }: Props) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [activeFilter, setActiveFilter] = useState("All");
+    const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
     const handleFilter = (type: string) => {
         if (type === activeFilter) return;
@@ -33,7 +37,7 @@ const Lab = ({ loadImages }: Props) => {
             gsap.set(container, { height: prevHeight });
             gsap.to(container, {
                 height: newHeight,
-                duration: 0.6,
+                duration: reducedMotion ? 0 : 0.6,
                 ease: "power2.inOut",
                 onComplete: () => {
                     container.style.height = "auto";
@@ -41,18 +45,18 @@ const Lab = ({ loadImages }: Props) => {
             });
 
             Flip.from(state, {
-                duration: 0.6,
+                duration: reducedMotion ? 0 : 0.6,
                 ease: "power2.inOut",
                 absolute: true,
                 scale: true,
 
-                onEnter: (els: any) => gsap.fromTo(els, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 }),
+                onEnter: (els: any) => gsap.fromTo(els, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: reducedMotion ? 0 : 0.4 }),
 
                 onLeave: (els: any) =>
                     gsap.to(els, {
                         opacity: 0,
                         scale: 0.8,
-                        duration: 0.4,
+                        duration: reducedMotion ? 0 : 0.4,
                     }),
             });
         });
