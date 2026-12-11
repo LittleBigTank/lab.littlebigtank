@@ -174,14 +174,14 @@
     }
     &.space-invaders {
       background-color: #F90000;
-      background-image: url(/images/experiments/space-invaders-bg.gif);
+      background-image: url(/images/experiments/space-invaders-bg.webp);
       background-position: center center;
       background-size: auto;
       background-repeat: repeat;
 
       .experiment-bg {
         background-color: #F90000;
-        background-image: var(--bg), url(/images/experiments/space-invaders-bg.gif);
+        background-image: var(--bg), url(/images/experiments/space-invaders-bg.webp);
         background-position: center center, center center;
         background-size: contain, auto;
         background-repeat: no-repeat, repeat;
