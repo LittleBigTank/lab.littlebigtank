@@ -1,0 +1,24 @@
+@mixin fluid(
+  $property,
+  $from,
+  $to,
+  $vp-min,
+  $vp-max,
+  $unit: vw
+) {
+  $min: min($from, $to);
+  $max: max($from, $to);
+
+  #{$property}: clamp(
+    #{$min},
+    calc(
+      #{$from} +
+      (#{'100' + $unit} - #{$vp-min}) *
+      (
+        (#{$to} - #{$from}) /
+        (#{$vp-max} - #{$vp-min})
+      )
+    ),
+    #{$max}
+  );
+}

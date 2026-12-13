@@ -1,0 +1,167 @@
+import {
+  RAIN_CONFIG,
+  type CharacterState
+} from "./rain.config";
+
+const random = (min: number, max: number): number =>
+  Math.random() * (max - min) + min;
+
+const randomInt = (min: number, max: number): number =>
+  Math.floor(random(min, max + 1));
+
+const randomCharacter = (): string => {
+  const chars = RAIN_CONFIG.characters;
+  return chars[ Math.floor(Math.random() * chars.length) ];
+};
+
+export class RainCharacter {
+  x: number;
+  y: number;
+  fontSize: number;
+  speed: number;
+  glyph: string;
+  state: CharacterState = "falling";
+  targetX: number | null = null;
+  targetY: number | null = null;
+  changeTimer: number;
+
+  constructor(
+    x: number,
+    y: number,
+    fontSize: number,
+    speed: number
+  ) {
+    this.x = x;
+    this.y = y;
+    this.fontSize = fontSize;
+    this.speed = speed;
+    this.glyph = randomCharacter();
+    this.changeTimer = random(0, 500);
+  }
+
+  update(delta: number): void {
+    if (this.state === "forming" && this.targetX !== null && this.targetY !== null) {
+      this.x += (this.targetX - this.x) * 0.04;
+      this.y += (this.targetY - this.y) * 0.04;
+      return;
+    }
+
+    if (this.state === "falling")
+      this.y += this.speed * delta;
+  }
+
+  changeGlyph(delta: number): void {
+    this.changeTimer -= delta * 1000;
+    if (this.changeTimer > 0)
+      return;
+
+    this.glyph = randomCharacter();
+    this.changeTimer = RAIN_CONFIG.characterChangeInterval;
+  }
+}
+
+export default class RainColumn {
+  x: number;
+  height: number;
+  fontSize: number;
+  speed: number;
+  characters: RainCharacter[];
+
+  constructor(
+    x: number,
+    height: number,
+    fontSize: number
+  ) {
+    this.x = x;
+    this.height = height;
+    this.fontSize = fontSize;
+
+    this.speed = random(RAIN_CONFIG.minSpeed, RAIN_CONFIG.maxSpeed);
+    const length = randomInt(RAIN_CONFIG.minLength, RAIN_CONFIG.maxLength);
+    const headY = random(-height, height);
+
+    this.characters = Array.from(
+      { length },
+      (_, index) =>
+        new RainCharacter(
+          x,
+          headY - index * fontSize,
+          fontSize,
+          this.speed
+        )
+    );
+  }
+
+
+update(delta: number): void {
+  // 1. Move all characters first
+  this.characters.forEach(character => {
+    character.update(delta);
+    character.changeGlyph(delta);
+  });
+
+  // 2. Find the highest falling character
+  const falling = this.characters.filter(
+    character => character.state === "falling"
+  );
+
+  if (!falling.length) return;
+
+  let topmostY = Math.min(
+    ...falling.map(character => character.y)
+  );
+
+  // 3. If the entire stream is off-screen, restart it above the canvas
+  if (topmostY > this.height) {
+    topmostY = -this.fontSize;
+  }
+
+  // 4. Recycle characters that have passed the bottom
+  this.characters.forEach(character => {
+    if (
+      character.state === "falling" &&
+      character.y > this.height + this.fontSize
+    ) {   
+      character.y = 0 - (this.characters.length * this.fontSize);
+      topmostY = character.y;
+      character.glyph = randomCharacter();
+    }
+  });
+}
+
+
+  draw(ctx: CanvasRenderingContext2D): void {
+    const falling = this.characters.filter(
+      character => character.state === "falling"
+    );
+
+    const head = falling.length
+      ? falling.reduce((latest, character) =>
+          character.y > latest.y ? character : latest
+        )
+      : null;
+
+    this.characters.forEach(character => {
+      if (character.state === "formed") {
+        ctx.fillStyle = RAIN_CONFIG.colours.head;
+        ctx.fillText(character.glyph, character.x, character.y);
+        return;
+      }
+
+      if (character.state === "forming") {
+        ctx.fillStyle = RAIN_CONFIG.colours.head;
+        ctx.fillText(character.glyph, character.x, character.y);
+        return;
+      }
+
+      const distance = head ? head.y - character.y : 0;
+      const opacity = Math.max(
+        0.12,
+        1 - distance / (this.characters.length * this.fontSize)
+      );
+
+      ctx.fillStyle = character === head ? RAIN_CONFIG.colours.head : `rgba(53, 199, 89, ${opacity})`;
+      ctx.fillText(character.glyph, character.x, character.y);
+    });
+  }
+}

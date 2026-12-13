@@ -1,0 +1,90 @@
+@import "../../styles/mixins.scss";
+
+.poster {
+    // door dimensions
+    --doors-width: clamp(170px, var(--stage-width) * 0.2358, 283px);
+    --doors-top-height: calc(var(--doors-width) * 2.522);
+    --doors-bottom-height: calc(var(--doors-width) * 0.932204);
+
+    // window dimensions
+    --windows-top: clamp(72px, 10cqw, 120px);
+    --windows-width: clamp(600px, 120cqw, 840px);
+    --windows-height: calc(var(--windows-top) + (var(--windows-width) / 1.795));
+    --windows-gap: calc(var(--doors-width) / 2.9);
+    --window-top-height: clamp(30px, 4cqw, 48px);
+    --window-two-pad-left: 5%;
+    
+    position: relative;
+    width: 100%;
+    height: calc(100dvh - var(--poster-margin-top));
+    min-height: var(--poster-min-height);
+    max-height: var(--poster-max-height);
+    margin-top: var(--poster-margin-top);
+}
+
+// background
+.poster-scene {
+    &__bg {
+        height: calc(100% - var(--credits-offset));
+    }
+
+    &__bg-top {
+        height: var(--doors-top-height);
+    }
+
+    &__bg-bottom {
+        bottom: var(--credits-offset);
+        height: var(--doors-bottom-height);
+    }
+}
+
+// stage
+.poster-stage {
+    width: var(--stage-width);
+}
+
+// doors
+.poster-doors {    
+    width: var(--doors-width);
+    height: calc(100% - var(--credits-offset));
+
+    &-windows {
+        height: var(--windows-height);
+        background-size: var(--doors-width) auto;
+
+        &__bottom {
+            bottom: calc((var(--doors-width) * 0.43) * -1); // not perfect
+            width: var(--doors-width);
+        }
+    }
+}
+
+// windows
+.poster-windows {
+    top: var(--windows-top);
+    width: var(--windows-width);
+    gap: var(--windows-gap);
+    
+    .window {
+        .window-top {
+            height: var(--window-top-height);
+        }
+
+        &.window-two {
+            padding-left: var(--window-two-pad-left);
+        }
+    }
+}
+
+// title and credits
+.poster-title-credits {
+    bottom: 0;
+
+    .title {
+        width: calc(var(--stage-width) * 0.68);
+    }
+
+    .credits {
+        zoom: var(--credits-zoom);
+    }
+}
