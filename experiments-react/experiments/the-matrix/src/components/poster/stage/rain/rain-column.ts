@@ -11,7 +11,7 @@ const randomInt = (min: number, max: number): number =>
 
 const randomCharacter = (): string => {
   const chars = RAIN_CONFIG.characters;
-  return chars[ Math.floor(Math.random() * chars.length) ];
+  return chars[Math.floor(Math.random() * chars.length)];
 };
 
 export class RainCharacter {
@@ -52,12 +52,17 @@ export class RainCharacter {
 
   changeGlyph(delta: number): void {
     this.changeTimer -= delta * 1000;
-    if (this.changeTimer > 0)
-      return;
+    if (this.changeTimer > 0) return;
 
     this.glyph = randomCharacter();
     this.changeTimer = RAIN_CONFIG.characterChangeInterval;
   }
+}
+
+export interface RainColumnOptions {
+  speedMultiplier?: number;
+  lengthMultiplier?: number;
+  opacity?: number;
 }
 
 export default class RainColumn {
@@ -65,19 +70,38 @@ export default class RainColumn {
   height: number;
   fontSize: number;
   speed: number;
+  opacity: number;
   characters: RainCharacter[];
 
   constructor(
     x: number,
     height: number,
-    fontSize: number
+    fontSize: number,
+    options: RainColumnOptions = {}
   ) {
     this.x = x;
     this.height = height;
     this.fontSize = fontSize;
 
-    this.speed = random(RAIN_CONFIG.minSpeed, RAIN_CONFIG.maxSpeed);
-    const length = randomInt(RAIN_CONFIG.minLength, RAIN_CONFIG.maxLength);
+    const {
+      speedMultiplier = 1,
+      lengthMultiplier = 1,
+      opacity = 1
+    } = options;
+
+    this.opacity = opacity;
+    this.speed = random(RAIN_CONFIG.minSpeed, RAIN_CONFIG.maxSpeed) * speedMultiplier;
+
+    const length = Math.max(
+      3,
+      Math.round(
+        randomInt(
+          RAIN_CONFIG.minLength,
+          RAIN_CONFIG.maxLength
+        ) * lengthMultiplier
+      )
+    );
+
     const headY = random(-height, height);
 
     this.characters = Array.from(
@@ -109,8 +133,8 @@ export default class RainColumn {
       topmostY = -this.fontSize;
 
     this.characters.forEach(character => {
-      if (character.state === "falling" && character.y > this.height + this.fontSize) {   
-        character.y = 0 - (this.characters.length * this.fontSize);
+      if (character.state === "falling" && character.y > this.height + this.fontSize) {
+        character.y = 0 - this.characters.length * this.fontSize;
         topmostY = character.y;
         character.glyph = randomCharacter();
       }
@@ -127,6 +151,11 @@ export default class RainColumn {
           character.y > latest.y ? character : latest
         )
       : null;
+
+    ctx.save();
+
+    ctx.font = `${this.fontSize}px monospace`;
+    ctx.globalAlpha = this.opacity;
 
     this.characters.forEach(character => {
       if (character.state === "formed") {
@@ -150,5 +179,7 @@ export default class RainColumn {
       ctx.fillStyle = character === head ? RAIN_CONFIG.colours.head : `rgba(53, 199, 89, ${opacity})`;
       ctx.fillText(character.glyph, character.x, character.y);
     });
+
+    ctx.restore();
   }
 }

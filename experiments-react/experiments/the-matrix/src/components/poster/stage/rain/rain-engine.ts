@@ -6,6 +6,9 @@ import CatFormation from "./formation/cat-formation";
 import createCatShape from "./formation/cat-shape";
 import catSvg from "./formation/cat.svg";
 
+const random = (min: number, max: number): number =>
+  Math.random() * (max - min) + min;
+
 export default class RainEngine {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
@@ -53,26 +56,79 @@ export default class RainEngine {
       )
     );
 
-    // create rain columns
-    const columnCount = Math.ceil(width / this.fontSize);
-    this.columns = Array.from(
-      { length: columnCount },
-      (_, index) =>
-        new RainColumn(
-          index * this.fontSize,
-          height,
-          this.fontSize
-        )
-    );
+    this.createRainColumns(width, height);
 
-    // drawing properties
     this.ctx.font = `${this.fontSize}px monospace`;
     this.ctx.textBaseline = "top";
     this.ctx.fillStyle = RAIN_CONFIG.colours.background;
     this.ctx.fillRect(0, 0, width, height);
 
-    // Load SVG and generate formation targets
-    void this.createFormation();
+    // void this.createFormation();
+  }
+
+  private createRainColumns(
+    width: number,
+    height: number
+  ): void {
+    this.columns = [];
+
+    const addColumn = (
+      x: number,
+      fontSize: number,
+      speedMultiplier: number,
+      lengthMultiplier: number,
+      opacity: number
+    ) => {
+      this.columns.push(
+        new RainColumn(
+          x,
+          height,
+          fontSize,
+          {
+            speedMultiplier,
+            lengthMultiplier,
+            opacity
+          }
+        )
+      );
+    };
+
+    // background
+    /*const backgroundSize = this.fontSize * 0.75;
+    const backgroundSpacing = backgroundSize * 2;
+
+    for (
+      let x = 0;
+      x < width;
+      x += backgroundSpacing
+    ) {
+      const offset = (Math.random() - 0.5) * backgroundSize * 0.5;
+      addColumn(Math.max(0, Math.min(width, x + offset)), backgroundSize, 0.65, 0.8, 0.4);
+    }*/
+
+    // main
+    for (
+      let x = 0;
+      x < width;
+      x += this.fontSize
+    ) {
+      const offset = (Math.random() - 0.5) * this.fontSize * 0.25;
+      addColumn(Math.max(0, Math.min(width, x + offset)), this.fontSize, 1, 1, 1);
+    }
+
+    // center
+    /*const centreStart = width * 0.2;
+    const centreEnd = width * 0.8;
+    const centreSpacing = this.fontSize * 0.7;
+
+    for (
+      let x = centreStart;
+      x < centreEnd;
+      x += centreSpacing
+    ) {
+      const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
+      addColumn(Math.max(0, Math.min(width, x + offset)), this.fontSize, random(0.85, 1.2), random(0.85, 1.25), 0.9);
+    }*/
   }
 
   private async createFormation(): Promise<void> {
