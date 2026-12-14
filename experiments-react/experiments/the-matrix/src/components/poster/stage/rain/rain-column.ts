@@ -92,43 +92,30 @@ export default class RainColumn {
     );
   }
 
+  update(delta: number): void {
+    this.characters.forEach(character => {
+      character.update(delta);
+      character.changeGlyph(delta);
+    });
 
-update(delta: number): void {
-  // 1. Move all characters first
-  this.characters.forEach(character => {
-    character.update(delta);
-    character.changeGlyph(delta);
-  });
+    const falling = this.characters.filter(
+      character => character.state === "falling"
+    );
 
-  // 2. Find the highest falling character
-  const falling = this.characters.filter(
-    character => character.state === "falling"
-  );
+    if (!falling.length) return;
 
-  if (!falling.length) return;
+    let topmostY = Math.min(...falling.map(character => character.y));
+    if (topmostY > this.height)
+      topmostY = -this.fontSize;
 
-  let topmostY = Math.min(
-    ...falling.map(character => character.y)
-  );
-
-  // 3. If the entire stream is off-screen, restart it above the canvas
-  if (topmostY > this.height) {
-    topmostY = -this.fontSize;
+    this.characters.forEach(character => {
+      if (character.state === "falling" && character.y > this.height + this.fontSize) {   
+        character.y = 0 - (this.characters.length * this.fontSize);
+        topmostY = character.y;
+        character.glyph = randomCharacter();
+      }
+    });
   }
-
-  // 4. Recycle characters that have passed the bottom
-  this.characters.forEach(character => {
-    if (
-      character.state === "falling" &&
-      character.y > this.height + this.fontSize
-    ) {   
-      character.y = 0 - (this.characters.length * this.fontSize);
-      topmostY = character.y;
-      character.glyph = randomCharacter();
-    }
-  });
-}
-
 
   draw(ctx: CanvasRenderingContext2D): void {
     const falling = this.characters.filter(
