@@ -63,7 +63,7 @@ export default class RainEngine {
     this.ctx.fillStyle = RAIN_CONFIG.colours.background;
     this.ctx.fillRect(0, 0, width, height);
 
-    // void this.createFormation();
+    //void this.createFormation();
   }
 
   private createRainColumns(

@@ -1,3 +1,4 @@
+
 import {
   RAIN_CONFIG,
   type CharacterState
@@ -39,15 +40,15 @@ export class RainCharacter {
     this.changeTimer = random(0, 500);
   }
 
-  update(delta: number): void {
+  update(delta: number, moveStep = false): void {
     if (this.state === "forming" && this.targetX !== null && this.targetY !== null) {
       this.x += (this.targetX - this.x) * 0.04;
       this.y += (this.targetY - this.y) * 0.04;
       return;
     }
 
-    if (this.state === "falling")
-      this.y += this.speed * delta;
+    if (this.state === "falling" && moveStep)
+      this.y += this.fontSize; // move one glyph-height at a time
   }
 
   changeGlyph(delta: number): void {
@@ -72,6 +73,8 @@ export default class RainColumn {
   speed: number;
   opacity: number;
   characters: RainCharacter[];
+  stepInterval: number;
+  stepTimer: number;
 
   constructor(
     x: number,
@@ -91,6 +94,8 @@ export default class RainColumn {
 
     this.opacity = opacity;
     this.speed = random(RAIN_CONFIG.minSpeed, RAIN_CONFIG.maxSpeed) * speedMultiplier;
+    this.stepInterval = this.fontSize / this.speed;
+    this.stepTimer = random(0, this.stepInterval);
 
     const length = Math.max(
       3,
@@ -117,25 +122,23 @@ export default class RainColumn {
   }
 
   update(delta: number): void {
+    this.stepTimer -= delta;
+    let moveStep = false;
+
+    if (this.stepTimer <= 0) {
+      moveStep = true;
+      this.stepTimer += this.stepInterval;
+    }
+
     this.characters.forEach(character => {
-      character.update(delta);
+      character.update(delta, moveStep);
       character.changeGlyph(delta);
     });
 
-    const falling = this.characters.filter(
-      character => character.state === "falling"
-    );
-
-    if (!falling.length) return;
-
-    let topmostY = Math.min(...falling.map(character => character.y));
-    if (topmostY > this.height)
-      topmostY = -this.fontSize;
-
+    // recycle characters
     this.characters.forEach(character => {
       if (character.state === "falling" && character.y > this.height + this.fontSize) {
         character.y = 0 - this.characters.length * this.fontSize;
-        topmostY = character.y;
         character.glyph = randomCharacter();
       }
     });

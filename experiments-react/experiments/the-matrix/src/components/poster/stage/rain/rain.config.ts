@@ -29,12 +29,12 @@ export const RAIN_CONFIG: RainConfig = {
     max: 18,
     widthDivisor: 65
   },
-  minSpeed: 45,
-  maxSpeed: 110,
+  minSpeed: 80,
+  maxSpeed: 120,
   minLength: 8,
   maxLength: 24,
   fadeOpacity: 0.16,
-  characterChangeInterval: 120,
+  characterChangeInterval: 200, //120,
   characters: "アカサタナハマヤラワガザダバパイキシチニヒミリウエケセテネヘメレオコソトノホモヨロ012345789",
   colours: {
     head: "#d5ffdc",
