@@ -71,16 +71,24 @@ export default class RainEngine {
   ): void {
     this.columns = [];
 
-    const addColumn = (
-      x: number,
-      fontSize: number,
-      speedMultiplier: number,
-      lengthMultiplier: number,
-      opacity: number
-    ) => {
+    const centerX = width / 2;
+    const maskWidth = this.displayWidth < 600 ? this.displayWidth * 0.8 : this.displayWidth * 0.25; // TODO: move this
+    const fadeWidth = maskWidth * 0.25;
+    const extraDensity = 1.1; // density multiplier
+
+    const addColumn = (x: number) => {
+      const depth = 0.6 + Math.random() * 0.6;
+      const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
+      const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5;
+      const speedMultiplier = depth * 2;
+
+      const xPos = Math.max(0, Math.min(width, x + offset));
+      const fontSize = this.fontSize * depth;
+      const lengthMultiplier = 1;
+
       this.columns.push(
         new RainColumn(
-          x,
+          xPos,
           height,
           fontSize,
           {
@@ -90,21 +98,32 @@ export default class RainEngine {
           }
         )
       );
-    };
+    }
 
+    // add columns
     for (let x = 0; x < width; x += this.fontSize) {
-      const depth = 0.6 + Math.random() * 0.6; // 0.8 - 1.2
-      const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
-      const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5; // opacity depth
-      const speedMultiplier = depth * 2; // speed depth
+      addColumn(x);
+    }
 
-      addColumn(
-        Math.max(0, Math.min(width, x + offset)),
-        this.fontSize * depth,
-        speedMultiplier,
-        1,
-        opacity
-      );
+    // additional central density with smooth falloff
+    const startX = centerX - maskWidth / 2 - fadeWidth;
+    const endX = centerX + maskWidth / 2 + fadeWidth;
+    const extraSpacing = this.fontSize / extraDensity;
+
+    for (let x = startX; x < endX; x += extraSpacing) {
+      const distance = Math.abs(x - centerX);
+      const innerEdge = maskWidth / 2;
+
+      let density = 1;
+
+      if (distance > innerEdge) {
+        const fade = 1 - (distance - innerEdge) / fadeWidth;
+        density = Math.max(0, Math.min(1, fade));
+      }
+
+      if (Math.random() > density) continue;
+
+      addColumn(x);
     }
   }
 
@@ -116,7 +135,7 @@ export default class RainEngine {
       const mask = await createShape(
         catSvg,
         this.displayWidth / 2,
-        this.displayHeight / 3,
+        (this.displayHeight / 5) * 2,
         maskWidth
       );
 
