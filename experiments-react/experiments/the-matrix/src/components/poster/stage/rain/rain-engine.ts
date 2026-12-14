@@ -6,9 +6,6 @@ import CatFormation from "./formation/cat-formation";
 import createCatShape from "./formation/cat-shape";
 import catSvg from "./formation/cat.svg";
 
-const random = (min: number, max: number): number =>
-  Math.random() * (max - min) + min;
-
 export default class RainEngine {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
@@ -63,7 +60,9 @@ export default class RainEngine {
     this.ctx.fillStyle = RAIN_CONFIG.colours.background;
     this.ctx.fillRect(0, 0, width, height);
 
-    //void this.createFormation();
+    // rebuild mask
+    this.catFormation = null;
+    void this.createFormation();
   }
 
   private createRainColumns(
@@ -93,7 +92,7 @@ export default class RainEngine {
       );
     };
 
-    // background
+// background
     /*const backgroundSize = this.fontSize * 0.75;
     const backgroundSpacing = backgroundSize * 2;
 
@@ -135,27 +134,49 @@ export default class RainEngine {
     const version = ++this.resizeVersion;
 
     try {
-      const targets = await createCatShape(
+      const mask = await createCatShape(
         catSvg,
         this.displayWidth / 2,
         this.displayHeight / 2,
-        this.displayWidth * 0.25,
-        this.fontSize
+        this.displayWidth * 0.25
       );
 
-      // ignore old results if the canvas has resized
+      // ignore old results if the canvas has resized.
       if (version !== this.resizeVersion) return;
 
-      this.catFormation = new CatFormation(targets);
+      this.catFormation = new CatFormation(mask);
 
-      console.log("Cat formation ready:", targets.length, "targets");
+      console.log("Shape mask ready");
     } catch (error) {
-      console.error("Unable to create cat formation:", error);
+      console.error("Unable to create shape mask:", error);
     }
   }
 
+  private updateShapeMembership(): void {
+    if (!this.catFormation) return;
+
+    this.columns.forEach(column => {
+      column.characters.forEach(character => {
+        if (character.state !== "falling") {
+          character.isInsideShape = false;
+          return;
+        }
+
+        // Check the approximate centre of the glyph.
+        const characterX = character.x + character.fontSize / 2;
+        const characterY = character.y + character.fontSize / 2;
+
+        character.isInsideShape =
+          this.catFormation!.isInsideShape(
+            characterX,
+            characterY
+          );
+      });
+    });
+  }
+
   private update(delta: number): void {
-    this.assignCharacters();
+    this.updateShapeMembership();
 
     this.columns.forEach(column => {
       column.update(delta);
@@ -172,32 +193,6 @@ export default class RainEngine {
     // rain
     this.columns.forEach(column => {
       column.draw(ctx);
-    });
-  }
-
-  private assignCharacters(): void {
-    if (!this.catFormation) return;
-
-    // zone surrounding the cat
-    const zoneWidth = this.displayWidth * 0.6;
-    const zoneHeight = this.displayHeight * 0.6;
-    const centerX = this.displayWidth / 2;
-    const centerY = this.displayHeight / 2;
-
-    this.columns.forEach(column => {
-      column.characters.forEach(character => {
-        if (character.state !== "falling") return;
-
-        const insideZone =
-          character.x > centerX - zoneWidth / 2 &&
-          character.x < centerX + zoneWidth / 2 &&
-          character.y > centerY - zoneHeight / 2 &&
-          character.y < centerY + zoneHeight / 2;
-
-        if (insideZone) {
-          this.catFormation?.assign(character);
-        }
-      });
     });
   }
 

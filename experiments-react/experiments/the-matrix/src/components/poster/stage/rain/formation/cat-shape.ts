@@ -1,24 +1,24 @@
-export interface FormationTarget {
+export interface CatShapeMask {
   x: number;
   y: number;
+  width: number;
+  height: number;
+  alpha: Uint8ClampedArray;
 }
 
 export default async function createCatShape(
   svgUrl: string,
   centerX: number,
   centerY: number,
-  targetWidth: number,
-  spacing: number
-): Promise<FormationTarget[]> {
+  targetWidth: number
+): Promise<CatShapeMask> {
   const image = new Image();
   image.src = svgUrl;
   await image.decode();
 
-  // calculate dimensions
   const aspectRatio = image.naturalHeight / image.naturalWidth;
   const targetHeight = targetWidth * aspectRatio;
 
-  // offscreen canvas for the mask
   const canvas = document.createElement("canvas");
   canvas.width = Math.ceil(targetWidth);
   canvas.height = Math.ceil(targetHeight);
@@ -27,28 +27,24 @@ export default async function createCatShape(
   if (!ctx)
     throw new Error("Unable to create cat shape canvas");
 
-  // draw SVG into the mask
   ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
 
-  // read pixel data
   const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
-  const targets: FormationTarget[] = [];
+  // store alpha channel
+  const alpha = new Uint8ClampedArray(
+    canvas.width * canvas.height
+  );
 
-  // points inside the silhouette
-  for (let y = 0; y < canvas.height; y += spacing) {
-    for (let x = 0; x < canvas.width; x += spacing) {
-      const index = (y * canvas.width + x) * 4;
-      const alpha = imageData.data[index + 3];
-
-      if (alpha > 128) {
-        targets.push({
-          x: centerX - canvas.width / 2 + x,
-          y: centerY - canvas.height / 2 + y
-        });
-      }
-    }
+  for (let i = 0; i < alpha.length; i++) {
+    alpha[i] = imageData.data[i * 4 + 3];
   }
 
-  return targets;
+  return {
+    x: centerX - canvas.width / 2,
+    y: centerY - canvas.height / 2,
+    width: canvas.width,
+    height: canvas.height,
+    alpha
+  };
 }

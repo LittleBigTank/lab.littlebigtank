@@ -1,4 +1,3 @@
-
 import {
   RAIN_CONFIG,
   type CharacterState
@@ -25,6 +24,7 @@ export class RainCharacter {
   targetX: number | null = null;
   targetY: number | null = null;
   changeTimer: number;
+  isInsideShape = false;
 
   constructor(
     x: number,
@@ -40,15 +40,19 @@ export class RainCharacter {
     this.changeTimer = random(0, 500);
   }
 
-  update(delta: number, moveStep = false): void {
-    if (this.state === "forming" && this.targetX !== null && this.targetY !== null) {
+  update(_delta: number, moveStep = false): void {
+    /*if (
+      this.state === "forming" &&
+      this.targetX !== null &&
+      this.targetY !== null
+    ) {
       this.x += (this.targetX - this.x) * 0.04;
       this.y += (this.targetY - this.y) * 0.04;
       return;
-    }
+    }*/
 
     if (this.state === "falling" && moveStep)
-      this.y += this.fontSize; // move one glyph-height at a time
+      this.y += this.fontSize;
   }
 
   changeGlyph(delta: number): void {
@@ -135,11 +139,14 @@ export default class RainColumn {
       character.changeGlyph(delta);
     });
 
-    // recycle characters
     this.characters.forEach(character => {
-      if (character.state === "falling" && character.y > this.height + this.fontSize) {
+      if (
+        character.state === "falling" &&
+        character.y > this.height + this.fontSize
+      ) {
         character.y = 0 - this.characters.length * this.fontSize;
         character.glyph = randomCharacter();
+        character.isInsideShape = false;
       }
     });
   }
@@ -161,17 +168,11 @@ export default class RainColumn {
     ctx.globalAlpha = this.opacity;
 
     this.characters.forEach(character => {
-      if (character.state === "formed") {
+      /*if (character.state === "formed" || character.state === "forming") {
         ctx.fillStyle = RAIN_CONFIG.colours.head;
         ctx.fillText(character.glyph, character.x, character.y);
         return;
-      }
-
-      if (character.state === "forming") {
-        ctx.fillStyle = RAIN_CONFIG.colours.head;
-        ctx.fillText(character.glyph, character.x, character.y);
-        return;
-      }
+      }*/
 
       const distance = head ? head.y - character.y : 0;
       const opacity = Math.max(
@@ -179,7 +180,11 @@ export default class RainColumn {
         1 - distance / (this.characters.length * this.fontSize)
       );
 
-      ctx.fillStyle = character === head ? RAIN_CONFIG.colours.head : `rgba(53, 199, 89, ${opacity})`;
+      if (character.isInsideShape)
+        ctx.fillStyle = character === head ? "#b9e3ff" : `rgba(22, 140, 255, ${opacity})`;
+      else
+        ctx.fillStyle = character === head ? RAIN_CONFIG.colours.head : `rgba(53, 199, 89, ${opacity})`;
+
       ctx.fillText(character.glyph, character.x, character.y);
     });
 

@@ -1,65 +1,28 @@
-
-import type { FormationTarget } from "./cat-shape";
-import type { RainCharacter } from "../rain-column";
+import type { CatShapeMask } from "./cat-shape";
 
 export default class CatFormation {
-  private targets: FormationTarget[];
-  private occupied = new Set<number>();
+  private mask: CatShapeMask;
 
-  constructor(targets: FormationTarget[]) {
-    this.targets = targets;
+  constructor(mask: CatShapeMask) {
+    this.mask = mask;
   }
 
-  /*
   isInsideShape(x: number, y: number): boolean {
-    const tolerance = 30;
+    const localX = Math.floor(x - this.mask.x);
+    const localY = Math.floor(y - this.mask.y);
 
-    return this.targets.some((target) => {
-      const distance = Math.hypot(
-        target.x - x,
-        target.y - y
-      );
+    // outside boundaries
+    if (
+      localX < 0 ||
+      localY < 0 ||
+      localX >= this.mask.width ||
+      localY >= this.mask.height
+    ) {
+      return false;
+    }
 
-      return distance < tolerance;
-    });
-  }
-  */
+    const index = localY * this.mask.width + localX;
 
-  assign(character: RainCharacter): boolean {
-    //if (this.isInsideShape(character.x, character.y))
-    //  return false;
-
-    let nearestIndex = -1;
-    let nearestDistance = 100;
-
-    this.targets.forEach((target, index) => {
-      if (this.occupied.has(index)) return;
-      if (target.y <= character.y) return;
-
-      const distance = Math.hypot(
-        target.x - character.x,
-        target.y - character.y
-      );
-
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearestIndex = index;
-      }
-    });
-
-    if (nearestIndex === -1) return false;
-
-    const target = this.targets[nearestIndex];
-    character.targetX = target.x;
-    character.targetY = target.y;
-    character.state = "forming";
-
-    this.occupied.add(nearestIndex);
-
-    return true;
-  }
-
-  getTargetCount(): number {
-    return this.targets.length;
+    return this.mask.alpha[index] > 128;
   }
 }
