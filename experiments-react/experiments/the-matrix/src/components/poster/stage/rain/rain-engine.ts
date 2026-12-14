@@ -92,16 +92,6 @@ export default class RainEngine {
       );
     };
 
-    // main
-    /*for (
-      let x = 0;
-      x < width;
-      x += this.fontSize
-    ) {
-      const offset = (Math.random() - 0.5) * this.fontSize * 0.25;
-      addColumn(Math.max(0, Math.min(width, x + offset)), this.fontSize, 1, 1, 1);
-    }*/
-
     for (let x = 0; x < width; x += this.fontSize) {
       const depth = 0.6 + Math.random() * 0.6; // 0.8 - 1.2
       const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
