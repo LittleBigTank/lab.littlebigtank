@@ -180,12 +180,20 @@ export default class RainColumn {
         1 - distance / (this.characters.length * this.fontSize)
       );
 
-      if (character.isInsideShape)
-        ctx.fillStyle = character === head ? "#b9e3ff" : `rgba(22, 140, 255, ${opacity})`;
-      else
-        ctx.fillStyle = character === head ? RAIN_CONFIG.colours.head : `rgba(53, 199, 89, ${opacity})`;
+      if (character.isInsideShape) {
+        ctx.save();
 
-      ctx.fillText(character.glyph, character.x, character.y);
+        ctx.globalAlpha = this.opacity;
+        ctx.font = `${this.fontSize * 1.2}px monospace`;
+        ctx.fillStyle = "#caffd4";
+        ctx.shadowColor = "#35ff75";
+        ctx.shadowBlur = 12;
+        ctx.fillText(character.glyph, character.x, character.y);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = character === head ? RAIN_CONFIG.colours.head : `rgba(53, 199, 89, ${opacity})`;
+        ctx.fillText(character.glyph, character.x, character.y);
+      }
     });
 
     ctx.restore();
