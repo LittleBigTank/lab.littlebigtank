@@ -1,7 +1,4 @@
-import {
-  RAIN_CONFIG,
-  type CharacterState
-} from "./rain.config";
+import { RAIN_CONFIG } from "./rain.config";
 
 const random = (min: number, max: number): number =>
   Math.random() * (max - min) + min;
@@ -20,7 +17,6 @@ export class RainCharacter {
   fontSize: number;
   speed: number;
   glyph: string;
-  state: CharacterState = "falling";
   targetX: number | null = null;
   targetY: number | null = null;
   changeTimer: number;
@@ -41,17 +37,7 @@ export class RainCharacter {
   }
 
   update(_delta: number, moveStep = false): void {
-    /*if (
-      this.state === "forming" &&
-      this.targetX !== null &&
-      this.targetY !== null
-    ) {
-      this.x += (this.targetX - this.x) * 0.04;
-      this.y += (this.targetY - this.y) * 0.04;
-      return;
-    }*/
-
-    if (this.state === "falling" && moveStep)
+    if (moveStep)
       this.y += this.fontSize;
   }
 
@@ -141,7 +127,6 @@ export default class RainColumn {
 
     this.characters.forEach(character => {
       if (
-        character.state === "falling" &&
         character.y > this.height + this.fontSize
       ) {
         character.y = 0 - this.characters.length * this.fontSize;
@@ -152,12 +137,8 @@ export default class RainColumn {
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
-    const falling = this.characters.filter(
-      character => character.state === "falling"
-    );
-
-    const head = falling.length
-      ? falling.reduce((latest, character) =>
+    const head = this.characters.length
+      ? this.characters.reduce((latest, character) =>
           character.y > latest.y ? character : latest
         )
       : null;
@@ -168,12 +149,6 @@ export default class RainColumn {
     ctx.globalAlpha = this.opacity;
 
     this.characters.forEach(character => {
-      /*if (character.state === "formed" || character.state === "forming") {
-        ctx.fillStyle = RAIN_CONFIG.colours.head;
-        ctx.fillText(character.glyph, character.x, character.y);
-        return;
-      }*/
-
       const distance = head ? head.y - character.y : 0;
       const opacity = Math.max(
         0.12,

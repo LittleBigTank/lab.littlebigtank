@@ -1,8 +1,3 @@
-export type CharacterState =
-  | "falling";/*
-  | "forming"
-  | "formed";*/
-
 export interface RainConfig {
   fontSize: {
     min: number;
@@ -29,12 +24,12 @@ export const RAIN_CONFIG: RainConfig = {
     max: 18,
     widthDivisor: 65
   },
-  minSpeed: 130,
-  maxSpeed: 130,
-  minLength: 40,
+  minSpeed: 60,
+  maxSpeed: 60,
+  minLength: 30,
   maxLength: 60,
-  fadeOpacity: 0.16,
-  characterChangeInterval: 200, //120,
+  fadeOpacity: 0.4,
+  characterChangeInterval: 400,
   characters: "アカサタナハマヤラワガザダバパイキシチニヒミリウエケセテネヘメレオコソトノホモヨロ", //012345789",
   colours: {
     head: "#d5ffdc",

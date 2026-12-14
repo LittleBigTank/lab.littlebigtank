@@ -2,15 +2,15 @@
 import RainColumn from "./rain-column";
 import { RAIN_CONFIG } from "./rain.config";
 
-import CatFormation from "./formation/cat-formation";
-import createCatShape from "./formation/cat-shape";
-import catSvg from "./formation/cat.svg";
+import MaskFormation from "./mask/mask-formation";
+import { createShape } from "./mask/mask-shape";
+import catSvg from "../../../../assets/cat.svg";
 
 export default class RainEngine {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
 
-  private catFormation: CatFormation | null = null;
+  private maskFormation: MaskFormation | null = null;
 
   private displayWidth = 0;
   private displayHeight = 0;
@@ -61,7 +61,7 @@ export default class RainEngine {
     this.ctx.fillRect(0, 0, width, height);
 
     // rebuild mask
-    this.catFormation = null;
+    this.maskFormation = null;
     void this.createFormation();
   }
 
@@ -92,59 +92,48 @@ export default class RainEngine {
       );
     };
 
-// background
-    /*const backgroundSize = this.fontSize * 0.75;
-    const backgroundSpacing = backgroundSize * 2;
-
-    for (
-      let x = 0;
-      x < width;
-      x += backgroundSpacing
-    ) {
-      const offset = (Math.random() - 0.5) * backgroundSize * 0.5;
-      addColumn(Math.max(0, Math.min(width, x + offset)), backgroundSize, 0.65, 0.8, 0.4);
-    }*/
-
     // main
-    for (
+    /*for (
       let x = 0;
       x < width;
       x += this.fontSize
     ) {
       const offset = (Math.random() - 0.5) * this.fontSize * 0.25;
       addColumn(Math.max(0, Math.min(width, x + offset)), this.fontSize, 1, 1, 1);
-    }
-
-    // center
-    /*const centreStart = width * 0.2;
-    const centreEnd = width * 0.8;
-    const centreSpacing = this.fontSize * 0.7;
-
-    for (
-      let x = centreStart;
-      x < centreEnd;
-      x += centreSpacing
-    ) {
-      const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
-      addColumn(Math.max(0, Math.min(width, x + offset)), this.fontSize, random(0.85, 1.2), random(0.85, 1.25), 0.9);
     }*/
+
+    for (let x = 0; x < width; x += this.fontSize) {
+      const depth = 0.6 + Math.random() * 0.6; // 0.8 - 1.2
+      const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
+      const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5; // opacity depth
+      const speedMultiplier = depth * 2; // speed depth
+
+      addColumn(
+        Math.max(0, Math.min(width, x + offset)),
+        this.fontSize * depth,
+        speedMultiplier,
+        1,
+        opacity
+      );
+    }
   }
 
   private async createFormation(): Promise<void> {
     const version = ++this.resizeVersion;
+    const maskWidth = this.displayWidth < 600 ? this.displayWidth * 0.8 : this.displayWidth * 0.25;
 
     try {
-      const mask = await createCatShape(
+      const mask = await createShape(
         catSvg,
         this.displayWidth / 2,
-        this.displayHeight / 2,
-        this.displayWidth * 0.25
+        this.displayHeight / 3,
+        maskWidth
       );
 
       // ignore old results if the canvas has resized.
       if (version !== this.resizeVersion) return;
 
-      this.catFormation = new CatFormation(mask);
+      this.maskFormation = new MaskFormation(mask);
 
       console.log("Shape mask ready");
     } catch (error) {
@@ -153,21 +142,16 @@ export default class RainEngine {
   }
 
   private updateShapeMembership(): void {
-    if (!this.catFormation) return;
+    if (!this.maskFormation) return;
 
     this.columns.forEach(column => {
       column.characters.forEach(character => {
-        if (character.state !== "falling") {
-          character.isInsideShape = false;
-          return;
-        }
-
-        // Check the approximate centre of the glyph.
+        // centre of the glyph
         const characterX = character.x + character.fontSize / 2;
         const characterY = character.y + character.fontSize / 2;
 
         character.isInsideShape =
-          this.catFormation!.isInsideShape(
+          this.maskFormation!.isInsideMask(
             characterX,
             characterY
           );

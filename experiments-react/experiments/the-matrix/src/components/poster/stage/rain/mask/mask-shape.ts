@@ -1,4 +1,4 @@
-export interface CatShapeMask {
+export interface ShapeMask {
   x: number;
   y: number;
   width: number;
@@ -6,12 +6,12 @@ export interface CatShapeMask {
   alpha: Uint8ClampedArray;
 }
 
-export default async function createCatShape(
+export const createShape = async(
   svgUrl: string,
   centerX: number,
   centerY: number,
   targetWidth: number
-): Promise<CatShapeMask> {
+): Promise<ShapeMask> => {
   const image = new Image();
   image.src = svgUrl;
   await image.decode();
@@ -25,7 +25,7 @@ export default async function createCatShape(
 
   const ctx = canvas.getContext("2d");
   if (!ctx)
-    throw new Error("Unable to create cat shape canvas");
+    throw new Error("Unable to create shape canvas");
 
   ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
 

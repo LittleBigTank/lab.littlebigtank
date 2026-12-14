@@ -1,13 +1,13 @@
-import type { CatShapeMask } from "./cat-shape";
+import type { ShapeMask } from "./mask-shape";
 
-export default class CatFormation {
-  private mask: CatShapeMask;
+export default class MaskFormation {
+  private mask: ShapeMask;
 
-  constructor(mask: CatShapeMask) {
+  constructor(mask: ShapeMask) {
     this.mask = mask;
   }
 
-  isInsideShape(x: number, y: number): boolean {
+  isInsideMask(x: number, y: number): boolean {
     const localX = Math.floor(x - this.mask.x);
     const localY = Math.floor(y - this.mask.y);
 
