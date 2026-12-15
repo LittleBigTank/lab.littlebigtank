@@ -5,11 +5,11 @@
     top: 40px;
     transform: translateX(-50%);
     width: 90%;
-    max-width: 800px;
+    max-width: 1000px;
     z-index: 2;
 
     display: flex;
-    justify-content: space-between; //space-evenly;
+    justify-content: space-between;
     align-items: center;
     font-size: 2rem;
     gap: 2rem;
@@ -17,8 +17,19 @@
     color: #fff;
     text-transform: uppercase;
 
-    filter:
+    /*filter:
         drop-shadow(0 0 4px #71a077)
         drop-shadow(0 0 10px #71a077)
-        drop-shadow(0 0 20px #71a077);
+        drop-shadow(0 0 20px #71a077);*/
+
+    color: #fff;
+    text-shadow:
+        0 0 4px #71a077,
+        0 0 4px #71a077,
+        0 0 4px #71a077,
+        0 0 8px #71a077,
+        0 0 8px #71a077,
+        0 0 12px #71a077,
+        0 0 12px #71a077,
+        0 0 16px rgba(113, 160, 119, 0.95);
 }
