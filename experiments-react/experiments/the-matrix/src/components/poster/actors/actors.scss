@@ -1,9 +1,10 @@
 .actors {
+    font-family: "OCRRegular", sans-serif;
     position: absolute;
     left: 50%;
     top: 40px;
     transform: translateX(-50%);
-    width: 80%;
+    width: 90%;
     max-width: 800px;
     z-index: 2;
 
@@ -11,6 +12,7 @@
     justify-content: space-between; //space-evenly;
     align-items: center;
     font-size: 2rem;
+    gap: 2rem;
 
     color: #fff;
     text-transform: uppercase;
