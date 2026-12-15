@@ -1,10 +1,12 @@
 .title {
-    position: absolute;
-    left: 50%;
-    bottom: 40px;
-    transform: translateX(-50%);
+    //position: absolute;
+    //left: 50%;
+    //bottom: 40px;
+    //transform: translateX(-50%);
     width: 80%;
     max-width: 480px;
+    background: linear-gradient(90deg, rgba(255, 0, 0, 0) 0%, rgba(255, 0, 0, 0.8) 40%, rgba(255, 0, 0, 0.8) 60%, rgba(255, 0, 0, 0) 100%);
+    
 
     svg {
         display: block;

@@ -1,14 +1,16 @@
 import "./poster.scss";
 
 // components
+import Actors from "./actors/actors";
 import Stage from "./stage/stage";
-import Title from "./title/title";
+import TitleCredits from "./title-credits/title-credits";
 
 const Poster = () => {
     return (
         <div className="poster">
+            <Actors />
             <Stage />
-            <Title />
+            <TitleCredits />
         </div>
     );
 };

@@ -77,8 +77,8 @@ export default class RainEngine {
     const extraDensity = 1.1; // density multiplier
 
     const addColumn = (x: number) => {
-      const depth = 0.6 + Math.random() * 0.6;
-      const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
+      const depth = 1;//0.6 + Math.random() * 0.6;
+      const offset = 0; //(Math.random() - 0.5) * this.fontSize * 0.6;
       const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5;
       const speedMultiplier = depth * 2;
 
@@ -106,6 +106,7 @@ export default class RainEngine {
     }
 
     // additional central density with smooth falloff
+    /*
     const startX = centerX - maskWidth / 2 - fadeWidth;
     const endX = centerX + maskWidth / 2 + fadeWidth;
     const extraSpacing = this.fontSize / extraDensity;
@@ -124,7 +125,7 @@ export default class RainEngine {
       if (Math.random() > density) continue;
 
       addColumn(x);
-    }
+    }*/
   }
 
   private async createFormation(): Promise<void> {

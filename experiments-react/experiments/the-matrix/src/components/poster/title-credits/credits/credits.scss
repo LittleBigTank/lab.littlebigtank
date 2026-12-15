@@ -1,0 +1,115 @@
+@import "../../../../styles/mixins.scss";
+
+.credits {
+  font-family: "UltraCondensed", sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  color: #fff;
+  text-transform: uppercase;
+  padding: 2rem 1rem 0.5rem;
+  zoom: 0.8;
+
+  p {
+    padding: 0;
+    margin: 0;
+
+    .no-wrap {
+      white-space: nowrap;
+    }
+
+    &.icon-row {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      //text-transform: lowercase;
+      //font-size: 24px;
+      gap: 1rem;
+
+      div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .icon-block {
+        display: flex;
+        flex-direction: column;
+
+        span {
+          display: flex;
+          font-size: 10px;
+          line-height: 1em;
+          letter-spacing: 0.5em;
+          zoom: 0.6;
+        }
+      }
+
+      .icon,
+      .icon-color {
+        display: inline-block;
+        height: 28px;
+        width: auto;
+
+        &.studio-canal {
+          height: 14px;
+        }
+      }
+
+      .icon path,
+      .icon polygon {
+        fill: #fff;
+      }
+
+      .icon-color {
+        color: #fff;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &.link-line {
+      font-family: monospace;
+      text-transform: lowercase;
+      letter-spacing: 0.25em;
+    }
+  }
+
+  .line {
+    display: block;
+  }
+  
+  .chunk {
+    display: inline-block;
+    margin-right: 10px;
+  }
+
+  .large {
+    font-size: 32px;
+  }
+
+  .double-line {
+    display: inline-block;
+    text-align: right;
+    line-height: 1em;
+    padding-right: 3px;
+
+    span {
+      display: block;
+    }
+  }
+
+  .sub-wrap {
+    position: relative;
+    margin-right: 2px;
+
+    sub {
+      position: absolute;
+      top: 10px;
+      font-size: 12px;
+    }
+  }
+}

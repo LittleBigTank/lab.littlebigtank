@@ -1,0 +1,22 @@
+.actors {
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 800px;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between; //space-evenly;
+    align-items: center;
+    font-size: 2rem;
+
+    color: #fff;
+    text-transform: uppercase;
+
+    filter:
+        drop-shadow(0 0 4px #71a077)
+        drop-shadow(0 0 10px #71a077)
+        drop-shadow(0 0 20px #71a077);
+}
