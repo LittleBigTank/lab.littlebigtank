@@ -1,28 +1,29 @@
+@use "../../../styles/variables";
+@use "../../../styles/mixins";
+
 .actors {
     font-family: "OCRRegular", sans-serif;
     position: absolute;
     left: 50%;
-    top: 40px;
+    top: 20px;
     transform: translateX(-50%);
-    width: 90%;
+    width: 100%;
     max-width: 1000px;
+    padding: 0 0.5rem;
+    padding-left: mixins.fluid(0.5rem, 1rem, 'default', 'xs');
+    padding-right: mixins.fluid(0.5rem, 1rem, 'default', 'xs');
     z-index: 2;
 
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    font-size: 2rem;
-    gap: 2rem;
+    gap: 1rem;
 
+    font-size: 1.25rem;
+    line-height: 1em;
     color: #fff;
     text-transform: uppercase;
-
-    /*filter:
-        drop-shadow(0 0 4px #71a077)
-        drop-shadow(0 0 10px #71a077)
-        drop-shadow(0 0 20px #71a077);*/
-
-    color: #fff;
     text-shadow:
         0 0 4px #71a077,
         0 0 4px #71a077,
@@ -32,4 +33,27 @@
         0 0 12px #71a077,
         0 0 12px #71a077,
         0 0 16px rgba(113, 160, 119, 0.95);
+
+    /*filter:
+        drop-shadow(0 0 4px #71a077)
+        drop-shadow(0 0 10px #71a077)
+        drop-shadow(0 0 20px #71a077);*/
+
+
+  @media (min-width: variables.$breakpoint-xs) {
+    top: 40px;
+    flex-direction: row;
+    width: mixins.fluid(93%, 80%, 'xs', 'md');
+    font-size: mixins.fluid(1.25rem, 1.5rem, 'xs', 'md');
+    padding: 0;
+  }
+
+  @media (min-width: variables.$breakpoint-md) {
+    width: 80%;
+    font-size: mixins.fluid(1.5rem, 2rem, 'md', 'lg');
+  }
+
+  @media (min-width: variables.$breakpoint-lg) {
+    font-size: 2rem;
+  }
 }

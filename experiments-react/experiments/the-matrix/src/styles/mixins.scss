@@ -1,24 +1,45 @@
-@mixin fluid(
-  $property,
-  $from,
-  $to,
-  $vp-min,
-  $vp-max,
-  $unit: vw
-) {
-  $min: min($from, $to);
-  $max: max($from, $to);
+@use "sass:math";
+@use "sass:map";
+@use "./variables";
 
-  #{$property}: clamp(
-    #{$min},
-    calc(
-      #{$from} +
-      (#{'100' + $unit} - #{$vp-min}) *
-      (
-        (#{$to} - #{$from}) /
-        (#{$vp-max} - #{$vp-min})
-      )
-    ),
-    #{$max}
-  );
+$breakpoints: (
+    default: 320px,
+    xs: variables.$breakpoint-xs,
+    sm: variables.$breakpoint-sm,
+    md: variables.$breakpoint-md,
+    md2: variables.$breakpoint-md2,
+    lg: variables.$breakpoint-lg,
+    xl: variables.$breakpoint-xl,
+    xl2: variables.$breakpoint-xl2,
+    xl3: variables.$breakpoint-xl3,
+    xl4: variables.$breakpoint-xl4,
+    xl5: variables.$breakpoint-xl5
+);
+
+@function bp($name) {
+    @return map.get($breakpoints, $name);
+}
+
+@function fluid(
+    $from,
+    $to,
+    $bp-min,
+    $bp-max,
+    $unit: vw
+) {
+    $min: min($from, $to);
+    $max: max($from, $to);
+
+    @return clamp(
+        #{$min},
+        calc(
+            #{$from} +
+            (#{'100' + $unit} - #{bp($bp-min)}) *
+            (
+                (#{$to} - #{$from}) /
+                (#{bp($bp-max)} - #{bp($bp-min)})
+            )
+        ),
+        #{$max}
+    );
 }
