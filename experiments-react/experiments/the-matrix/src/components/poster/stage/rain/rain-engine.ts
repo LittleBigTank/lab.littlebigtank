@@ -53,7 +53,8 @@ export default class RainEngine {
       )
     );
 
-    this.createRainColumns(width, height);
+    const maskWidth = this.displayWidth < 600 ? this.displayWidth * 0.8 : this.displayWidth * 0.25;
+    this.createRainColumns(width, height, maskWidth);
 
     this.ctx.font = `${this.fontSize}px monospace`;
     this.ctx.textBaseline = "top";
@@ -62,28 +63,28 @@ export default class RainEngine {
 
     // rebuild mask
     this.maskFormation = null;
-    void this.createFormation();
+    void this.createFormation(maskWidth);
   }
 
   private createRainColumns(
     width: number,
-    height: number
+    height: number,
+    maskWidth: number
   ): void {
     this.columns = [];
 
     const centerX = width / 2;
-    const maskWidth = this.displayWidth < 600 ? this.displayWidth * 0.8 : this.displayWidth * 0.25; // TODO: move this
-    const fadeWidth = maskWidth * 0.25;
-    const extraDensity = 1.1; // density multiplier
+    const fadeWidth = maskWidth * 0.1; 0.25
+    const extraDensity = 1; // density multiplier
 
     const addColumn = (x: number) => {
-      const depth = 1;//0.6 + Math.random() * 0.6;
-      const offset = 0; //(Math.random() - 0.5) * this.fontSize * 0.6;
+      const depth = 0.6 + Math.random() * 0.6;
+      const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
       const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5;
       const speedMultiplier = depth * 2;
 
       const xPos = Math.max(0, Math.min(width, x + offset));
-      const fontSize = this.fontSize * depth;
+      const fontSize = Math.floor(this.fontSize * depth);
       const lengthMultiplier = 1;
 
       this.columns.push(
@@ -101,12 +102,11 @@ export default class RainEngine {
     }
 
     // add columns
-    for (let x = 0; x < width; x += this.fontSize) {
+    for (let x = 0; x < width; x += this.fontSize * 2) {
       addColumn(x);
     }
 
     // additional central density with smooth falloff
-    /*
     const startX = centerX - maskWidth / 2 - fadeWidth;
     const endX = centerX + maskWidth / 2 + fadeWidth;
     const extraSpacing = this.fontSize / extraDensity;
@@ -125,12 +125,13 @@ export default class RainEngine {
       if (Math.random() > density) continue;
 
       addColumn(x);
-    }*/
+    }
   }
 
-  private async createFormation(): Promise<void> {
+  private async createFormation(
+    maskWidth: number
+  ): Promise<void> {
     const version = ++this.resizeVersion;
-    const maskWidth = this.displayWidth < 600 ? this.displayWidth * 0.8 : this.displayWidth * 0.25;
 
     try {
       const mask = await createShape(
@@ -144,8 +145,6 @@ export default class RainEngine {
       if (version !== this.resizeVersion) return;
 
       this.maskFormation = new MaskFormation(mask);
-
-      console.log("Shape mask ready");
     } catch (error) {
       console.error("Unable to create shape mask:", error);
     }
