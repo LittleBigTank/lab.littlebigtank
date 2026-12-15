@@ -116,12 +116,6 @@ const Credits = () => {
                     <WarnerBros className="icon-color" aria-label="Warner Bros." />
                 </span>
             </p>
-
-            <p className="link-line">
-                <a href="https://www.warnerbros.com/movies/the-matrix-resurrections" target="_blank">
-                    www.whatisthematrix.com
-                </a>
-            </p>
         </div>
     );
 };

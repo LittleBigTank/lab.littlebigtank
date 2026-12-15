@@ -16,7 +16,7 @@ export default function RainCanvas() {
         observer.observe(canvas.parentElement);
 
         const engine = new RainEngine(canvas);
-        engine.start();
+        //engine.start();
 
         return () => {
             observer.disconnect();

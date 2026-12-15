@@ -1,4 +1,5 @@
-@import "../../../../styles/mixins.scss";
+@use "../../../../styles/mixins";
+@use "../../../../styles/variables";
 
 .credits {
   font-family: "UltraCondensed", sans-serif;
@@ -6,8 +7,9 @@
   line-height: 22px;
   color: #fff;
   text-transform: uppercase;
-  padding: 2rem 1rem 0.5rem;
-  zoom: 0.8;
+  padding: 0 1rem;
+  zoom: 0.3;
+  zoom: mixins.fluid(0.3, 0.45, 'default', 'xs');
 
   p {
     padding: 0;
@@ -134,11 +136,16 @@
         text-decoration: underline;
       }
     }
+  }
 
-    &.link-line {
-      font-family: monospace;
-      text-transform: lowercase;
-      letter-spacing: 0.25em;
-    }
+  @media (min-width: variables.$breakpoint-xs) {
+    zoom: mixins.fluid(0.45, 0.55, 'xs', 'sm');
+  }
+
+  @media (min-width: variables.$breakpoint-sm) {
+    zoom: mixins.fluid(0.55, 0.7, 'sm', 'md');
+  }
+  @media (min-width: variables.$breakpoint-md) {
+    zoom: mixins.fluid(0.7, 0.8, 'md', 'md2');
   }
 }
