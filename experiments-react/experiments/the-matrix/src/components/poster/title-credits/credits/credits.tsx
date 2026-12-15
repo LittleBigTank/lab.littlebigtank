@@ -14,7 +14,7 @@ const Credits = () => {
                 <span className="large no-wrap">Warner Bros.</span> <span className="no-wrap">presents</span>
             </p>
             <p>
-                <span className="no-wrap">in association with</span> <span className="large no-wrap">Village Roadshow Pictures - Grucho Film Partnership</span>
+                <span className="no-wrap">in association with</span> <span className="large no-wrap">Village Roadshow Pictures-Grucho Film Partnership</span>
             </p>
             <p>
                 <span className="line">
@@ -80,21 +80,15 @@ const Credits = () => {
             </p>
 
             <p className="icon-row">
-                <div>
-                    <span className="icon-block">
-                        <VillageRoadshowPicturesLogo className="icon" aria-label="Village Roadshow Pictures" />
-                        <span>Village Roadshow Pictures</span>
-                    </span>
-                    <span className="icon-block">
-                        <SilverPictures className="icon" aria-label="Silver Pictures" />
-                        <span>
-                            Silver
-                            <br />
-                            Pictures
-                        </span>
-                    </span>
-                    <RRated className="icon" aria-label="R Rated" />
-                </div>
+                <span className="icon-with-stacked-text">
+                    <VillageRoadshowPicturesLogo className="icon" aria-label="Village Roadshow Pictures" />
+                    <span className="icon-text">Village Roadshow Pictures</span>
+                </span>
+
+                <SilverPictures className="icon" aria-label="Silver Pictures" />
+
+                <RRated className="icon" aria-label="R Rated" />
+
                 <p>
                     <span className="chunk no-wrap">
                         <span className="double-line">
@@ -112,9 +106,15 @@ const Credits = () => {
                         <span className="large">The Wachowski Brothers</span>
                     </span>
                 </p>
-                <div>
+
+                <span className="icon-warner-bros">
+                    <span className="stacked-icon-text">
+                        <span className="icon-text">Warner Bros.</span>
+                        <span className="icon-text">A Time Warner Entertainment Company</span>
+                        <span className="icon-text">1999 Warner Bros. All Rights Reserved</span>
+                    </span>
                     <WarnerBros className="icon-color" aria-label="Warner Bros." />
-                </div>
+                </span>
             </p>
 
             <p className="link-line">

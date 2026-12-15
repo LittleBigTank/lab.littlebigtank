@@ -17,13 +17,46 @@
       white-space: nowrap;
     }
 
+    .line {
+      display: block;
+    }
+    
+    .chunk {
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    .large {
+      font-size: 32px;
+    }
+
+    .double-line {
+      display: inline-block;
+      text-align: right;
+      line-height: 1em;
+      padding-right: 3px;
+
+      span {
+        display: block;
+      }
+    }
+
+    .sub-wrap {
+      position: relative;
+      margin-right: 2px;
+
+      sub {
+        position: absolute;
+        top: 10px;
+        font-size: 12px;
+      }
+    }
+
     &.icon-row {
       display: flex;
       flex-direction: row;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      //text-transform: lowercase;
-      //font-size: 24px;
       gap: 1rem;
 
       div {
@@ -33,16 +66,47 @@
         gap: 1rem;
       }
 
-      .icon-block {
-        display: flex;
-        flex-direction: column;
+      .icon-with-stacked-text {
+        font-family: monospace;
 
-        span {
-          display: flex;
+        .icon {
+          height: 20px;
+          margin-bottom: 4px;
+        }
+
+        .icon-text {
+          display: block;
           font-size: 10px;
           line-height: 1em;
-          letter-spacing: 0.5em;
           zoom: 0.6;
+        }
+      }
+      
+      .icon-warner-bros{
+        display: flex;
+        align-items: end;
+        font-family: monospace;
+
+        .stacked-icon-text {
+          display: flex;
+          flex-direction: column;
+          padding-right: 3px;
+        }
+
+        .icon-text {
+          display: block;
+          font-size: 10px;
+          line-height: 1em;
+          zoom: 0.4;
+          text-align: right;
+
+          &:first-of-type {
+            zoom: 0.6;
+          }
+
+          &:last-of-type {
+            zoom: 0.3;
+          }
         }
       }
 
@@ -75,41 +139,6 @@
       font-family: monospace;
       text-transform: lowercase;
       letter-spacing: 0.25em;
-    }
-  }
-
-  .line {
-    display: block;
-  }
-  
-  .chunk {
-    display: inline-block;
-    margin-right: 10px;
-  }
-
-  .large {
-    font-size: 32px;
-  }
-
-  .double-line {
-    display: inline-block;
-    text-align: right;
-    line-height: 1em;
-    padding-right: 3px;
-
-    span {
-      display: block;
-    }
-  }
-
-  .sub-wrap {
-    position: relative;
-    margin-right: 2px;
-
-    sub {
-      position: absolute;
-      top: 10px;
-      font-size: 12px;
     }
   }
 }
