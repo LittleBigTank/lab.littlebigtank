@@ -5,7 +5,7 @@
   position: relative;
   width: 100%;
   max-width: 800px;
-  margin-bottom: 1rem;
+  margin-bottom: clamp(1rem, 3.48vh, 2rem);
 
   &:after {
     position: absolute;

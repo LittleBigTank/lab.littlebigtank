@@ -52,7 +52,6 @@ export class RainCharacter {
 
 export interface RainColumnOptions {
   speedMultiplier?: number;
-  lengthMultiplier?: number;
   opacity?: number;
 }
 
@@ -78,7 +77,6 @@ export default class RainColumn {
 
     const {
       speedMultiplier = 1,
-      lengthMultiplier = 1,
       opacity = 1
     } = options;
 
@@ -88,12 +86,12 @@ export default class RainColumn {
     this.stepTimer = random(0, this.stepInterval);
 
     const length = Math.max(
-      3,
+      6,
       Math.round(
         randomInt(
           RAIN_CONFIG.minLength,
           RAIN_CONFIG.maxLength
-        ) * lengthMultiplier
+        )
       )
     );
 
@@ -126,13 +124,12 @@ export default class RainColumn {
     });
 
     this.characters.forEach(character => {
-      if (
-        character.y > this.height + this.fontSize
-      ) {
-        character.y = 0 - this.characters.length * this.fontSize;
-        character.glyph = randomCharacter();
-        character.isInsideShape = false;
-      }
+      if (character.y <= this.height + this.fontSize)
+        return;
+
+      character.y = 0 - this.characters.length * this.fontSize;
+      character.glyph = randomCharacter();
+      character.isInsideShape = false;
     });
   }
 

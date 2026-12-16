@@ -61,8 +61,9 @@ export default class RainEngine {
       )
     );
 
-    this.maskWidth = this.displayWidth < 600 ? this.displayWidth * 0.6 : this.displayWidth * 0.25;
-    this.maskY = 0.4;
+    this.maskWidth = this.getMaskWidth();
+    //this.maskHeight = this.maskWidth * (463 / 570);
+    this.maskY = this.getMaskY();
     this.createRainColumns(width, height);  // TODO: temp remove
 
     this.ctx.font = `${this.fontSize}px monospace`;
@@ -74,6 +75,29 @@ export default class RainEngine {
     this.maskFormation = null;
     this.formationImage = null; // TODO: temp
     void this.createFormation();
+  }
+
+  private getMaskWidth (): number {
+    //this.displayWidth < 600 ? this.displayWidth * 0.6 : this.displayWidth * 0.25;
+    let space = this.displayHeight < this.displayWidth ? this.displayHeight : this.displayWidth;
+    if (space > 800)
+      space = 800;
+
+    return space * 0.6;
+  }
+
+  private getMaskY(): number {
+    const minY = 0.36;
+    const maxY = 0.42;
+    const minHeight = 460;
+    const maxHeight = 1200;
+
+    const progress = Math.min(
+        1,
+        Math.max(0, (this.displayHeight - minHeight) / (maxHeight - minHeight))
+    );
+
+    return minY + (maxY - minY) * progress;
   }
 
   private createRainColumns(
@@ -94,7 +118,6 @@ export default class RainEngine {
 
       const xPos = Math.max(0, Math.min(width, x + offset));
       const fontSize = Math.floor(this.fontSize * depth);
-      const lengthMultiplier = 1;
 
       this.columns.push(
         new RainColumn(
@@ -103,7 +126,6 @@ export default class RainEngine {
           fontSize,
           {
             speedMultiplier,
-            lengthMultiplier,
             opacity
           }
         )
@@ -187,7 +209,9 @@ export default class RainEngine {
     });
   }
 
-  private update(delta: number): void {
+  private update(
+    delta: number
+  ): void {
     this.updateShapeMembership();
 
     this.columns.forEach(column => {
@@ -233,13 +257,14 @@ export default class RainEngine {
     // TODO: temp end - draw SVG
   }
 
-  private animate = (timestamp: number): void => {
+  private animate = (
+    timestamp: number
+  ): void => {
     if (!this.lastTime)
       this.lastTime = timestamp;
 
     const delta = Math.min((timestamp - this.lastTime) / 1000, 0.05);
     this.lastTime = timestamp;
-
     this.update(delta);
     this.draw();
 
