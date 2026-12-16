@@ -30,7 +30,7 @@
     display: block;
     position: relative;
     width: 80%;
-    width: mixins.fluid-container(80%, 70%, 'default', 'xs');
+    width: mixins.fluid(80%, 70%, 'default', 'xs');
     height: auto;
     aspect-ratio: auto;
     color: #fff; // #E6F2E0;

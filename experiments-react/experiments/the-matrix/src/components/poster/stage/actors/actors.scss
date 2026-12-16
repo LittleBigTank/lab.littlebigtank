@@ -9,9 +9,7 @@
     transform: translateX(-50%);
     width: 100%;
     max-width: 1000px;
-    padding: 0 0.5rem;
-    padding-left: mixins.fluid-container(0.5rem, 1rem, 'default', 'xs');
-    padding-right: mixins.fluid-container(0.5rem, 1rem, 'default', 'xs');
+    padding: 0 1rem;
     z-index: 2;
 
     display: flex;
