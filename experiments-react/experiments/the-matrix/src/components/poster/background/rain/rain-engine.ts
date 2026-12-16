@@ -26,10 +26,7 @@ export default class RainEngine {
   private maskWidth = 0;
   private maskY = 0;
 
-
-  private formationImage: HTMLImageElement | null = null; // TODO: temp
-
-
+  //private formationImage: HTMLImageElement | null = null; // TEMP: draw shape
 
   constructor(canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext("2d");
@@ -64,7 +61,7 @@ export default class RainEngine {
     this.maskWidth = this.getMaskWidth();
     //this.maskHeight = this.maskWidth * (463 / 570);
     this.maskY = this.getMaskY();
-    this.createRainColumns(width, height);  // TODO: temp remove
+    this.createRainColumns(width, height);
 
     this.ctx.font = `${this.fontSize}px monospace`;
     this.ctx.textBaseline = "top";
@@ -73,12 +70,11 @@ export default class RainEngine {
 
     // rebuild mask
     this.maskFormation = null;
-    this.formationImage = null; // TODO: temp
+    //this.formationImage = null; // TEMP: draw shape
     void this.createFormation();
   }
 
   private getMaskWidth (): number {
-    //this.displayWidth < 600 ? this.displayWidth * 0.6 : this.displayWidth * 0.25;
     let space = this.displayHeight < this.displayWidth ? this.displayHeight : this.displayWidth;
     if (space > 800)
       space = 800;
@@ -175,7 +171,8 @@ export default class RainEngine {
 
       this.maskFormation = new MaskFormation(mask);
 
-      // TODO: temp
+      // TEMP: draw shape
+      /*
       const image = new Image();
 
       image.onload = () => {
@@ -185,6 +182,7 @@ export default class RainEngine {
       };
 
       image.src = catSvg;
+      */
       // TODO: temp end
     } catch (error) {
       console.error("Unable to create shape mask:", error);
@@ -231,8 +229,8 @@ export default class RainEngine {
       column.draw(ctx);
     });
 
-
-    // TODO: temp - draw SVG
+    // TEMP: draw shape
+    /*
     if (this.formationImage) {
       const width = this.maskWidth;
 
@@ -254,7 +252,7 @@ export default class RainEngine {
 
       ctx.restore();
     }
-    // TODO: temp end - draw SVG
+    */
   }
 
   private animate = (
