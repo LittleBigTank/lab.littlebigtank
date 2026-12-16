@@ -1,3 +1,6 @@
+@use "../../../../styles/mixins";
+@use "../../../../styles/variables";
+
 .poster-title-credits {
   position: absolute;
   bottom: 0;
@@ -26,5 +29,9 @@
         }
       }
     }
+  }
+
+  @media (min-width: #{variables.$breakpoint-xs}) {
+    min-width: 440px;
   }
 }

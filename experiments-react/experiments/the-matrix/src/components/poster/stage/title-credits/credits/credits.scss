@@ -2,13 +2,14 @@
 @use "../../../../../styles/variables";
 
 .credits {
+  min-width: 320px;
   font-family: "UltraCondensed", sans-serif;
   font-size: 14px;
   line-height: 22px;
   color: #fff;
   text-transform: uppercase;
-  padding: 0 1rem;
-  zoom: 0.42;
+  padding: 0 0.5rem;
+  zoom: 0.4;
 
   p {
     padding: 0;

@@ -1,9 +1,14 @@
-@import "../../styles/mixins.scss";
+@use "../../styles/mixins.scss";
+@use "../../styles/variables";
 
 .poster {  
   position: relative;
   width: 100%;
   min-width: 320px;
   height: 100dvh;
-  //min-height: 120vw;
+  min-height: 100vw;
+
+  @media (min-width: #{variables.$breakpoint-xs}) {
+    min-height: variables.$breakpoint-xs;
+  }
 }

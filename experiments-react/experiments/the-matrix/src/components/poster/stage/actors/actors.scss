@@ -39,9 +39,13 @@
         drop-shadow(0 0 10px #71a077)
         drop-shadow(0 0 20px #71a077);*/
 
+  @media (min-width: #{variables.$breakpoint-xs}) {
+    flex-direction: row;
+    min-width: 440px;
+  }
+
   @container stage (min-width: #{variables.$breakpoint-xs}) {
     top: mixins.fluid-container(1rem, 2rem, 'xs', 'md');
-    flex-direction: row;
     padding-left: mixins.fluid-container(1rem, 4.5rem, 'xs', 'md');
     padding-right: mixins.fluid-container(1rem, 4.5rem, 'xs', 'md');
     
