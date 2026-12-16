@@ -2,40 +2,40 @@
 @use "../../../../styles/mixins";
 
 .actors {
-    font-family: "OCRRegular", sans-serif;
-    position: absolute;
-    left: 50%;
-    top: 1rem;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 1000px;
-    padding: 0 1rem;
-    z-index: 2;
+  font-family: "OCRRegular", sans-serif;
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 1rem;
+  z-index: 2;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
 
-    font-size: 1.25rem;
-    line-height: 1em;
-    color: #fff;
-    text-transform: uppercase;
-    text-shadow:
-        0 0 4px #71a077,
-        0 0 4px #71a077,
-        0 0 4px #71a077,
-        0 0 8px #71a077,
-        0 0 8px #71a077,
-        0 0 12px #71a077,
-        0 0 12px #71a077,
-        0 0 16px rgba(113, 160, 119, 0.95);
+  font-size: 1.25rem;
+  line-height: 1em;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 4px #71a077,
+    0 0 4px #71a077,
+    0 0 4px #71a077,
+    0 0 8px #71a077,
+    0 0 8px #71a077,
+    0 0 12px #71a077,
+    0 0 12px #71a077,
+    0 0 16px rgba(113, 160, 119, 0.95);
 
-    /*filter:
-        drop-shadow(0 0 4px #71a077)
-        drop-shadow(0 0 10px #71a077)
-        drop-shadow(0 0 20px #71a077);*/
+  /*filter:
+    drop-shadow(0 0 4px #71a077)
+    drop-shadow(0 0 10px #71a077)
+    drop-shadow(0 0 20px #71a077);*/
 
   @media (min-width: #{variables.$breakpoint-xs}) {
     flex-direction: row;

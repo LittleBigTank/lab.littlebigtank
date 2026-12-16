@@ -7,6 +7,9 @@
   min-width: 320px;
   height: 100dvh;
   min-height: 100vw;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1200ms ease-in 400ms, visibility 0s linear;
 
   @media (min-width: #{variables.$breakpoint-xs}) {
     min-height: variables.$breakpoint-xs;

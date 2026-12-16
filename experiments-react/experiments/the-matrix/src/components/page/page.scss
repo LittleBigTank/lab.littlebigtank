@@ -1,20 +1,32 @@
 .page-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100%;
-    overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  overflow-x: hidden;
 }
 
-.poster-wrapper {
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.8s ease, visibility 0.8s;
+.loader-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
 }
 
-.poster-wrapper--loaded {
+.page-ready {
+  .poster {
     opacity: 1;
     visibility: visible;
+  }
+
+  .loader-layer {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
