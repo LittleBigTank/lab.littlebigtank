@@ -68,7 +68,7 @@ const PageContent = ({ onMounted, loadImages }: Props) => {
 
     // analytics
     useEffect(() => {
-        document.title = collection ? `${collection} - The Lab by Little Big Tank` : "The Lab by Little Big Tank";
+        document.title = collection ? `${collection.title} - The Lab by Little Big Tank` : "The Lab by Little Big Tank";
 
         window.gtag?.("event", "page_view", {
             page_title: document.title,
