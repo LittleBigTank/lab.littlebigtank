@@ -32,7 +32,7 @@ export const RAIN_CONFIG: RainConfig = {
   characterChangeInterval: 200,
   characters: "アカサタヤラワキチヒリウエケセテネオコホモヨロ", //"アカサタナハマヤラワガザダバパイキシチニヒミリウエケセテネヘメレオコソトノホモヨロ",
   colours: {
-    head: "#d5ffdc",
+    head: "#A3E9C5", // d5ffdc
     body: "#35c759",
     background: "#000000"
   }
