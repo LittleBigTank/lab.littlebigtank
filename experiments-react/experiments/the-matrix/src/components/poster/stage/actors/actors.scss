@@ -39,7 +39,7 @@
         drop-shadow(0 0 10px #71a077)
         drop-shadow(0 0 20px #71a077);*/
 
-  @container stage (min-width: variables.$breakpoint-xs) {
+  @container stage (min-width: #{variables.$breakpoint-xs}) {
     top: mixins.fluid-container(1rem, 2rem, 'xs', 'md');
     flex-direction: row;
     padding-left: mixins.fluid-container(1rem, 4.5rem, 'xs', 'md');
@@ -48,13 +48,13 @@
     font-size: mixins.fluid-container(1.25rem, 1.5rem, 'xs', 'sm');
   }
 
-  @container stage (min-width: variables.$breakpoint-md) {
+  @container stage (min-width: #{variables.$breakpoint-md}) {
     width: 80%;
     font-size: mixins.fluid-container(1.5rem, 2rem, 'md', 'lg');
     padding: 0;
   }
 
-  @container stage (min-width: variables.$breakpoint-lg) {
+  @container stage (min-width: #{variables.$breakpoint-lg}) {
     font-size: 2rem;
   }
 }

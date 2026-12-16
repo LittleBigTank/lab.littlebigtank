@@ -42,7 +42,7 @@
       drop-shadow(0 0 20px #71a077);
   }
 
-  @container stage (min-width: variables.$breakpoint-xs) {
+  @container stage (min-width: #{variables.$breakpoint-xs}) {
     svg {
         width: mixins.fluid-container(70%, 60%, 'xs', 'sm');
     }

@@ -133,7 +133,7 @@
     }
   }
 
-  @container stage (min-width: variables.$breakpoint-xs) {
+  @container stage (min-width: #{variables.$breakpoint-xs}) {
     zoom: mixins.fluid-container(0.45, 0.6, 'xs', 'sm');
 
     p .line {
@@ -141,11 +141,11 @@
     }
   }
 
-  @container stage (min-width: variables.$breakpoint-sm) {
+  @container stage (min-width: #{variables.$breakpoint-sm}) {
     zoom: mixins.fluid-container(0.58, 0.65, 'sm', 'md');
   }
 
-  @container stage (min-width: variables.$breakpoint-md) {
+  @container stage (min-width: #{variables.$breakpoint-md}) {
     zoom: mixins.fluid-container(0.65, 0.7, 'md', 'md2');
   }
 }
