@@ -23,6 +23,14 @@ export default class RainEngine {
   private lastTime = 0;
   private resizeVersion = 0;
 
+  private maskWidth = 0;
+  private maskY = 0;
+
+
+  private formationImage: HTMLImageElement | null = null; // TODO: temp
+
+
+
   constructor(canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext("2d");
     if (!ctx)
@@ -53,8 +61,9 @@ export default class RainEngine {
       )
     );
 
-    const maskWidth = this.displayWidth < 600 ? this.displayWidth * 0.8 : this.displayWidth * 0.25;
-    this.createRainColumns(width, height, maskWidth);
+    this.maskWidth = this.displayWidth < 600 ? this.displayWidth * 0.6 : this.displayWidth * 0.25;
+    this.maskY = 0.4;
+    this.createRainColumns(width, height);  // TODO: temp remove
 
     this.ctx.font = `${this.fontSize}px monospace`;
     this.ctx.textBaseline = "top";
@@ -63,18 +72,18 @@ export default class RainEngine {
 
     // rebuild mask
     this.maskFormation = null;
-    void this.createFormation(maskWidth);
+    this.formationImage = null; // TODO: temp
+    void this.createFormation();
   }
 
   private createRainColumns(
     width: number,
-    height: number,
-    maskWidth: number
+    height: number
   ): void {
     this.columns = [];
 
     const centerX = width / 2;
-    const fadeWidth = maskWidth * 0.1; 0.25
+    const fadeWidth = this.maskWidth * 0.1; //0.25
     const extraDensity = 1; // density multiplier
 
     const addColumn = (x: number) => {
@@ -107,13 +116,13 @@ export default class RainEngine {
     }
 
     // additional central density with smooth falloff
-    const startX = centerX - maskWidth / 2 - fadeWidth;
-    const endX = centerX + maskWidth / 2 + fadeWidth;
+    const startX = centerX - this.maskWidth / 2 - fadeWidth;
+    const endX = centerX + this.maskWidth / 2 + fadeWidth;
     const extraSpacing = this.fontSize / extraDensity;
 
     for (let x = startX; x < endX; x += extraSpacing) {
       const distance = Math.abs(x - centerX);
-      const innerEdge = maskWidth / 2;
+      const innerEdge = this.maskWidth / 2;
 
       let density = 1;
 
@@ -128,23 +137,33 @@ export default class RainEngine {
     }
   }
 
-  private async createFormation(
-    maskWidth: number
-  ): Promise<void> {
+  private async createFormation(): Promise<void> {
     const version = ++this.resizeVersion;
 
     try {
       const mask = await createShape(
         catSvg,
-        this.displayWidth / 2,
-        (this.displayHeight / 5) * 2,
-        maskWidth
+        this.displayWidth * 0.5,
+        this.displayHeight * this.maskY,
+        this.maskWidth
       );
 
       // ignore old results if the canvas has resized.
       if (version !== this.resizeVersion) return;
 
       this.maskFormation = new MaskFormation(mask);
+
+      // TODO: temp
+      const image = new Image();
+
+      image.onload = () => {
+        if (version !== this.resizeVersion) return;
+
+        this.formationImage = image;
+      };
+
+      image.src = catSvg;
+      // TODO: temp end
     } catch (error) {
       console.error("Unable to create shape mask:", error);
     }
@@ -187,6 +206,31 @@ export default class RainEngine {
     this.columns.forEach(column => {
       column.draw(ctx);
     });
+
+
+    // TODO: temp - draw SVG
+    if (this.formationImage) {
+      const width = this.maskWidth;
+
+      const height =
+        width *
+        (this.formationImage.naturalHeight / this.formationImage.naturalWidth);
+
+      ctx.save();
+
+      ctx.globalAlpha = 0.4;
+      ctx.filter = "brightness(0) saturate(100%) invert(50%) sepia(100%) saturate(1000%)";
+      ctx.drawImage(
+        this.formationImage,
+        (this.displayWidth - width) * 0.5,
+        (this.displayHeight * this.maskY) - (height * 0.5),
+        width,
+        height
+      );
+
+      ctx.restore();
+    }
+    // TODO: temp end - draw SVG
   }
 
   private animate = (timestamp: number): void => {

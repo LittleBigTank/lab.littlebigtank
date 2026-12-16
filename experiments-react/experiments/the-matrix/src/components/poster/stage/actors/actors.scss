@@ -1,24 +1,24 @@
-@use "../../../styles/variables";
-@use "../../../styles/mixins";
+@use "../../../../styles/variables";
+@use "../../../../styles/mixins";
 
 .actors {
     font-family: "OCRRegular", sans-serif;
     position: absolute;
     left: 50%;
-    top: 20px;
+    top: 1rem;
     transform: translateX(-50%);
     width: 100%;
     max-width: 1000px;
     padding: 0 0.5rem;
-    padding-left: mixins.fluid(0.5rem, 1rem, 'default', 'xs');
-    padding-right: mixins.fluid(0.5rem, 1rem, 'default', 'xs');
+    padding-left: mixins.fluid-container(0.5rem, 1rem, 'default', 'xs');
+    padding-right: mixins.fluid-container(0.5rem, 1rem, 'default', 'xs');
     z-index: 2;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem;
 
     font-size: 1.25rem;
     line-height: 1em;
@@ -39,21 +39,22 @@
         drop-shadow(0 0 10px #71a077)
         drop-shadow(0 0 20px #71a077);*/
 
-
-  @media (min-width: variables.$breakpoint-xs) {
-    top: 40px;
+  @container stage (min-width: variables.$breakpoint-xs) {
+    top: mixins.fluid-container(1rem, 2rem, 'xs', 'md');
     flex-direction: row;
-    width: mixins.fluid(93%, 80%, 'xs', 'md');
-    font-size: mixins.fluid(1.25rem, 1.5rem, 'xs', 'md');
+    padding-left: mixins.fluid-container(1rem, 4.5rem, 'xs', 'md');
+    padding-right: mixins.fluid-container(1rem, 4.5rem, 'xs', 'md');
+    
+    font-size: mixins.fluid-container(1.25rem, 1.5rem, 'xs', 'sm');
+  }
+
+  @container stage (min-width: variables.$breakpoint-md) {
+    width: 80%;
+    font-size: mixins.fluid-container(1.5rem, 2rem, 'md', 'lg');
     padding: 0;
   }
 
-  @media (min-width: variables.$breakpoint-md) {
-    width: 80%;
-    font-size: mixins.fluid(1.5rem, 2rem, 'md', 'lg');
-  }
-
-  @media (min-width: variables.$breakpoint-lg) {
+  @container stage (min-width: variables.$breakpoint-lg) {
     font-size: 2rem;
   }
 }

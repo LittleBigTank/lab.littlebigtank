@@ -1,11 +1,13 @@
 import "./stage.scss";
 
-import RainCanvas from "./rain/rain-canvas";
+import Actors from "./actors/actors";
+import TitleCredits from "./title-credits/title-credits";
 
 const Stage = () => {
     return (
         <section className="stage">
-            <RainCanvas />
+            <Actors />
+            <TitleCredits />
         </section>
     );
 };

@@ -43,3 +43,26 @@ $breakpoints: (
         #{$max}
     );
 }
+
+@function fluid-container(
+    $from,
+    $to,
+    $bp-min,
+    $bp-max
+) {
+    $min: min($from, $to);
+    $max: max($from, $to);
+
+    @return clamp(
+        #{$min},
+        calc(
+            #{$from} +
+            (100cqw - #{bp($bp-min)}) *
+            (
+                (#{$to} - #{$from}) /
+                (#{bp($bp-max)} - #{bp($bp-min)})
+            )
+        ),
+        #{$max}
+    );
+}

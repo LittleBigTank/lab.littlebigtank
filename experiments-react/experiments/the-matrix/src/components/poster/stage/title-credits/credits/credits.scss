@@ -1,5 +1,5 @@
-@use "../../../../styles/mixins";
-@use "../../../../styles/variables";
+@use "../../../../../styles/mixins";
+@use "../../../../../styles/variables";
 
 .credits {
   font-family: "UltraCondensed", sans-serif;
@@ -8,8 +8,7 @@
   color: #fff;
   text-transform: uppercase;
   padding: 0 1rem;
-  zoom: 0.3;
-  zoom: mixins.fluid(0.3, 0.45, 'default', 'xs');
+  zoom: 0.42;
 
   p {
     padding: 0;
@@ -18,11 +17,7 @@
     .no-wrap {
       white-space: nowrap;
     }
-
-    .line {
-      display: block;
-    }
-    
+   
     .chunk {
       display: inline-block;
       margin-right: 10px;
@@ -138,14 +133,19 @@
     }
   }
 
-  @media (min-width: variables.$breakpoint-xs) {
-    zoom: mixins.fluid(0.45, 0.55, 'xs', 'sm');
+  @container stage (min-width: variables.$breakpoint-xs) {
+    zoom: mixins.fluid-container(0.45, 0.6, 'xs', 'sm');
+
+    p .line {
+      display: block;
+    }
   }
 
-  @media (min-width: variables.$breakpoint-sm) {
-    zoom: mixins.fluid(0.55, 0.7, 'sm', 'md');
+  @container stage (min-width: variables.$breakpoint-sm) {
+    zoom: mixins.fluid-container(0.58, 0.65, 'sm', 'md');
   }
-  @media (min-width: variables.$breakpoint-md) {
-    zoom: mixins.fluid(0.7, 0.8, 'md', 'md2');
+
+  @container stage (min-width: variables.$breakpoint-md) {
+    zoom: mixins.fluid-container(0.65, 0.7, 'md', 'md2');
   }
 }

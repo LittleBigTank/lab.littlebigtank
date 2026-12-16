@@ -1,7 +1,7 @@
 import "./title.scss";
 
 // svgs
-import TitleIcon from "../../../../assets/the-matrix.svg?react";
+import TitleIcon from "./the-matrix.svg?react";
 
 const Title = () => {
     return (
