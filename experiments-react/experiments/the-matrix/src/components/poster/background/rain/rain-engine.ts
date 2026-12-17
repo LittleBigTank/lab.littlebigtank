@@ -26,7 +26,9 @@ export default class RainEngine {
   private maskWidth = 0;
   private maskY = 0;
 
-  //private formationImage: HTMLImageElement | null = null; // TEMP: draw shape
+  // draw cat
+  private formationImage: HTMLImageElement | null = null;
+  private drawCat: boolean = false;
 
   constructor(canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext("2d");
@@ -70,7 +72,7 @@ export default class RainEngine {
 
     // rebuild mask
     this.maskFormation = null;
-    //this.formationImage = null; // TEMP: draw shape
+    this.formationImage = null;
     void this.createFormation();
   }
 
@@ -164,19 +166,15 @@ export default class RainEngine {
 
       this.maskFormation = new MaskFormation(mask);
 
-      // TEMP: draw shape
-      /*
-      const image = new Image();
+      if (this.drawCat) {
+        const image = new Image();
+        image.onload = () => {
+          if (version !== this.resizeVersion) return;
+          this.formationImage = image;
+        };
 
-      image.onload = () => {
-        if (version !== this.resizeVersion) return;
-
-        this.formationImage = image;
-      };
-
-      image.src = catSvg;
-      */
-      // TODO: temp end
+        image.src = catSvg;
+      }
     } catch (error) {
       console.error("Unable to create shape mask:", error);
     }
@@ -222,14 +220,10 @@ export default class RainEngine {
       column.draw(ctx);
     });
 
-    // TEMP: draw shape
-    /*
-    if (this.formationImage) {
+    // draw cat
+    if (this.drawCat && this.formationImage) {
       const width = this.maskWidth;
-
-      const height =
-        width *
-        (this.formationImage.naturalHeight / this.formationImage.naturalWidth);
+      const height = width * (this.formationImage.naturalHeight / this.formationImage.naturalWidth);
 
       ctx.save();
 
@@ -245,7 +239,6 @@ export default class RainEngine {
 
       ctx.restore();
     }
-    */
   }
 
   private animate = (
