@@ -14,6 +14,14 @@ import SpeakerIcon from "../../assets/speaker.svg?react";
 
 const experimentsData: Experiment[] = [
     {
+        id: "the-matrix",
+        title: "The Matrix",
+        image: "/images/experiments/the-matrix.webp",
+        types: ["J", "V"],
+        url: "/the-matrix/",
+        bgStyle: "the-matrix",
+    },
+    {
         id: "shaun-of-the-dead",
         title: "Shaun of the Dead",
         image: "/images/experiments/shaun-of-the-dead.webp",
@@ -89,7 +97,7 @@ const collectionsData: Collection[] = [
             <p>A movie poster is more than an advertisement. It's a carefully considered piece of artwork, often capturing the entire spirit of a film in a single image.</p>
             <p>This collection explores what happens when the artwork and ideas behind cinema become the starting point for something digital: responsive compositions and interactive experiences that give familiar worlds room to breathe, move and live beyond the printed page.</p>
             <p class='text-small'>Note: For the best experience, resize your viewport to see how each piece responds at different sizes.</p>`,
-        experiments: ["shaun-of-the-dead", "swingers", "groundhog-day-radio"],
+        experiments: ["the-matrix", "shaun-of-the-dead", "swingers", "groundhog-day-radio"],
     },
 ];
 

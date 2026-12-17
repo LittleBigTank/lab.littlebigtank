@@ -206,6 +206,17 @@
       background-color: #FFA831;
       .experiment-bg { background-color: #FFA831; }
     }
+    &.the-matrix {
+      background: #000;
+
+      .experiment-bg {
+        background-color: #000;
+        background-image: var(--bg), url(/images/experiments/the-matrix-bg.webp);
+        background-position: center center, center center;
+        background-size: contain, contain;
+        background-repeat: no-repeat, repeat;
+      }
+    }
 
     .experiment-bg {
       position: absolute;
