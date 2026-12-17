@@ -153,7 +153,7 @@ export default class RainColumn {
         ctx.save();
 
         ctx.globalAlpha = this.opacity;
-        ctx.font = `${Math.floor(this.fontSize * 1.2)}px monospace`;
+        ctx.font = `${Math.floor(this.fontSize * 1.25)}px monospace`;
         ctx.fillStyle = "#caffd4";
         ctx.shadowColor = "#35ff75";
         ctx.shadowBlur = 12;

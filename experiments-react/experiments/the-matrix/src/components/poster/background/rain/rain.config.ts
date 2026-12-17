@@ -20,7 +20,7 @@ export interface RainConfig {
 
 export const RAIN_CONFIG: RainConfig = {
   fontSize: {
-    min: 12,
+    min: 14,
     max: 18,
     widthDivisor: 65
   },

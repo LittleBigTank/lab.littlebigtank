@@ -53,13 +53,13 @@ export default class RainEngine {
     this.canvas.width = Math.round(width * this.pixelRatio);
     this.canvas.height = Math.round(height * this.pixelRatio);
     this.ctx.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
-    this.fontSize = Math.max(
+    this.fontSize = 16; /* Math.max(
       RAIN_CONFIG.fontSize.min,
       Math.min(
         RAIN_CONFIG.fontSize.max,
         width / RAIN_CONFIG.fontSize.widthDivisor
       )
-    );
+    );*/
 
     this.maskWidth = this.getMaskWidth();
     //this.maskHeight = this.maskWidth * (463 / 570);
