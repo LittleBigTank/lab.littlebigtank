@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 
+// scripts
 import RainEngine from "./rain-engine";
 
-export default function RainCanvas() {
+const RainCanvas = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
@@ -25,4 +26,6 @@ export default function RainCanvas() {
     }, []);
 
     return <canvas ref={canvasRef} className="rain-canvas" aria-hidden="true" />;
-}
+};
+
+export default RainCanvas;

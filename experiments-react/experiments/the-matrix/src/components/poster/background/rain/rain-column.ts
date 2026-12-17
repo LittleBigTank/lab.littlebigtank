@@ -3,9 +3,6 @@ import { RAIN_CONFIG } from "./rain.config";
 const random = (min: number, max: number): number =>
   Math.random() * (max - min) + min;
 
-const randomInt = (min: number, max: number): number =>
-  Math.floor(random(min, max + 1));
-
 const randomCharacter = (): string => {
   const chars = RAIN_CONFIG.characters;
   return chars[Math.floor(Math.random() * chars.length)];
@@ -87,8 +84,8 @@ export default class RainColumn {
 
     const length = Math.max(
       6,
-      Math.round(
-        randomInt(
+      Math.floor(
+        random(
           RAIN_CONFIG.minLength,
           RAIN_CONFIG.maxLength
         )

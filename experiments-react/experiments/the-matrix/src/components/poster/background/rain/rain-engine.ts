@@ -1,7 +1,8 @@
-
+// rain
 import RainColumn from "./rain-column";
 import { RAIN_CONFIG } from "./rain.config";
 
+// mask
 import MaskFormation from "./mask/mask-formation";
 import { createShape } from "./mask/mask-shape";
 import catSvg from "../../../../assets/cat.svg";
@@ -9,8 +10,6 @@ import catSvg from "../../../../assets/cat.svg";
 export default class RainEngine {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
-
-  private maskFormation: MaskFormation | null = null;
 
   private displayWidth = 0;
   private displayHeight = 0;
@@ -23,6 +22,8 @@ export default class RainEngine {
   private lastTime = 0;
   private resizeVersion = 0;
 
+  // mask
+  private maskFormation: MaskFormation | null = null;
   private maskWidth = 0;
   private maskY = 0;
 
