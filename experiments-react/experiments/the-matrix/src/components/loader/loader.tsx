@@ -14,7 +14,6 @@ const Loader = ({ animate }: Props) => {
 
     useEffect(() => {
         const update = () => {
-            console.log(animate);
             if (!animate) return;
 
             const result = fullString.split("");

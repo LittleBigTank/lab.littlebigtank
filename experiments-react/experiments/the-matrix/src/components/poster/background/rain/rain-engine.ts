@@ -102,16 +102,13 @@ export default class RainEngine {
   ): void {
     this.columns = [];
 
-    const centerX = width / 2;
-    const fadeWidth = this.maskWidth * 0.1; //0.25
-    const extraDensity = 1; // density multiplier
-
-    const addColumn = (x: number) => {
+    const addColumn = (
+      x: number
+    ) => {
       const depth = 0.6 + (Math.random() * 0.6);
       const offset = this.fontSize;// (0.8 + (Math.random() * 0.4)) * this.fontSize;
       const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5;
       const speedMultiplier = depth * 2;
-
       const xPos = Math.max(0, Math.min(width, x + offset));
       const fontSize = Math.floor(this.fontSize * depth);
 
@@ -128,30 +125,26 @@ export default class RainEngine {
       );
     }
 
-    // add columns
-    for (let x = 0; x < width; x += this.fontSize * 2) {
-      addColumn(x);
-    }
+    // create columns
+    const centerX = width / 2;
+    const innerWidth = this.maskWidth * 1.1;
+    const innerHalfWidth = innerWidth / 2;
+    const maxDistance = this.maskWidth * 2;
+    const maxSpacing = this.fontSize * 3;
 
-    // additional central density with smooth falloff
-    const startX = centerX - this.maskWidth / 2 - fadeWidth;
-    const endX = centerX + this.maskWidth / 2 + fadeWidth;
-    const extraSpacing = this.fontSize / extraDensity;
-
-    for (let x = startX; x < endX; x += extraSpacing) {
+    let x = -this.fontSize;
+    while (x < width) {
       const distance = Math.abs(x - centerX);
-      const innerEdge = this.maskWidth / 2;
+      let spacing = this.fontSize;
 
-      let density = 1;
-
-      if (distance > innerEdge) {
-        const fade = 1 - (distance - innerEdge) / fadeWidth;
-        density = Math.max(0, Math.min(1, fade));
+      if (distance > innerHalfWidth) {
+        const t = Math.min((distance - innerHalfWidth) / (maxDistance - innerHalfWidth), 1);
+        const eased = t * t * (3 - 2 * t);
+        spacing = this.fontSize + eased * (maxSpacing - this.fontSize);
       }
 
-      if (Math.random() > density) continue;
-
       addColumn(x);
+      x += spacing;
     }
   }
 
