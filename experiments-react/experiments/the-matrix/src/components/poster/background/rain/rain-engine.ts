@@ -1,4 +1,3 @@
-// rain
 import RainColumn from "./rain-column";
 import { RAIN_CONFIG } from "./rain.config";
 
@@ -14,7 +13,7 @@ export default class RainEngine {
   private displayWidth = 0;
   private displayHeight = 0;
   private pixelRatio = 1;
-  private fontSize = RAIN_CONFIG.fontSize.min;
+  private fontSize = RAIN_CONFIG.fontSize;
 
   private columns: RainColumn[] = [];
 
@@ -29,7 +28,7 @@ export default class RainEngine {
 
   // draw cat
   private formationImage: HTMLImageElement | null = null;
-  private drawCat: boolean = false;
+  private drawCat = false;
 
   constructor(canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext("2d");
@@ -47,38 +46,41 @@ export default class RainEngine {
   ): void {
     if (width <= 0 || height <= 0) return;
 
+    const nextPixelRatio = Math.min(dpr, 2);
+    const geometryChanged = width !== this.displayWidth || height !== this.displayHeight;
+    const resolutionChanged = nextPixelRatio !== this.pixelRatio;
+
+    if (!geometryChanged && !resolutionChanged) return;
+
     this.displayWidth = width;
     this.displayHeight = height;
-    this.pixelRatio = Math.min(dpr, 2);
+    this.pixelRatio = nextPixelRatio;
+
+    // canvas resolution
     this.canvas.width = Math.round(width * this.pixelRatio);
     this.canvas.height = Math.round(height * this.pixelRatio);
     this.ctx.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
-    this.fontSize = 16; /* Math.max(
-      RAIN_CONFIG.fontSize.min,
-      Math.min(
-        RAIN_CONFIG.fontSize.max,
-        width / RAIN_CONFIG.fontSize.widthDivisor
-      )
-    );*/
-
-    this.maskWidth = this.getMaskWidth();
-    //this.maskHeight = this.maskWidth * (463 / 570);
-    this.maskY = this.getMaskY();
-    this.createRainColumns(width, height);
 
     this.ctx.font = `${this.fontSize}px monospace`;
     this.ctx.textBaseline = "top";
+
+    // reset background
     this.ctx.fillStyle = RAIN_CONFIG.colours.background;
     this.ctx.fillRect(0, 0, width, height);
 
-    // rebuild mask
-    this.maskFormation = null;
-    this.formationImage = null;
-    void this.createFormation();
+    if (!geometryChanged) return;
+
+    // recalculate and rebuild mask
+    this.maskWidth = this.getMaskWidth();
+    this.maskY = this.getMaskY();
+    this.rebuildMask();
+
+    // adapt existing columns
+    this.reconcileRainColumns(width, height);
   }
 
-  private getMaskWidth (): number {
-    let space = this.displayHeight < this.displayWidth ? this.displayHeight : this.displayWidth;
+  private getMaskWidth(): number {
+    let space = Math.min(this.displayHeight, this.displayWidth);
     if (space > 800)
       space = 800;
 
@@ -92,43 +94,16 @@ export default class RainEngine {
     const maxHeight = 1200;
 
     const progress = Math.min(
-        1,
-        Math.max(0, (this.displayHeight - minHeight) / (maxHeight - minHeight))
+      1,
+      Math.max(0, (this.displayHeight - minHeight) / (maxHeight - minHeight))
     );
 
     return minY + (maxY - minY) * progress;
   }
 
-  private createRainColumns(
-    width: number,
-    height: number
-  ): void {
-    this.columns = [];
+  private getColumnPositions(width: number): number[] {
+    const positions: number[] = [];
 
-    const addColumn = (
-      x: number
-    ) => {
-      const depth = 0.6 + (Math.random() * 0.6);
-      const offset = this.fontSize;// (0.8 + (Math.random() * 0.4)) * this.fontSize;
-      const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5;
-      const speedMultiplier = depth * 2;
-      const xPos = Math.max(0, Math.min(width, x + offset));
-      const fontSize = Math.floor(this.fontSize * depth);
-
-      this.columns.push(
-        new RainColumn(
-          xPos,
-          height,
-          fontSize,
-          {
-            speedMultiplier,
-            opacity
-          }
-        )
-      );
-    }
-
-    // create columns
     const centerX = width / 2;
     const innerWidth = this.maskWidth * 1.1;
     const innerHalfWidth = innerWidth / 2;
@@ -141,28 +116,100 @@ export default class RainEngine {
       let spacing = this.fontSize;
 
       if (distance > innerHalfWidth) {
-        const t = Math.min((distance - innerHalfWidth) / (maxDistance - innerHalfWidth), 1);
+        const range = Math.max(1, maxDistance - innerHalfWidth);
+        const t = Math.min((distance - innerHalfWidth) / range, 1);
         const eased = t * t * (3 - 2 * t);
+
         spacing = this.fontSize + eased * (maxSpacing - this.fontSize);
       }
 
-      addColumn(x);
+      // keep original horizontal offset
+      const xPos = Math.max(0, Math.min(width, x + this.fontSize));
+      positions.push(xPos);
+
       x += spacing;
     }
+
+    return positions;
+  }
+
+  private createRainColumn(
+    x: number,
+    height: number
+  ): RainColumn {
+    const depth = 0.6 + Math.random() * 0.6;
+    const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5;
+    const speedMultiplier = depth * 2;
+
+    return new RainColumn(
+      x,
+      height,
+      this.fontSize,
+      {
+        speedMultiplier,
+        opacity
+      }
+    );
+  }
+
+  private reconcileRainColumns(
+    width: number,
+    height: number
+  ): void {
+    const desiredPositions = this.getColumnPositions(width);
+    const existingColumns = [...this.columns].sort(
+      (a, b) => a.x - b.x
+    );
+
+    const nextColumns: RainColumn[] = new Array(desiredPositions.length);
+    const matchedCount = Math.min(existingColumns.length, desiredPositions.length);
+
+    // Distribute existing columns across the new layout.
+    // This preserves as much existing animation state as possible.
+    for (let i = 0; i < matchedCount; i++) {
+      const oldIndex = Math.round(i * (existingColumns.length - 1) / Math.max(1, matchedCount - 1));
+      const newIndex = Math.round(i * (desiredPositions.length - 1) / Math.max(1, matchedCount - 1));
+
+      const column = existingColumns[oldIndex];
+      column.setX(desiredPositions[newIndex]);
+      column.resize(height);
+
+      nextColumns[newIndex] = column;
+    }
+
+    // create missing columns
+    for (let i = 0; i < desiredPositions.length; i++) {
+      if (!nextColumns[i])
+        nextColumns[i] = this.createRainColumn(desiredPositions[i], height);
+    }
+
+    this.columns = nextColumns;
+  }
+
+  private rebuildMask(): void {
+    this.maskFormation = null;
+    this.formationImage = null;
+    void this.createFormation();
   }
 
   private async createFormation(): Promise<void> {
     const version = ++this.resizeVersion;
 
+    // capture dimensions
+    const width = this.displayWidth;
+    const height = this.displayHeight;
+    const maskWidth = this.maskWidth;
+    const maskY = this.maskY;
+
     try {
       const mask = await createShape(
         catSvg,
-        this.displayWidth * 0.5,
-        this.displayHeight * this.maskY,
-        this.maskWidth
+        width * 0.5,
+        height * maskY,
+        maskWidth
       );
 
-      // ignore old results if the canvas has resized.
+      // ignore old results if the canvas has resized
       if (version !== this.resizeVersion) return;
 
       this.maskFormation = new MaskFormation(mask);
@@ -173,7 +220,6 @@ export default class RainEngine {
           if (version !== this.resizeVersion) return;
           this.formationImage = image;
         };
-
         image.src = catSvg;
       }
     } catch (error) {
@@ -182,19 +228,14 @@ export default class RainEngine {
   }
 
   private updateShapeMembership(): void {
-    if (!this.maskFormation) return;
+    const formation = this.maskFormation;
+    if (!formation) return;
 
     this.columns.forEach(column => {
       column.characters.forEach(character => {
-        // centre of the glyph
         const characterX = character.x + character.fontSize / 2;
         const characterY = character.y + character.fontSize / 2;
-
-        character.isInsideShape =
-          this.maskFormation!.isInsideMask(
-            characterX,
-            characterY
-          );
+        character.isInsideShape = formation.isInsideMask(characterX, characterY);
       });
     });
   }
@@ -268,5 +309,6 @@ export default class RainEngine {
 
     cancelAnimationFrame(this.frameId);
     this.frameId = null;
+    this.resizeVersion++;
   }
 }

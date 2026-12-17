@@ -11,12 +11,15 @@ const RainCanvas = () => {
         if (!canvas || !canvas.parentElement) return;
 
         const observer = new ResizeObserver((entries) => {
-            const { width, height } = entries[0].contentRect;
+            const entry = entries[0];
+            if (!entry) return;
+
+            const { width, height } = entry.contentRect;
             engine.resize(width, height, window.devicePixelRatio || 1);
         });
-        observer.observe(canvas.parentElement);
 
         const engine = new RainEngine(canvas);
+        observer.observe(canvas.parentElement);
         engine.start();
 
         return () => {

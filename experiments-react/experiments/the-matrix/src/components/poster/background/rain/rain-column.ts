@@ -14,8 +14,6 @@ export class RainCharacter {
   fontSize: number;
   speed: number;
   glyph: string;
-  targetX: number | null = null;
-  targetY: number | null = null;
   changeTimer: number;
   isInsideShape = false;
 
@@ -33,12 +31,16 @@ export class RainCharacter {
     this.changeTimer = random(0, 500);
   }
 
-  update(_delta: number, moveStep = false): void {
-    if (moveStep)
-      this.y += this.fontSize;
+  update(
+    moveSteps = 0
+  ): void {
+    if (moveSteps > 0)
+      this.y += this.fontSize * moveSteps;
   }
 
-  changeGlyph(delta: number): void {
+  changeGlyph(
+    delta: number
+  ): void {
     this.changeTimer -= delta * 1000;
     if (this.changeTimer > 0) return;
 
@@ -106,20 +108,40 @@ export default class RainColumn {
     );
   }
 
+  setX(
+    x: number
+  ): void {
+    const difference = x - this.x;
+    if (difference === 0) return;
+
+    this.x = x;
+    this.characters.forEach(character => {
+      character.x += difference;
+    });
+  }
+
+  resize(
+    height: number
+  ): void {
+    this.height = height;
+  }
+
   update(delta: number): void {
     this.stepTimer -= delta;
-    let moveStep = false;
 
-    if (this.stepTimer <= 0) {
-      moveStep = true;
+    let moveSteps = 0;
+
+    while (this.stepTimer <= 0) {
+      moveSteps++;
       this.stepTimer += this.stepInterval;
     }
 
     this.characters.forEach(character => {
-      character.update(delta, moveStep);
+      character.update(moveSteps);
       character.changeGlyph(delta);
     });
 
+    // if off screen, recycle
     this.characters.forEach(character => {
       if (character.y <= this.height + this.fontSize)
         return;
@@ -139,13 +161,10 @@ export default class RainColumn {
 
     ctx.save();
 
-    ctx.font = `${this.fontSize}px monospace`;
-    ctx.globalAlpha = this.opacity;
-
     this.characters.forEach(character => {
       const distance = head ? head.y - character.y : 0;
       const opacity = Math.max(
-        0.12,
+        0.1,
         1 - distance / (this.characters.length * this.fontSize)
       );
 
@@ -153,13 +172,16 @@ export default class RainColumn {
         ctx.save();
 
         ctx.globalAlpha = this.opacity;
-        ctx.font = `${Math.floor(this.fontSize * 1.25)}px monospace`;
+        //ctx.font = `${Math.floor(this.fontSize * 1.25)}px monospace`;
+        ctx.font = `${this.fontSize}px monospace`;
         ctx.fillStyle = "#caffd4";
         ctx.shadowColor = "#35ff75";
         ctx.shadowBlur = 12;
         ctx.fillText(character.glyph, character.x, character.y);
         ctx.restore();
       } else {
+        ctx.globalAlpha = this.opacity;
+        ctx.font = `${this.fontSize}px monospace`;
         ctx.fillStyle = character === head ? RAIN_CONFIG.colours.head : `rgba(53, 199, 89, ${opacity})`;
         ctx.fillText(character.glyph, character.x, character.y);
       }
