@@ -107,8 +107,8 @@ export default class RainEngine {
     const extraDensity = 1; // density multiplier
 
     const addColumn = (x: number) => {
-      const depth = 0.6 + Math.random() * 0.6;
-      const offset = (Math.random() - 0.5) * this.fontSize * 0.6;
+      const depth = 0.6 + (Math.random() * 0.6);
+      const offset = this.fontSize;// (0.8 + (Math.random() * 0.4)) * this.fontSize;
       const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5;
       const speedMultiplier = depth * 2;
 

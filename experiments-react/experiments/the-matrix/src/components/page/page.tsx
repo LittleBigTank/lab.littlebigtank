@@ -9,8 +9,8 @@ import { usePageReady } from "../../hooks/usePageReady";
 import Loader from "../loader/loader";
 import Poster from "../poster/poster";
 
-const LOADER_MIN_DURATION = 800;
-const TRANSITION_DURATION = 800;
+const LOADER_MIN_DURATION = 1000;
+const TRANSITION_DURATION = 1000;
 
 const Page = () => {
     const [showPage, setShowPage] = useState(false);

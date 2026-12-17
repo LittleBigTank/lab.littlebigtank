@@ -95,7 +95,7 @@ export default class RainColumn {
       )
     );
 
-    const headY = random(-height, height);
+    const headY = random(height * -1.5, -300);
 
     this.characters = Array.from(
       { length },
