@@ -41,16 +41,8 @@ export class RainColumn {
     this.stepInterval = this.fontSize / this.speed;
     this.stepTimer = random(0, this.stepInterval);
 
-    const length = Math.max(
-      10,
-      Math.floor(
-        random(
-          RAIN_CONFIG.minLength,
-          RAIN_CONFIG.maxLength
-        )
-      )
-    );
-
+    const fontSizeDiff = RAIN_CONFIG.fontSize - this.fontSize;
+    const length = Math.floor(random( RAIN_CONFIG.minLength, RAIN_CONFIG.maxLength)) + fontSizeDiff;
     const headY = Math.round(random(height * -2, -300) / this.fontSize) * this.fontSize;
 
     this.characters = Array.from(
@@ -165,7 +157,7 @@ export class RainColumn {
 
       const xOffset = isInside ? (tempFontSize - this.fontSize) * -0.5 : 0;
       const opacity = isInside
-        ? getCharacterOpacity(this.characters.length, i, 5, 0.4)
+        ? getCharacterOpacity(this.characters.length, i, 10, 0.2)
         : getCharacterOpacity(this.characters.length, i, 20, 0.1, 0.8);
 
       const innerColour = isInside
