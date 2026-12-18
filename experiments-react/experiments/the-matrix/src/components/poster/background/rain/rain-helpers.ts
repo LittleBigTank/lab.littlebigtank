@@ -16,3 +16,19 @@ export const hexToRgba = (
 
   return `rgba(${r}, ${g}, ${b}, ${opacity})`;
 }
+
+export const getCharacterOpacity = (
+  charactersLength: number,
+  index: number,
+  fadeCount: number,
+  minOpacity: number,
+  maxOpacity = 1
+): number => {
+  const fadeStart = charactersLength - fadeCount;
+  if (index < fadeStart)
+    return maxOpacity;
+
+  const progress = (index - fadeStart) / Math.max(1, fadeCount - 1);
+
+  return maxOpacity - progress * (maxOpacity - minOpacity);
+}

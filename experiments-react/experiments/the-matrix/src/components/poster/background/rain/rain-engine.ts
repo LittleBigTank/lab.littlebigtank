@@ -144,7 +144,7 @@ export default class RainEngine {
     return new RainColumn(
       x,
       height,
-      this.fontSize * depth,
+      Math.round(this.fontSize * depth),
       {
         speedMultiplier,
         opacity
@@ -239,14 +239,12 @@ export default class RainEngine {
     });
   }
 
-  private update(
-    delta: number
-  ): void {
-    this.updateShapeMembership();
-
+  private update(delta: number): void {
     this.columns.forEach(column => {
       column.update(delta);
     });
+
+    this.updateShapeMembership();
   }
 
   private draw(): void {

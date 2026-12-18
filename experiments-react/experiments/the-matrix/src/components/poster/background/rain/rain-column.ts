@@ -1,7 +1,7 @@
 import { RAIN_CONFIG } from "./rain.config";
 
 // helpers
-import { hexToRgba, random, randomCharacter } from "./rain-helpers";
+import { getCharacterOpacity, hexToRgba, random, randomCharacter } from "./rain-helpers";
 
 // classes
 import { RainCharacter } from "./rain-character";
@@ -42,7 +42,7 @@ export class RainColumn {
     this.stepTimer = random(0, this.stepInterval);
 
     const length = Math.max(
-      6,
+      10,
       Math.floor(
         random(
           RAIN_CONFIG.minLength,
@@ -51,7 +51,7 @@ export class RainColumn {
       )
     );
 
-    const headY = random(height * -1.5, -300);
+    const headY = Math.round(random(height * -1.5, -300));
 
     this.characters = Array.from(
       { length },
@@ -122,25 +122,28 @@ export class RainColumn {
       ctx.save();
 
       const distance = head ? head.y - character.y : 0;
+      let xOffset = 0;
 
       if (character.isInsideShape) {
-        const opacity = i >= this.characters.length - 5 ? Math.max(0.4, 1 - distance / (this.characters.length * this.fontSize)) : 1;
+        const tempFontSize = this.fontSize * 1.2;
+        const opacity = getCharacterOpacity(this.characters.length, i, 5, 0.4);
         ctx.globalAlpha = this.opacity;
-        ctx.font = `${this.fontSize}px monospace`;
+        ctx.font = `${tempFontSize}px monospace`;
         ctx.fillStyle = hexToRgba(RAIN_CONFIG.colours.inside, opacity);
         ctx.shadowColor = RAIN_CONFIG.colours.insideShadow;
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = 12;
+        xOffset = (tempFontSize - this.fontSize) * -0.5;
       } else {
         const maxOpacity = 0.8;
-        const opacity = i >= this.characters.length - 20 ? Math.max(0.1, maxOpacity - distance / (this.characters.length * this.fontSize)) : maxOpacity;
+        const opacity = getCharacterOpacity(this.characters.length, i, 20, 0.1, maxOpacity);
         ctx.globalAlpha = this.opacity;
         ctx.font = `${this.fontSize}px monospace`;
         ctx.fillStyle = character === head ?  hexToRgba(RAIN_CONFIG.colours.head, maxOpacity) : hexToRgba(RAIN_CONFIG.colours.body, opacity);
         ctx.shadowColor = character === head ? RAIN_CONFIG.colours.headShadow : RAIN_CONFIG.colours.bodyShadow;
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 8;
       }
 
-      ctx.fillText(character.glyph, character.x, character.y);
+      ctx.fillText(character.glyph, character.x + xOffset, character.y);
       ctx.restore();
     });
 

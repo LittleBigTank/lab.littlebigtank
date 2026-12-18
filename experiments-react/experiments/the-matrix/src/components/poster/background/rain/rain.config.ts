@@ -24,7 +24,7 @@ export const RAIN_CONFIG: RainConfig = {
   maxSpeed: 80,
   minLength: 20,
   maxLength: 50,
-  fadeOpacity: 0.4,
+  fadeOpacity: 0.6,
   characterChangeInterval: 200,
   characters: "アカサタヤラワキチヒリウエケセテネオコホモヨロ", //"アカサタナハマヤラワガザダバパイキシチニヒミリウエケセテネヘメレオコソトノホモヨロ",
   colours: {
