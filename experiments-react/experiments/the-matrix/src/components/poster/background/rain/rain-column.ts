@@ -51,7 +51,7 @@ export class RainColumn {
       )
     );
 
-    const headY = Math.round(random(height * -1.5, -300));
+    const headY = Math.round(random(height * -2, -300) / this.fontSize) * this.fontSize;
 
     this.characters = Array.from(
       { length },
@@ -98,15 +98,16 @@ export class RainColumn {
       character.changeGlyph(delta);
     });
 
-    // if off screen, recycle
-    this.characters.forEach(character => {
-      if (character.y <= this.height + this.fontSize)
-        return;
+    // recycle once all characters are off screen
+    if (this.characters.every(character => character.y > this.height + this.fontSize)) {
+      const headY = Math.round(random(this.height * -1, -300) / this.fontSize) * this.fontSize;
 
-      character.y = 0 - this.characters.length * this.fontSize;
-      character.glyph = randomCharacter(RAIN_CONFIG.characters);
-      character.isInsideShape = false;
-    });
+      this.characters.forEach((character, i) => {
+        character.y = (i * this.fontSize * -1) + headY;
+        character.glyph = randomCharacter(RAIN_CONFIG.characters);
+        character.isInsideShape = false;
+      });
+    }
   }
 
   drawCharacter(
