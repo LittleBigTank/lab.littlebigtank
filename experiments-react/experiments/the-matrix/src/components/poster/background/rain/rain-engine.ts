@@ -1,5 +1,5 @@
-import RainColumn from "./rain-column";
 import { RAIN_CONFIG } from "./rain.config";
+import { RainColumn } from "./rain-column";
 
 // mask
 import MaskFormation from "./mask/mask-formation";
@@ -123,7 +123,7 @@ export default class RainEngine {
         spacing = this.fontSize + eased * (maxSpacing - this.fontSize);
       }
 
-      // keep original horizontal offset
+      // keep original offset
       const xPos = Math.max(0, Math.min(width, x + this.fontSize));
       positions.push(xPos);
 
@@ -138,13 +138,13 @@ export default class RainEngine {
     height: number
   ): RainColumn {
     const depth = 0.6 + Math.random() * 0.6;
-    const opacity = 0.5 + ((depth - 0.8) / 0.4) * 0.5;
+    const opacity = 0.6 + ((depth - 0.6) / 0.6) * 0.4;
     const speedMultiplier = depth * 2;
 
     return new RainColumn(
       x,
       height,
-      this.fontSize,
+      this.fontSize * depth,
       {
         speedMultiplier,
         opacity
@@ -164,8 +164,7 @@ export default class RainEngine {
     const nextColumns: RainColumn[] = new Array(desiredPositions.length);
     const matchedCount = Math.min(existingColumns.length, desiredPositions.length);
 
-    // Distribute existing columns across the new layout.
-    // This preserves as much existing animation state as possible.
+    // spread existing columns
     for (let i = 0; i < matchedCount; i++) {
       const oldIndex = Math.round(i * (existingColumns.length - 1) / Math.max(1, matchedCount - 1));
       const newIndex = Math.round(i * (desiredPositions.length - 1) / Math.max(1, matchedCount - 1));

@@ -9,7 +9,11 @@ export interface RainConfig {
   characters: string;
   colours: {
     head: string;
+    headShadow: string;
     body: string;
+    bodyShadow: string;
+    inside: string;
+    insideShadow: string;
     background: string;
   };
 }
@@ -18,14 +22,18 @@ export const RAIN_CONFIG: RainConfig = {
   fontSize: 20,
   minSpeed: 80,
   maxSpeed: 80,
-  minLength: 30,
+  minLength: 20,
   maxLength: 50,
-  fadeOpacity: 0.2,
+  fadeOpacity: 0.4,
   characterChangeInterval: 200,
   characters: "アカサタヤラワキチヒリウエケセテネオコホモヨロ", //"アカサタナハマヤラワガザダバパイキシチニヒミリウエケセテネヘメレオコソトノホモヨロ",
   colours: {
     head: "#A3E9C5",
-    body: "#35c759",
+    headShadow: "#83C9A5",
+    body: "#35C759",
+    bodyShadow: "#15A739",
+    inside: "#CAFFd4",
+    insideShadow: "#35FF75",
     background: "#000000"
   }
 };
