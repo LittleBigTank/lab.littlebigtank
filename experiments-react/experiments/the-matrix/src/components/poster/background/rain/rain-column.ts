@@ -109,6 +109,45 @@ export class RainColumn {
     });
   }
 
+  drawCharacter(
+    ctx: CanvasRenderingContext2D,
+    fontSize: number,
+    innerColour: string,
+    outerColour: string,
+    character: RainCharacter,
+    opacity: number,
+    xOffset: number,
+    isInside: boolean
+  ): void {
+    const x = character.x + xOffset;
+    const y = character.y;
+
+    ctx.globalAlpha = this.opacity * opacity;
+    ctx.font = `${fontSize}px monospace`;
+    ctx.fillStyle = innerColour;
+
+    // outer
+    if (fontSize >= 20) {
+      ctx.shadowColor = outerColour;
+      ctx.shadowBlur = 30;
+      ctx.fillText(character.glyph, x, y);
+    }
+
+    // mid
+    if (fontSize >= 16 || isInside) {
+      ctx.shadowBlur = 14;
+      ctx.fillText(character.glyph, x, y);
+    }
+
+    // inner
+    ctx.shadowBlur = 5;
+    ctx.shadowColor = fontSize < 20 ? outerColour : innerColour;
+    ctx.fillText(character.glyph, x, y);
+
+    // reset
+    ctx.shadowBlur = 0;
+  }
+
   draw(ctx: CanvasRenderingContext2D): void {
     const head = this.characters.length
       ? this.characters.reduce((latest, character) =>
@@ -119,32 +158,39 @@ export class RainColumn {
     ctx.save();
 
     this.characters.forEach((character, i) => {
-      ctx.save();
+      const isInside = character.isInsideShape;
+      const isHead = !isInside && character === head;
+      const tempFontSize = isInside ? this.fontSize * 1.2 : this.fontSize;
 
-      const distance = head ? head.y - character.y : 0;
-      let xOffset = 0;
+      const xOffset = isInside ? (tempFontSize - this.fontSize) * -0.5 : 0;
+      const opacity = isInside
+        ? getCharacterOpacity(this.characters.length, i, 5, 0.4)
+        : getCharacterOpacity(this.characters.length, i, 20, 0.1, 0.8);
 
-      if (character.isInsideShape) {
-        const tempFontSize = this.fontSize * 1.2;
-        const opacity = getCharacterOpacity(this.characters.length, i, 5, 0.4);
-        ctx.globalAlpha = this.opacity;
-        ctx.font = `${tempFontSize}px monospace`;
-        ctx.fillStyle = hexToRgba(RAIN_CONFIG.colours.inside, opacity);
-        ctx.shadowColor = RAIN_CONFIG.colours.insideShadow;
-        ctx.shadowBlur = 12;
-        xOffset = (tempFontSize - this.fontSize) * -0.5;
-      } else {
-        const maxOpacity = 0.8;
-        const opacity = getCharacterOpacity(this.characters.length, i, 20, 0.1, maxOpacity);
-        ctx.globalAlpha = this.opacity;
-        ctx.font = `${this.fontSize}px monospace`;
-        ctx.fillStyle = character === head ?  hexToRgba(RAIN_CONFIG.colours.head, maxOpacity) : hexToRgba(RAIN_CONFIG.colours.body, opacity);
-        ctx.shadowColor = character === head ? RAIN_CONFIG.colours.headShadow : RAIN_CONFIG.colours.bodyShadow;
-        ctx.shadowBlur = 8;
-      }
+      const innerColour = isInside
+        ? RAIN_CONFIG.colours.insideInner
+        : isHead
+          ? RAIN_CONFIG.colours.headInner
+          : RAIN_CONFIG.colours.bodyInner;
 
-      ctx.fillText(character.glyph, character.x + xOffset, character.y);
-      ctx.restore();
+      const outerColour = isInside
+        ? RAIN_CONFIG.colours.insideOuter
+        : isHead
+          ? RAIN_CONFIG.colours.headOuter
+          : RAIN_CONFIG.colours.bodyOuter;
+
+      // draw
+
+      this.drawCharacter(
+        ctx,
+        tempFontSize,
+        innerColour,
+        outerColour,
+        character,
+        opacity,
+        xOffset,
+        isInside
+      );
     });
 
     ctx.restore();
